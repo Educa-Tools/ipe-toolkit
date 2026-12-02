@@ -1077,5 +1077,26 @@ if (Test-Path $dirRec) {
   }
 }
 
+# ---------- Analítica: Cloudflare Web Analytics en todas las páginas ----------
+# Sin cookies y sin datos personales (única petición externa permitida; ver «Decisiones pendientes»).
+# Va entre marcas, justo antes de </head>; se puede volver a ejecutar sin duplicarlo.
+$bloqueAnalitica = @'
+<!-- analitica:inicio -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4109dc30140499a83917434e31db4ca"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- analitica:fin -->
+'@.Trim()
+$reAnalitica = [regex]'(?s)<!-- analitica:inicio -->.*?<!-- analitica:fin -->'
+$excluir = '[\\/](archivo|interno|branding|\.claude|\.git|lib|fuentes|node_modules)[\\/]'
+foreach ($f in Get-ChildItem $Root -Recurse -Filter *.html -File) {
+  if ($f.FullName.Substring($Root.Length) -match $excluir) { continue }
+  $txt = [IO.File]::ReadAllText($f.FullName, $utf8)
+  if ($txt -notmatch '</head>') { continue }
+  $nl = if ($txt.Contains("`r`n")) { "`r`n" } else { "`n" }
+  $bloque = $bloqueAnalitica -replace "`r?`n", $nl
+  $nuevo = if ($reAnalitica.IsMatch($txt)) { $reAnalitica.Replace($txt, { param($m) $bloque }, 1) }
+           else { ([regex]'</head>').Replace($txt, { param($m) $bloque + $nl + '</head>' }, 1) }
+  if ($nuevo -ne $txt) { [IO.File]::WriteAllText($f.FullName, $nuevo, $utf8); "  analítica $($f.FullName.Substring($Root.Length + 1))" }
+}
+
 ""
 if ($avisos.Count) { "AVISOS:"; $avisos | ForEach-Object { "  - $_" } } else { "Listo, sin avisos. Revisa los cambios y haz commit." }
