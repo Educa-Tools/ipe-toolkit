@@ -336,6 +336,16 @@
   .seg .sm { font-size: inherit; font-weight: 400; color: var(--ink-soft); }
   .seg input:checked + span .sm { color: inherit; opacity: .8; }
   .sub-q { display: flex; flex-direction: column; gap: 8px; padding: 16px 0 0 16px; border-left: 2px solid var(--acc-soft); }
+  .sect-info { display: grid; gap: 12px; margin-top: 8px; }
+  .sect-info:empty { display: none; }
+  .si-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px; }
+  .si-card h4 { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  .si-card dl { margin: 0; display: grid; gap: 8px; }
+  .si-card dl > div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+  .si-card dt { font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--acc-deep); padding-top: 3px; }
+  .si-card dd { margin: 0; font-size: 15px; line-height: 1.55; }
+  .si-r { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-muted); }
+  @media (max-width: 560px) { .si-card dl > div { grid-template-columns: 1fr; gap: 2px; } }
 
   /* Qué cambia con tu perfil */
   .efecto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -890,6 +900,9 @@
   }
   @media (prefers-reduced-motion: reduce) { .scene .rt-stop { opacity: 1; } .scene .rt-line { stroke-dashoffset: 0; } .scene .rt-dot { display: none; } .medal::after { animation: none; } }
 </style>
+<!-- analitica:inicio -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4109dc30140499a83917434e31db4ca"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- analitica:fin -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol fill="currentColor" id="espora" viewBox="28.5 14.5 340.8 372.5"><path d="M 217.7 41.6C230.4 48.3 239.5 48.5 241.6 44.4C243.8 40.3 238.3 33.5 225.6 26.7C212.8 20 203.4 18.9 201.2 23C199.1 27.1 205 34.9 217.7 41.6"/><path d="M 70.2 105.1C82.3 97.3 86.9 89.5 84.3 85.6C81.8 81.7 73.1 83.2 61.1 91.1C49 98.9 43.4 106.6 45.9 110.5C48.5 114.4 58.2 113 70.2 105.1"/><path d="M 363.1 135.7C362.2 121.3 357.7 113.5 353.1 113.8C348.5 114.1 345.5 122.3 346.3 136.7C347.2 151.1 351.1 159.8 355.8 159.5C360.4 159.2 364 150.1 363.1 135.7"/><path d="M 328 295.8C315.8 303.4 310 311 312.5 314.9C314.9 318.9 324.7 317.7 336.9 310.1C349.1 302.5 353.8 294.8 351.4 290.8C348.9 286.9 340.2 288.2 328 295.8"/><path d="M 181.2 360.3C168.5 353.3 159.1 352 156.9 356C154.7 360.1 160.4 368 173 375C185.7 381.9 194.7 382.3 196.9 378.2C199.2 374.2 193.8 367.2 181.2 360.3"/><path d="M 42.1 242.9C37.5 243.2 33.9 252.3 34.8 266.7C35.6 281.1 40.1 288.9 44.8 288.6C49.4 288.3 52.4 280.1 51.5 265.7C50.7 251.3 46.7 242.6 42.1 242.9"/><path d="M 215.2 256.3C213.1 255.2 211.2 253.9 208.9 253C205 251.3 200.7 250.4 196.4 250.4C191.2 250.4 186.2 251.7 181.8 254C177.3 256 171.3 258.3 166.5 256.3C161.5 254.2 160.5 248.5 160.5 243.7C160.6 230.9 156.7 219.5 145.3 212.5C144.8 212.1 144.2 211.8 143.6 211.5C138.6 208.4 126.3 198.4 146.5 185.1C151.9 181.5 155.9 176.3 158.3 170.3C160.7 164.1 160.1 157.6 162.3 151.4C164.2 145.8 168.7 141.8 174.9 142.4C179.4 142.9 183.1 145.6 187 147.7C191.6 150.3 196.4 151.7 201.7 151.7C207.8 151.7 213.4 150 218.3 147.1C222.6 144.5 228.2 142.8 232.8 145.9C237.2 148.9 238.6 153.6 238.4 158.7C237.8 170.4 244.2 181.7 254.2 187.5C261.8 191.9 266.3 201.3 259.6 208.6C257.1 211.3 253.9 212.7 250.8 214.8C248 216.7 245.4 219.2 243.4 221.9C239.1 227.6 237.2 234.2 236.9 241.2C236.8 246.4 235.8 252.5 231.6 256C228.3 258.7 223.8 258.9 219.8 258C218.2 257.6 216.7 257 215.2 256.3M322.5 230.4C322.5 230.4 322.6 230.5 322.6 230.5C322.7 230.5 322.8 230.5 322.8 230.5C331.1 230.9 340.7 224.3 346 213.6C352.6 200.5 350.4 186 341.1 181.4C331.7 176.7 318.9 183.6 312.3 196.8C310.9 199.6 309.9 202.4 309.3 205.2C309.3 205.2 309.3 205.2 309.3 205.2C308.9 205.7 308.8 207.3 308.6 207.9C308.3 209 308 209.9 307.6 210.9C306.8 212.8 305.8 214.7 304.5 216.3C301.4 219.8 297 220.9 292.8 218.6C290.7 217.5 288.8 216 286.9 214.6C284.9 213.2 282.5 212.4 280.6 211C271 203.6 279 192 286.8 187.4C296.2 181.8 302.5 171.5 302.5 159.7C302.5 152.8 300.1 146 295.9 140.5C292.2 135.6 286.8 132.2 284 126.6C281.4 121.4 281.3 113.9 285.6 109.6C286.2 109 286.7 108.4 287.2 107.8C287.2 107.7 287.3 107.6 287.3 107.6L287.3 107.6C292.2 100.5 291.1 88.5 283.9 78.4C275.4 66.4 261.6 61.6 253.1 67.6C244.6 73.6 244.6 88.2 253.1 100.2C255.1 103 257.4 105.4 260.1 107.5C263 109.7 264.5 112.6 265.4 116C266.7 120.7 265.2 125.4 261.2 128.2C259.4 129.6 257.2 130.5 255.2 131.6C251.2 133.7 247.3 135.9 242.6 135.3C238.6 134.7 235.9 131.7 234.7 127.9C232.9 122 234.2 115.8 232.3 109.8C230.6 104.4 227.4 99.4 223.1 95.6C215.1 88.5 204.7 86.4 194.3 88.4C185.7 90.1 177.1 92.7 169.3 87.1C166.4 85.1 164.1 82.1 162.8 78.8C162.8 78.8 162.8 78.8 162.8 78.8C159.3 70.3 147.4 65.4 134.4 67.5C119.9 69.9 109.5 80.1 111.2 90.4C112.8 100.7 125.9 107.1 140.5 104.8C145.5 103.9 150.2 100.7 155.3 100.6C163.5 100.5 170.2 106.4 169.9 114.8C169.7 116.4 169.6 118 169.6 119.6C168.8 129.6 162.9 136.2 152.2 133.7C148.1 132.7 144.7 130.3 140.8 128.7C136.9 127.1 132.8 126.3 128.6 126.3C119.7 126.3 111.1 130.1 105 136.6C102.1 139.8 99.7 143.6 98.3 147.7C97.5 149.8 97 152 96.7 154.3C96.4 156.6 96.9 159.1 95.7 161.3C95.5 161.7 95.3 162 95.1 162.4C93.8 164 92 165.2 90.1 166.2C86 168.4 81.6 169.8 77.1 170.3C74.8 170.6 72.4 170.7 70.2 171.2C65.9 172.2 62.1 174.8 59 177.9C52.9 184.2 49.1 192.7 48.8 201.5C48.7 205.2 49.1 209.1 50.7 212.5C52.2 215.9 54.8 218.9 58.2 220.5C61.6 222 65.6 222 69.2 220.9C72.8 219.7 75.9 217.5 78.6 214.9C83.6 210.1 87.1 203.7 88.5 196.8C89 194.1 89.2 191.4 90.2 188.8C91.3 185.7 93.6 183.5 96.6 182.4C98.8 181.5 101.4 181 103.8 181.2C105.1 181.3 106.1 181.6 107 182.3C108.3 183.3 109.5 184.3 110.8 185.1C112.5 186.3 114.4 187.2 116.1 188.4C119 190.5 121.2 193.3 121.6 196.9C122.3 203.4 116.9 208.7 112.1 212.3C102.7 217.9 96.4 228.2 96.4 239.9C96.4 247.9 99.5 255.6 104.8 261.5C107.4 264.3 110.9 266.1 113.4 268.9C116.1 272.1 117.3 276.3 117 280.5C116.7 285.1 115 288.3 112.1 291.8C105 300.4 109 313.6 114.8 321.8C123.3 333.8 137.1 338.7 145.6 332.6C159.2 322.9 149.2 301.5 139.3 293.2C134.9 289.5 131.4 284.1 132.8 278.1C133.2 276.4 133.9 274.6 134.8 273.2C136.6 270.2 140.8 269.6 143.7 268C146.9 266.4 150.2 264.7 153.9 265.1C157.7 265.5 161.1 267.5 162.9 270.9C164.4 273.8 164.8 276.7 164.5 279.9C162.6 298.4 178.1 314.7 196.4 314.7C205.5 314.7 214.1 309 223.3 310.7C228 311.5 233.1 314.8 234.5 319.6L234.5 319.5C237.2 328.2 248.5 334.3 261.6 333.5C276.3 332.6 287.7 323.5 287.1 313.1C286.4 302.7 274 295 259.3 295.9C255.9 296.1 252.5 296.8 249.3 297.9C243.5 300.1 234.6 303 230 296.9C227.5 293.6 227.8 290.4 228.3 286.5C228.6 283.7 228.4 280.8 228.7 277.9C229.6 270.9 235.2 267 242 267C244.7 267 247.4 267.4 250 268.2C251.7 268.6 253.1 269 254.6 269.8C259 272.2 264.1 273.3 269.1 273.3C285 273.3 298.3 261.7 300.8 246.4C300.8 246.4 300.8 246.3 300.8 246.3C300.8 246 300.9 245.7 300.9 245.4C303.3 228.9 320.3 230.2 322.5 230.4"/></symbol></svg>
@@ -1115,8 +1128,8 @@
         <div class="pq">
           <span class="nm" aria-hidden="true">5</span>
           <div class="bd">
-            <h3 id="q5">¿Tu sector tiene reglas especiales para vender o anunciarse?</h3>
-            <span class="fhelp">Algunos productos tienen límites legales a la venta o a la publicidad.</span>
+            <h3 id="q5">¿Lo que vendes tiene leyes propias de venta o de publicidad?</h3>
+            <span class="fhelp">Es decir, si trabajas en un sector regulado: además de las normas que valen para todos, hay leyes que limitan a quién puedes vender, cómo, o qué puedes decir en un anuncio. Por ejemplo, el alcohol no se vende a menores y los vapeadores no se pueden anunciar en redes.</span>
             <div class="seg" role="radiogroup" aria-labelledby="q5">
               <label><input type="radio" name="reg" value="no" data-bindr="perfil.regulado"><span>No</span></label>
               <label><input type="radio" name="reg" value="si" data-bindr="perfil.regulado"><span>Sí</span></label>
@@ -1124,10 +1137,17 @@
             </div>
             <div class="sub-q" id="regSub" hidden>
               <span class="flab" id="q5b">¿Cuál?</span>
-              <div class="seg" role="radiogroup" aria-labelledby="q5b">
-                <label><input type="radio" name="sec" value="nicotina" data-bindr="perfil.sector"><span>Tabaco o productos con nicotina</span></label>
-                <label><input type="radio" name="sec" value="otro" data-bindr="perfil.sector"><span>Otro</span></label>
+              <span class="fhelp">Puedes marcar varias: una cafetería que sirve cerveza está en alimentos y en alcohol.</span>
+              <div class="seg" role="group" aria-labelledby="q5b">
+                <label><input type="checkbox" value="nicotina" data-bindm="perfil.sector"><span>Tabaco, vapeadores o nicotina</span></label>
+                <label><input type="checkbox" value="alcohol" data-bindm="perfil.sector"><span>Bebidas alcohólicas</span></label>
+                <label><input type="checkbox" value="alimentos" data-bindm="perfil.sector"><span>Alimentos que elaboras o envasas <small class="sm">(también complementos)</small></span></label>
+                <label><input type="checkbox" value="salud" data-bindm="perfil.sector"><span>Servicios sanitarios <small class="sm">(fisioterapia, nutrición, psicología)</small></span></label>
+                <label><input type="checkbox" value="cosmetica" data-bindm="perfil.sector"><span>Cosmética o higiene personal</span></label>
+                <label><input type="checkbox" value="infantil" data-bindm="perfil.sector"><span>Productos o servicios para niños</span></label>
+                <label><input type="checkbox" value="otro" data-bindm="perfil.sector"><span>Otro</span></label>
               </div>
+              <div class="sect-info" id="sectInfo" aria-live="polite"></div>
               <div class="field" id="secOtro" hidden>
                 <label class="sr-only" for="p-secotro">Escribe cuál</label>
                 <input id="p-secotro" type="text" data-bind="perfil.sectorOtro" maxlength="120" placeholder="Escribe cuál">
@@ -1597,7 +1617,7 @@
   var blankState = function () {
     return { step: 0, visited: [0], nombre: '',
       proy: { nombre: '', cliente: '', ventaja: '', competencia: '' },
-      perfil: { paga: [], vende: [], frecuencia: '', donde: [], regulado: '', sector: '', sectorOtro: '' },
+      perfil: { paga: [], vende: [], frecuencia: '', donde: [], regulado: '', sector: [], sectorOtro: '' },
       just: {}, teo: {},
       com: { mensaje: '', acciones: [blankAcc0(), blankAcc0(), blankAcc0()], mide: '', clientesMes: '', nps: { p: '', n: '', d: '' } },
       lanz: { forma: '', formaDet: '', exitoN: '', exitoQue: '', exitoPlazo: '', planB: '', items: {}, extra: [], valCuando: '' },
@@ -1608,7 +1628,7 @@
   function blankAcc0() { return { q: '', fase: '', medio: '', inst: '', horas: '', gasto: '', cuando: '' }; }
   var CANAL_IDS = ['local', 'web', 'redes', 'persona', 'market', 'apps', 'reservas', 'reparto', 'tiendas'];
   var ENTREGA_IDS = ['local', 'recogida', 'propio', 'mensajeria', 'casa', 'digital'];
-  var OPC = { paga: ['particulares', 'empresas', 'dos'], vende: ['fisico', 'servicio', 'digital', 'uso'], donde: ['local', 'casa', 'online'] };
+  var OPC = { paga: ['particulares', 'empresas', 'dos'], vende: ['fisico', 'servicio', 'digital', 'uso'], donde: ['local', 'casa', 'online'], sector: ['nicotina', 'alcohol', 'alimentos', 'salud', 'cosmetica', 'infantil', 'otro'] };
   var state = blankState();
   function apply(s) {
     if (!s || typeof s !== 'object') return;
@@ -1622,7 +1642,7 @@
       Object.keys(OPC).forEach(function (k) { state.perfil[k] = Array.isArray(p[k]) ? OPC[k].filter(function (v) { return has(p[k], v); }) : []; });
       state.perfil.frecuencia = has(['una', 'aveces', 'repetida'], p.frecuencia) ? p.frecuencia : '';
       state.perfil.regulado = has(['no', 'si', 'nose'], p.regulado) ? p.regulado : '';
-      state.perfil.sector = has(['nicotina', 'otro'], p.sector) ? p.sector : '';
+      if (typeof p.sector === 'string' && has(OPC.sector, p.sector)) state.perfil.sector = [p.sector]; /* versiones anteriores: un solo sector */
       state.perfil.sectorOtro = str(p.sectorOtro, 120);
     }
     if (Array.isArray(s.cartera)) {
@@ -1711,7 +1731,7 @@
     if (d.bindm) {
       var arr = getp(d.bindm).filter(function (v) { return v !== t.value; });
       if (t.checked) arr.push(t.value);
-      setp(d.bindm, OPC[d.bindm.split('.')[1]].filter(function (v) { return has(arr, v); })); save(); drawEfecto();
+      setp(d.bindm, OPC[d.bindm.split('.')[1]].filter(function (v) { return has(arr, v); })); save(); drawRegSub(); drawEfecto();
     }
     if (d.pi != null && (d.pr || d.pv || d.pc)) {
       var x = state.cartera[+d.pi]; if (!x) return;
@@ -1769,10 +1789,47 @@
   });
 
   /* ---------- Perfil: qué cambia ---------- */
+  /* Sectores con leyes propias: qué limitan al vender y al anunciar (comprobado en el BOE, nov-2026) */
+  var SECT = {
+    nicotina: { n: 'Tabaco, vapeadores o nicotina',
+      venta: 'El tabaco solo se vende en estancos y máquinas autorizadas, <b>nunca a menores de 18 años</b> y nunca a distancia (tampoco por internet).', vr: 'Ley 28/2005, art. 3',
+      pub: 'Prohibida la publicidad y la promoción del tabaco en cualquier medio. De los vapeadores y sus recargas, prohibidas las comunicaciones comerciales en <b>internet y redes</b>, prensa, radio y vídeo.', pr: 'Ley 28/2005, art. 9 y disp. adic. 13.ª',
+      ef: ['Comunicación', 'Con tabaco o vapeadores <b>no puedes anunciarte</b> en redes ni en medios: tu comunicación se apoya en el punto de venta y en el trato.'] },
+    alcohol: { n: 'Bebidas alcohólicas',
+      venta: 'Prohibida la venta a <b>menores de 18 años</b>, según la ley de cada comunidad autónoma. Si hay dudas, se pide el DNI.', vr: 'Normativa autonómica',
+      pub: 'Las de más de 20° no se anuncian donde esté prohibido venderlas o consumirlas. En vídeo, ningún anuncio de alcohol puede dirigirse a menores ni asociarlo al <b>éxito social o sexual</b>, al deporte o a la conducción.', pr: 'Ley 34/1988, art. 5.5; Ley 13/2022, art. 123.3',
+      ef: ['Comunicación', 'Con alcohol, tus anuncios no pueden dirigirse a menores ni prometer <b>éxito social</b>, y comprobarás la edad al vender.'] },
+    alimentos: { n: 'Alimentos que elaboras o envasas',
+      venta: 'La etiqueta lleva las <b>menciones obligatorias</b>: ingredientes, alérgenos, fecha, cantidad. Los alérgenos se informan siempre, también en lo que vendes sin envasar.', vr: 'Reglamento (UE) 1169/2011, arts. 9 y 44; RD 126/2015',
+      pub: 'Solo puedes decir que un alimento es bueno para la salud («refuerza las defensas») con las <b>declaraciones autorizadas</b> de la lista europea.', pr: 'Reglamento (CE) 1924/2006, art. 10',
+      ef: ['Oferta', 'Con alimentos, la <b>etiqueta y los alérgenos</b> forman parte del producto: tenlos en cuenta al diseñar tu cartera.'],
+      dia1: ['etiq', 'Etiquetas con ingredientes y alérgenos, e información de alérgenos de lo que vendes sin envasar'] },
+    salud: { n: 'Servicios sanitarios',
+      venta: 'Antes de empezar necesitas la <b>autorización sanitaria</b> de tu comunidad autónoma.', vr: 'RD 1277/2003, art. 3',
+      pub: 'Solo un centro autorizado puede anunciar actividad sanitaria, y con su número de registro. Prohibido <b>prometer curación</b> o usar testimonios de pacientes, famosos o sanitarios para vender.', pr: 'RD 1277/2003, art. 6; RD 1907/1996, art. 4',
+      ef: ['Comunicación', 'En salud, nada de prometer resultados ni de usar <b>testimonios de pacientes</b> para vender, y en tus anuncios va tu número de registro sanitario.'],
+      dia1: ['autsan', 'Autorización sanitaria de la comunidad autónoma'] },
+    cosmetica: { n: 'Cosmética o higiene personal',
+      venta: 'Cada producto tiene una <b>persona responsable</b> en la UE que garantiza que cumple el reglamento. Si lo fabricas o lo importas tú, esa persona eres tú.', vr: 'Reglamento (CE) 1223/2009, art. 4',
+      pub: 'No puedes atribuirle <b>propiedades que no tiene</b>, y lo que digas («hidrata 24 horas») tiene que poder demostrarse.', pr: 'Reglamento (CE) 1223/2009, art. 20; Reglamento (UE) 655/2013',
+      ef: ['Comunicación', 'En cosmética, cada cosa que digas del producto tiene que poder <b>demostrarse</b>.'],
+      dia1: ['cosm', 'Documentación de cada producto cosmético y persona responsable designada'] },
+    infantil: { n: 'Productos o servicios para niños',
+      venta: 'Si recoges datos de <b>menores de 14 años</b> (una inscripción, un sorteo), necesitas el consentimiento de sus padres o tutores.', vr: 'LOPDGDD, art. 7',
+      pub: 'Es ilícito el anuncio que incita a los menores a comprar <b>aprovechando su inexperiencia</b>. En vídeo, además, no puede engañar sobre el producto ni reproducir estereotipos sexistas.', pr: 'Ley 34/1988, art. 3.b; Ley 13/2022, art. 124.2',
+      ef: ['Comunicación', 'Si vendes para niños, convence a quien paga, <b>la familia</b>, sin presionar al menor.'] }
+  };
   function drawRegSub() {
-    var p = state.perfil;
-    $('#regSub').hidden = p.regulado !== 'si';
-    $('#secOtro').hidden = !(p.regulado === 'si' && p.sector === 'otro');
+    var p = state.perfil, si = p.regulado === 'si';
+    $('#regSub').hidden = !si;
+    $('#secOtro').hidden = !(si && has(p.sector, 'otro'));
+    var S = si ? p.sector.filter(function (k) { return SECT[k]; }) : [];
+    $('#sectInfo').innerHTML = S.map(function (k) {
+      var x = SECT[k];
+      return '<div class="si-card"><h4>' + x.n + '</h4><dl>' +
+        '<div><dt>Al vender</dt><dd>' + x.venta + '<span class="si-r">' + x.vr + '</span></dd></div>' +
+        '<div><dt>Al anunciar</dt><dd>' + x.pub + '<span class="si-r">' + x.pr + '</span></dd></div></dl></div>';
+    }).join('');
   }
   function efectos() {
     var p = state.perfil, E = [];
@@ -1791,9 +1848,9 @@
     if (has(p.donde, 'local')) add('Canal', 'Con local, cuentan la <b>ubicación</b> y tu ficha en Google, que es lo primero que ve quien te busca cerca.');
     if (has(p.donde, 'casa')) add('Canal', 'Vas a casa del cliente: fijarás la <b>zona que cubres</b> y cuánto te cuesta cada desplazamiento.');
     if (has(p.donde, 'online')) add('Canal', 'Online a particulares hay <b>derecho de desistimiento</b>: tendrás que decidir tu política de devoluciones.');
-    if (p.regulado === 'si' && p.sector === 'nicotina') add('Comunicación', 'Con productos con nicotina hay <b>prohibiciones de publicidad</b>: verás qué no se puede hacer antes de elegir acciones.');
-    if (p.regulado === 'si' && p.sector === 'otro') add('Tarea', 'Comprueba en el BOE la norma de tu sector' + (p.sectorOtro.trim() ? ' (' + esc(p.sectorOtro.trim()) + ')' : '') + ' y apunta qué limita: a quién puedes vender, cómo y qué puedes anunciar.');
-    if (p.regulado === 'nose') add('Tarea', 'Averigua si tu sector tiene reglas especiales de venta o de publicidad. Te lo recordaremos en el lanzamiento.');
+    if (p.regulado === 'si') p.sector.forEach(function (k) { if (SECT[k]) add(SECT[k].ef[0], SECT[k].ef[1]); });
+    if (p.regulado === 'si' && has(p.sector, 'otro')) add('Tarea', 'Comprueba en el BOE la norma de tu sector' + (p.sectorOtro.trim() ? ' (' + esc(p.sectorOtro.trim()) + ')' : '') + ' y apunta qué limita: a quién puedes vender, cómo y qué puedes anunciar.');
+    if (p.regulado === 'nose') add('Tarea', 'Averigua si lo que vendes tiene leyes propias de venta o de publicidad. Te lo recordaremos en el lanzamiento.');
     var orden = ['Oferta', 'Precio', 'Canal', 'Comunicación', 'Tarea'];
     return E.sort(function (a, b) { return orden.indexOf(a[0]) - orden.indexOf(b[0]); });
   }
@@ -2175,7 +2232,7 @@
     if (has(p.vende, 'digital')) { A('Prueba gratuita de 7 días', 'compra', 'propio', 'promo'); A('Ficha cuidada en la tienda de apps, con capturas', 'compara', 'propio', 'rrpp'); }
     if (p.frecuencia === 'repetida') { A('Tarjeta o programa de fidelidad', 'usa', 'propio', 'promo'); A('Aviso antes de que se acabe el bono o la cuota', 'usa', 'propio', 'directo'); }
     A('Perfil en redes con contenido útil para tu cliente', 'descubre', 'propio', 'rrpp');
-    if (state.perfil.sector !== 'nicotina') A('Anuncios en redes dirigidos a tu zona y a tu cliente', 'descubre', 'pagado', 'publicidad');
+    if (!(p.regulado === 'si' && has(p.sector, 'nicotina'))) A('Anuncios en redes dirigidos a tu zona y a tu cliente', 'descubre', 'pagado', 'publicidad');
     A('Ventaja en la primera compra', 'compra', 'propio', 'promo');
     A('Pedir una reseña por mensaje después de la compra', 'recomienda', 'ganado', 'directo');
     A('«Trae a un amigo»: ventaja para los dos', 'recomienda', 'ganado', 'promo');
@@ -2237,8 +2294,7 @@
     { r: 'LSSI, arts. 20 y 21', t: 'Correos y mensajes comerciales, solo con <b>permiso previo</b>, salvo a clientes con contrato previo y para productos parecidos. Siempre identificados como comerciales y con una forma fácil y gratuita de darse de baja.' },
     { r: 'LOPDGDD, arts. 7 y 23', t: 'Por debajo de 14 años hace falta el consentimiento de padres o tutores para tratar datos. Antes de hacer marketing directo, consulta los <b>sistemas de exclusión publicitaria</b>.' },
     { r: 'Ley 13/2022, art. 94; RD 444/2024', t: 'Las obligaciones de los <b>influencers</b> de la ley audiovisual solo alcanzan a quien ingresa 300.000 € o más al año, tiene un millón de seguidores en una plataforma (o dos millones sumando varias) y publica 24 vídeos o más al año, entre otros requisitos.' },
-    { r: 'Ley 28/2005, disp. adic. 13.ª', t: 'Con productos con nicotina están <b>prohibidas las comunicaciones comerciales</b> en internet, prensa, radio y medios audiovisuales.', si: function (p) { return p.sector === 'nicotina'; } }
-  ];
+  ].concat(Object.keys(SECT).map(function (k) { return { r: SECT[k].pr, t: SECT[k].pub, si: function (p) { return p.regulado === 'si' && has(p.sector, k); } }; }));
   function avisosCom(acc, C, perfil, precio) {
     var A = [], n = acc.filter(function (a) { return a.q.trim(); });
     if (!String(C.mensaje || '').trim()) A.push({ id: 'sinmsg', t: 'aviso', m: 'Falta tu <b>mensaje central</b>.' });
@@ -2249,7 +2305,9 @@
     if (n.length && !fases.some(function (f) { return f === 'usa' || f === 'recomienda'; })) A.push({ id: 'sinpost', t: 'aviso', m: 'Ninguna acción es para <b>después de la venta</b> (usa o recomienda).' });
     if (has(perfil.paga, 'empresas') && n.length && !n.some(function (a) { return a.inst === 'venta'; })) A.push({ id: 'b2b', t: 'pista', m: 'Vendes a empresas y no tienes ninguna acción de <b>venta personal</b>. A una empresa rara vez se la convence solo con redes.' });
     if (precio.estrategia === 'alto' && n.some(function (a) { return a.inst === 'promo' && a.fase !== 'recomienda' && a.fase !== 'usa'; })) A.push({ id: 'premiumpromo', t: 'pista', m: 'Entras por encima de la competencia y usas promociones para captar. Cuida que no parezca que siempre estás de rebajas.' });
-    if (perfil.sector === 'nicotina' && n.some(function (a) { return a.medio === 'pagado'; })) A.push({ id: 'nicotina', t: 'aviso', m: 'Con productos con nicotina están prohibidas las comunicaciones comerciales en internet y medios (Ley 28/2005, disp. adic. 13.ª). Revisa tus acciones pagadas.' });
+    var sec = perfil.regulado === 'si' ? perfil.sector || [] : [];
+    if (has(sec, 'nicotina') && n.some(function (a) { return a.medio === 'pagado'; })) A.push({ id: 'nicotina', t: 'aviso', m: 'Con tabaco, vapeadores o recargas está prohibida la publicidad en internet y en medios (Ley 28/2005, art. 9 y disp. adic. 13.ª). Revisa tus acciones pagadas.' });
+    if (has(sec, 'salud') && n.some(function (a) { return /testimoni|antes y despu/i.test(a.q); })) A.push({ id: 'salud', t: 'aviso', m: 'En un servicio sanitario no puedes usar testimonios de pacientes para vender (RD 1907/1996, art. 4.7).' });
     var T = { h: 0 }; n.forEach(function (a) { T.h += num(a.horas) || 0; });
     if (T.h > 20) A.push({ id: 'horas', t: 'pista', m: 'Tus acciones suman ' + T.h.toLocaleString('es-ES') + ' horas a la semana. ¿Te quedará tiempo para atender a tus clientes?' });
     if (n.length && !String(C.mide || '').trim()) A.push({ id: 'sinmide', t: 'pista', m: 'Falta decir cómo sabrás si tus acciones funcionan.' });
@@ -2262,7 +2320,7 @@
     console.assert(has(ids(avisosCom([a('A', 'descubre'), a('B', 'descubre'), a('C', 'descubre')], C, pf, pr)), 'solodescubre'), 'solo descubrir');
     console.assert(avisosCom([a('A', 'descubre', 'propio'), a('B', 'compra', 'propio'), a('C', 'recomienda', 'ganado')], C, pf, pr).length === 0, 'acciones correctas: sin avisos');
     console.assert(has(ids(avisosCom([a('A', 'descubre'), a('B', 'compra'), a('C', 'compara')], C, pf, pr)), 'sinpost'), 'sin después de la venta');
-    console.assert(has(ids(avisosCom([a('A', 'descubre', 'pagado'), a('B', 'compra'), a('C', 'usa')], C, { paga: [], sector: 'nicotina' }, pr)), 'nicotina'), 'nicotina con pagado');
+    console.assert(has(ids(avisosCom([a('A', 'descubre', 'pagado'), a('B', 'compra'), a('C', 'usa')], C, { paga: [], regulado: 'si', sector: ['nicotina'] }, pr)), 'nicotina'), 'nicotina con pagado');
   })();
   function drawEncajaCom() { $('#encajaCom').innerHTML = notasHTML(avisosCom(state.com.acciones, state.com, state.perfil, state.precio), 'Tienes mensaje, al menos tres acciones repartidas por el recorrido, una para después de la venta y una forma de medir.'); }
   function drawLlevaCom() {
@@ -2308,7 +2366,8 @@
     if (has(p.vende, 'digital')) A('app', 'Producto digital publicado y cuentas de desarrollador o de la plataforma');
     A('canales', 'Tus canales de venta abiertos' + (c.length ? ': ' + c.map(function (k) { return CANAL[k].n.toLowerCase(); }).join(', ') : ''));
     A('comunica', 'Lo que necesitan tus primeras acciones de comunicación');
-    if (p.regulado === 'si' || p.regulado === 'nose') A('norma', p.regulado === 'nose' ? 'Averiguar si tu sector tiene reglas especiales de venta o publicidad' : 'Cumplir las reglas especiales de tu sector');
+    if (p.regulado === 'si') p.sector.forEach(function (k) { if (SECT[k] && SECT[k].dia1) A(SECT[k].dia1[0], SECT[k].dia1[1]); });
+    if (p.regulado === 'si' || p.regulado === 'nose') A('norma', p.regulado === 'nose' ? 'Averiguar si lo que vendes tiene leyes propias de venta o de publicidad' : 'Revisar las leyes propias de tu sector antes de abrir');
     return L;
   }
   var EST = [['', 'Elige…'], ['gratis', 'Ya lo tengo o es gratis'], ['cuesta', 'Cuesta dinero antes de abrir'], ['no', 'No lo necesito']];
@@ -2360,7 +2419,7 @@
     if (sinFecha) A.push({ id: 'sinfecha', t: 'pista', m: (sinFecha === 1 ? 'Una acción de la parada 4 no tiene' : sinFecha + ' acciones de la parada 4 no tienen') + ' fecha en el calendario.' });
     if (L.forma && !L.valCuando) A.push({ id: 'valfecha', t: 'pista', m: 'Pon tu validación en el calendario: va antes de la apertura.' });
     if (L.valCuando && SEM_IDS.indexOf(L.valCuando) >= 2 && L.forma !== 'suave') A.push({ id: 'valtarde', t: 'pista', m: 'Tu validación llega después de abrir. Lo normal es validar <b>antes</b> de gastar en la apertura.' });
-    if (perfil.regulado === 'nose') A.push({ id: 'nose', t: 'aviso', m: 'Te quedó pendiente comprobar si tu sector tiene reglas especiales de venta o publicidad. Hazlo antes de abrir.' });
+    if (perfil.regulado === 'nose') A.push({ id: 'nose', t: 'aviso', m: 'Te quedó pendiente comprobar si lo que vendes tiene leyes propias de venta o de publicidad. Hazlo antes de abrir.' });
     return A;
   }
   (function selfTest() {
@@ -2653,12 +2712,13 @@
     suave: { t: 'Apertura suave', d: 'Abrir a un grupo pequeño de clientes antes de la apertura oficial, para probar y corregir.', m: 'apertura suave' },
     exito: { t: 'Criterio de éxito', d: 'La cifra que decides antes de validar y que te dirá si sigues adelante: cuántas personas, en cuánto tiempo.', m: 'criterio de éxito' },
     json: { t: 'Archivo JSON', d: 'Archivo de texto con tus respuestas ordenadas, que la herramienta sabe leer. Sirve para retomar el trabajo en otro equipo o cargarlo en otras herramientas.', m: 'archivo' },
+    regulado: { t: 'Sector regulado', d: 'Actividad que, además de las normas que valen para todos, tiene leyes propias que limitan a quién puedes vender, cómo, o qué puedes decir en un anuncio. Por ejemplo: tabaco, alcohol, alimentos, servicios sanitarios o cosmética.', m: 'sector regulado' },
     inversion: { t: 'Inversión inicial', d: 'Todo lo que hay que pagar antes de empezar a vender: local, material, web, stock, permisos.', m: 'inversión inicial' }
   };
   var GLOS_PASO = [
     { ctx: 'Términos para empezar', k: ['mkOp', 'mkEst', 'p4', 'ventaja'] },
     { ctx: 'Las cuatro decisiones', k: ['mkOp', 'mkEst', 'p4', 'c4', 'p7', 'buyer', 'bench', 'ventaja', 'provisional', 'medGanados'] },
-    { ctx: 'Tu negocio', k: ['buyer', 'bench', 'ventaja', 'iva', 'p7', 'suscripcion', 'desist'] },
+    { ctx: 'Tu negocio', k: ['buyer', 'bench', 'ventaja', 'regulado', 'iva', 'p7', 'suscripcion', 'desist'] },
     { ctx: 'La oferta', k: ['cartera', 'amplitud', 'profundidad', 'basico', 'real', 'aumentado', 'escalonada', 'ciclo', 'bcg', 'cuota', 'margen', 'validar', 'suscripcion'] },
     { ctx: 'El precio', k: ['provisional', 'valorPerc', 'penetracion', 'descremado', 'psicologico', 'elasticidad', 'dinamico', 'iva', 'comision', 'precioUnidad', 'margen'] },
     { ctx: 'Venta y entrega', k: ['canalDir', 'canalCorto', 'marketplace', 'comision', 'intensiva', 'desist', 'distancia', 'costeVar', 'costeFijo'] },
@@ -2681,7 +2741,7 @@
           if (n.parentNode.closest('.gl-term') || !(r = re.exec(n.nodeValue))) continue;
           var t = n.splitText(r.index); t.splitText(r[0].length);
           var b = document.createElement('button');
-          b.type = 'button'; b.className = 'gl-term'; b.dataset.g = k; b.textContent = t.nodeValue;
+          b.type = 'button'; b.className = 'gl-term'; b.dataset.g = k; b.title = GLOS[k].d.replace(/<[^>]+>/g, ''); b.textContent = t.nodeValue;
           t.parentNode.replaceChild(b, t);
           hechos[k] = 1; break;
         }
