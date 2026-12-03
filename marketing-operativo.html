@@ -751,7 +751,7 @@
   .qa p b { color: color-mix(in srgb, var(--c) 72%, var(--ink)); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--c) 16%, transparent) 62%); }
   .qa p b:has(.gl-term) { background: none; }
   .step.on .faq .qa { animation: rise .6s var(--ease) both; }
-  .step.on .faq .qa:nth-child(2) { animation-delay: .07s; } .step.on .faq .qa:nth-child(3) { animation-delay: .14s; } .step.on .faq .qa:nth-child(4) { animation-delay: .21s; }
+  .step.on .faq .qa:nth-child(2) { animation-delay: .07s; } .step.on .faq .qa:nth-child(3) { animation-delay: .14s; } .step.on .faq .qa:nth-child(4) { animation-delay: .21s; } .step.on .faq .qa:nth-child(5) { animation-delay: .28s; } .step.on .faq .qa:nth-child(6) { animation-delay: .35s; }
 
   /* las 4P y los cinco instrumentos */
   .prow { grid-template-columns: 228px 24px minmax(0, 1fr) 96px; padding: 20px 12px; margin: 0 -12px; border-radius: 12px; transition: background .25s; }
@@ -1216,15 +1216,15 @@
     <div class="step-head">
       <span class="step-num">Sesión 2 · Parada 2 · El precio</span>
       <h2 id="t4">Un precio provisional para cada producto</h2>
-      <p>Todavía no conoces tus costes, así que aquí no se calcula el beneficio. Vas a decidir <b>con qué lógica pones precio</b>, dónde te colocas frente a tu competencia y cuándo harás descuentos. Cuando calcules tus costes, comprobarás si estos precios te dan para vivir.</p>
+      <p>Todavía no conoces tus costes, así que aquí no se calcula el beneficio. Vas a decidir <b>con qué lógica pones precio</b> y dónde te colocas frente a tu competencia, y por qué lo haces así. Cuando calcules tus costes, comprobarás si estos precios te dan para vivir.</p>
     </div>
     <div class="stack">
       <div class="sec-h"><span class="sk">a</span><h3>Lo que tienes que saber</h3></div>
       <div class="faq">
         <div class="qa"><h3>¿Cómo se fija un precio?</h3><p>De tres formas: <b>por costes</b> (lo que te cuesta más un margen), <b>por competencia</b> (mirando lo que cobran otros) y <b>por valor percibido</b> (lo que tu cliente está dispuesto a pagar). Casi todos los negocios pequeños mezclan las dos primeras. Lo recomendable es partir del valor y comprobar después con los costes.</p></div>
         <div class="qa"><h3>¿Entro barato o caro?</h3><p>Con un <b>precio de penetración</b> entras por debajo para ganar clientes deprisa, pero luego cuesta subirlo. Con un <b>precio de descremado</b> entras alto para quien más lo valora y bajas más adelante. Si igualas a la competencia, tendrás que ganar por otra cosa.</p></div>
-        <div class="qa"><h3>¿Qué se hace hoy con el precio?</h3><p>Escalonarlo en la cartera, armar <b>paquetes</b>, usar precios psicológicos (9,90 €), cobrar por <b>bono o suscripción</b> y tener una política de descuentos con reglas: cuándo sí, para quién y cuándo no.</p></div>
-        <div class="qa"><h3>¿Compensa hacer un descuento?</h3><p>Depende de la <b>elasticidad</b>. Si la demanda es elástica, al bajar el precio se vende mucho más y puede compensar. Si es inelástica, se vende casi lo mismo y solo ganas menos. Si es unitaria, lo que pierdes por precio lo recuperas en ventas.</p></div>
+        <div class="qa"><h3>¿Qué se hace hoy con el precio?</h3><p>Escalonarlo en la cartera, armar <b>paquetes</b>, usar precios psicológicos (9,90 €), y cobrar por <b>bono o suscripción</b>.</p></div>
+        <div class="qa"><h3>¿Puedo cambiar el precio después?</h3><p>Sí, pero no cuesta lo mismo en los dos sentidos. <b>Bajarlo</b> es fácil y el cliente lo agradece. <b>Subirlo</b> cuesta, sobre todo si entraste barato. Por eso la forma de entrar se decide pensando ya en el precio que quieres tener dentro de un año.</p></div>
       </div>
       <div class="note"><span class="tag">¿Y el dinámico?</span><p>El <b>precio dinámico</b> cambia según la demanda del momento: hoteles en verano, entradas de un concierto, billetes de tren. No es poner precios distintos al azar ni cobrar más a quien parece que puede pagar.</p></div>
       <div class="calc" id="calc">
@@ -1280,6 +1280,11 @@
         </div>
       </div>
       <div class="field">
+        <label class="flab" for="p-porqueEnt">¿Por qué entras así?</label>
+        <span class="fhelp">Apóyate en tu competencia y en tu ventaja, y piensa qué pasará cuando quieras cambiar el precio.</span>
+        <textarea id="p-porqueEnt" data-bind="precio.porqueEnt" maxlength="500" rows="2"></textarea>
+      </div>
+      <div class="field">
         <span class="flab">Precio provisional de cada producto</span>
         <span class="fhelp" id="ivaHelp"></span>
         <div class="ptable" id="ptable"></div>
@@ -1287,17 +1292,6 @@
       <div class="pline-wrap">
         <div class="lh"><h3>Tus precios frente a la competencia</h3><span class="lg">La franja sombreada es la de tu competencia</span></div>
         <div id="pline"></div>
-      </div>
-      <div class="field">
-        <span class="flab" id="l-desc">Tu política de descuentos</span>
-        <div class="seg" role="radiogroup" aria-labelledby="l-desc">
-          <label><input type="radio" name="desc" value="nunca" data-bindr="precio.descuentos"><span>Sin descuentos</span></label>
-          <label><input type="radio" name="desc" value="momentos" data-bindr="precio.descuentos"><span>En momentos concretos</span></label>
-          <label><input type="radio" name="desc" value="grupos" data-bindr="precio.descuentos"><span>Para grupos concretos</span></label>
-          <label><input type="radio" name="desc" value="siempre" data-bindr="precio.descuentos"><span>Descuentos frecuentes</span></label>
-        </div>
-        <label class="sr-only" for="p-desc">Para quién y cuándo</label>
-        <textarea id="p-desc" data-bind="precio.descDet" maxlength="400" rows="2" placeholder="Para quién y cuándo. Ej.: un 10 % en la primera compra; nunca en el bono."></textarea>
       </div>
 
       <div class="sec-h"><span class="sk">d</span><h3>La norma</h3></div>
@@ -1401,6 +1395,8 @@
         <div class="qa"><h3>¿Qué es el recorrido del cliente?</h3><p>Las fases por las que pasa tu cliente: <b>descubre</b> que existes, te <b>compara</b> con otros, <b>compra</b>, <b>usa</b> lo que compró y, si le gusta, te <b>recomienda</b>. Cada acción tiene que ayudar en alguna de ellas.</p></div>
         <div class="qa"><h3>¿Informar, persuadir o recordar?</h3><p>Depende del ciclo de vida. Al lanzar, nadie te conoce: toca <b>informar</b>. Cuando hay competencia, <b>persuadir</b> con tu ventaja. Cuando ya te conocen, <b>recordar</b> que sigues ahí.</p></div>
         <div class="qa"><h3>¿Y después de la venta?</h3><p>Conseguir un cliente nuevo cuesta más que conservarlo. Lo que pasa después de comprar decide si <b>vuelve y te recomienda</b>. Para medirlo se usa el NPS: la pregunta «¿Nos recomendarías?», con nota del 0 al 10.</p></div>
+        <div class="qa"><h3>¿Cuándo hago descuentos?</h3><p>Con una <b>política con reglas</b>: cuándo sí, para quién y cuándo no. Por ejemplo, un 10 % en la primera compra y nunca en el bono. Si rebajas a menudo, el cliente aprende a esperar la rebaja, y un producto prémium pierde imagen.</p></div>
+        <div class="qa"><h3>¿Compensa hacer un descuento?</h3><p>Depende de la <b>elasticidad</b>. Si la demanda es elástica, al bajar el precio se vende mucho más y puede compensar. Si es inelástica, se vende casi lo mismo y solo ganas menos. Si es unitaria, lo que pierdes por precio lo recuperas en ventas.</p></div>
       </div>
       <div class="pmap kerin" role="list" aria-label="Los cinco instrumentos clásicos, hoy">
         <div class="prow" role="listitem"><div class="pp"><span>Publicidad</span></div><span class="ar" aria-hidden="true">→</span><div class="cc"><p>Anuncios en redes y buscadores, con poco presupuesto y dirigidos a gente muy concreta: por zona, edad o intereses.</p></div></div>
@@ -1622,7 +1618,7 @@
       com: { mensaje: '', acciones: [blankAcc0(), blankAcc0(), blankAcc0()], mide: '', clientesMes: '', nps: { p: '', n: '', d: '' } },
       lanz: { forma: '', formaDet: '', exitoN: '', exitoQue: '', exitoPlazo: '', planB: '', items: {}, extra: [], valCuando: '' },
       cartera: [blankProd(), blankProd(), blankProd()],
-      precio: { metodo: '', porque: '', estrategia: '', compMin: '', compMax: '', compUnidad: '', descuentos: '', descDet: '', calc: { pvp: '', iva: '21', com: '' } },
+      precio: { metodo: '', porque: '', estrategia: '', porqueEnt: '', compMin: '', compMax: '', compUnidad: '', calc: { pvp: '', iva: '21', com: '' } },
       canal: { sel: [], datos: {}, entrega: [], costeEnvio: '', plazo: '', pagaEnvio: '', devol: '', devolDet: '' } };
   };
   function blankAcc0() { return { q: '', fase: '', medio: '', inst: '', horas: '', gasto: '', cuando: '' }; }
@@ -1658,8 +1654,7 @@
     if (pr && typeof pr === 'object') {
       state.precio.metodo = has(['costes', 'competencia', 'valor'], pr.metodo) ? pr.metodo : '';
       state.precio.estrategia = has(['bajo', 'igual', 'alto'], pr.estrategia) ? pr.estrategia : '';
-      state.precio.descuentos = has(['nunca', 'momentos', 'grupos', 'siempre'], pr.descuentos) ? pr.descuentos : '';
-      state.precio.porque = str(pr.porque, 500); state.precio.descDet = str(pr.descDet, 400);
+      state.precio.porque = str(pr.porque, 500); state.precio.porqueEnt = str(pr.porqueEnt, 500);
       state.precio.compMin = str(pr.compMin, 9); state.precio.compMax = str(pr.compMax, 9); state.precio.compUnidad = str(pr.compUnidad, 40);
       var cc = pr.calc && typeof pr.calc === 'object' ? pr.calc : {};
       state.precio.calc = { pvp: str(cc.pvp, 9), iva: has(['21', '10', '4', '0'], cc.iva) ? cc.iva : '21', com: str(cc.com, 5) };
@@ -2057,8 +2052,6 @@
     var ent = maxRol('entrada'), pri = maxRol('principal'), pre = maxRol('premium');
     if (ent && pri && Math.min.apply(null, ent) > Math.max.apply(null, pri)) A.push({ id: 'entradacara', t: 'aviso', m: 'Tu producto de <b>entrada</b> es más caro que el principal. ¿Seguro que sirve para que te prueben?' });
     if (pre && pri && Math.max.apply(null, pre) < Math.min.apply(null, pri)) A.push({ id: 'premiumbarato', t: 'aviso', m: 'Tu producto <b>premium</b> es más barato que el principal.' });
-    if (pre && P.descuentos === 'siempre') A.push({ id: 'premiumdesc', t: 'aviso', m: 'Un producto premium con <b>descuentos frecuentes</b> enseña al cliente a esperar la rebaja y rebaja tu imagen.' });
-    if (P.estrategia === 'alto' && P.descuentos === 'siempre') A.push({ id: 'altodesc', t: 'aviso', m: 'Entras <b>por encima</b> de la competencia pero haces descuentos a menudo: el cliente acabará pagando el precio rebajado.' });
     var mn = num(P.compMin);
     if (mn != null && pri && Math.max.apply(null, pri) < mn) A.push({ id: 'bajotodos', t: 'pista', m: 'Tu producto principal está <b>por debajo de toda la competencia</b>. Solo aguanta si tus costes son más bajos; si no, es una guerra de precios. Lo comprobarás con los costes.' });
     var soloPart = has(perfil.paga, 'particulares') && !has(perfil.paga, 'empresas');
@@ -2069,7 +2062,7 @@
   (function selfTest() {
     var P = function (n, papel, precio) { return { n: n, papel: papel, precio: precio, iva: 'si' }; };
     var ids = function (A) { return A.map(function (a) { return a.id; }); };
-    var base = { metodo: 'valor', estrategia: 'igual', descuentos: 'momentos', compMin: '30' };
+    var base = { metodo: 'valor', estrategia: 'igual', compMin: '30' };
     console.assert(has(ids(avisosPrecio([P('A', 'entrada', '50'), P('B', 'principal', '40')], base, { paga: ['particulares'] })), 'entradacara'), 'entrada más cara');
     console.assert(avisosPrecio([P('A', 'entrada', '20'), P('B', 'principal', '40'), P('C', 'premium', '90')], base, { paga: ['particulares'] }).length === 0, 'precios correctos: sin avisos');
     console.assert(has(ids(avisosPrecio([P('B', 'principal', '20')], base, { paga: ['particulares'] })), 'bajotodos'), 'por debajo de la competencia');
@@ -2079,7 +2072,7 @@
     return A.length ? A.map(function (a) { return '<div class="note ' + (a.t === 'aviso' ? 'warn' : '') + '"><span class="tag">' + (a.t === 'aviso' ? 'Ojo' : 'Pista') + '</span><p>' + a.m + '</p></div>'; }).join('')
       : '<div class="note good"><span class="tag">Encaja</span><p>' + ok + '</p></div>';
   }
-  function drawEncajaPrecio() { $('#encajaPrecio').innerHTML = notasHTML(avisosPrecio(state.cartera, state.precio, state.perfil), 'Todos tus productos tienen precio, la escalera de precios sigue la de papeles y tu política de descuentos no choca con tu posición.'); }
+  function drawEncajaPrecio() { $('#encajaPrecio').innerHTML = notasHTML(avisosPrecio(state.cartera, state.precio, state.perfil), 'Todos tus productos tienen precio, la escalera de precios sigue la de papeles y tu precio principal no queda por debajo de toda la competencia.'); }
   function drawLlevaPrecio() {
     var nom = conNombre(), P = state.precio, mn = num(P.compMin), mx = num(P.compMax);
     $('#llevaPrecio').innerHTML = '<h3>Tus precios, listos para comprobar con los costes</h3>' +
@@ -2201,7 +2194,7 @@
   document.addEventListener('change', function (e) {
     var t = e.target, d = t.dataset || {};
     if (d.bindr && /^precio\.calc/.test(d.bindr)) drawCalc();
-    if (d.bindr && /^precio\.(metodo|estrategia|descuentos)/.test(d.bindr)) { drawEncajaPrecio(); drawLlevaPrecio(); }
+    if (d.bindr && /^precio\.(metodo|estrategia)/.test(d.bindr)) { drawEncajaPrecio(); drawLlevaPrecio(); }
     if (d.piva) { state.cartera[+d.pi].iva = t.value; save(); refreshPrecio(); }
     if (d.csel) {
       var s = state.canal.sel.filter(function (k) { return k !== t.value; }); if (t.checked) s.push(t.value);
@@ -2578,9 +2571,9 @@
       })) + '<p class="nt">★ Producto donde se nota mi ventaja competitiva.</p>' : '<p class="nr">Sin productos.</p>') +
       FOOT + '</section><section class="pg">' + cabecera('Plan de marketing operativo', 'Precio, venta y entrega') + '<h2 class="first">2 · Mis precios</h2>' +
       '<p class="ln"><b>Método:</b> ' + (METODOS[P.metodo] || 'sin elegir').toLowerCase() + '. <b>Entrada:</b> ' + ({ bajo: 'por debajo de la competencia', igual: 'al nivel de la competencia', alto: 'por encima de la competencia' }[P.estrategia] || 'sin elegir') + '. <b>Competencia:</b> ' + (num(P.compMin) != null || num(P.compMax) != null ? eur(num(P.compMin)) + ' a ' + eur(num(P.compMax)) + (P.compUnidad.trim() ? ' por ' + esc(P.compUnidad.trim()) : '') : 'sin franja') + '.</p>' +
-      (P.porque.trim() ? '<p class="ln"><b>Por qué:</b> ' + esc(P.porque.trim()) + '</p>' : '') +
+      (P.porque.trim() ? '<p class="ln"><b>Por qué este método:</b> ' + esc(P.porque.trim()) + '</p>' : '') +
+      (P.porqueEnt.trim() ? '<p class="ln"><b>Por qué entro así:</b> ' + esc(P.porqueEnt.trim()) + '</p>' : '') +
       (nom.length ? tabla(['Producto', 'Precio provisional', 'Unidad'], nom.map(function (x) { var v = num(x.precio); return [esc(x.n.trim()), v == null ? '<span class="nr">Sin precio</span>' : eur(v) + (x.iva === 'no' ? ' + IVA' : ''), esc(x.unidad.trim() || '—')]; })) : '') +
-      '<p class="ln"><b>Descuentos:</b> ' + ({ nunca: 'sin descuentos', momentos: 'en momentos concretos', grupos: 'para grupos concretos', siempre: 'frecuentes' }[P.descuentos] || 'sin decidir') + (P.descDet.trim() ? '. ' + esc(P.descDet.trim()) : '') + '</p>' +
       '';
 
     var acc = accNombradas().slice().sort(function (a, b) { return FASE_ORDEN.indexOf(a.fase) - FASE_ORDEN.indexOf(b.fase); }), T = totales();
@@ -2720,9 +2713,9 @@
     { ctx: 'Las cuatro decisiones', k: ['mkOp', 'mkEst', 'p4', 'c4', 'p7', 'buyer', 'bench', 'ventaja', 'provisional', 'medGanados'] },
     { ctx: 'Tu negocio', k: ['buyer', 'bench', 'ventaja', 'regulado', 'iva', 'p7', 'suscripcion', 'desist'] },
     { ctx: 'La oferta', k: ['cartera', 'amplitud', 'profundidad', 'basico', 'real', 'aumentado', 'escalonada', 'ciclo', 'bcg', 'cuota', 'margen', 'validar', 'suscripcion'] },
-    { ctx: 'El precio', k: ['provisional', 'valorPerc', 'penetracion', 'descremado', 'psicologico', 'elasticidad', 'dinamico', 'iva', 'comision', 'precioUnidad', 'margen'] },
+    { ctx: 'El precio', k: ['provisional', 'valorPerc', 'penetracion', 'descremado', 'psicologico', 'dinamico', 'iva', 'comision', 'precioUnidad', 'margen'] },
     { ctx: 'Venta y entrega', k: ['canalDir', 'canalCorto', 'marketplace', 'comision', 'intensiva', 'desist', 'distancia', 'costeVar', 'costeFijo'] },
-    { ctx: 'Comunicación', k: ['medPropios', 'medPagados', 'medGanados', 'recorrido', 'ciclo', 'nps', 'cac', 'exclusion', 'buyer', 'costeFijo'] },
+    { ctx: 'Comunicación', k: ['medPropios', 'medPagados', 'medGanados', 'recorrido', 'ciclo', 'nps', 'elasticidad', 'cac', 'exclusion', 'buyer', 'costeFijo'] },
     { ctx: 'Lanzamiento', k: ['validar', 'espera', 'preventa', 'suave', 'exito', 'inversion', 'distancia'] },
     { ctx: 'Revisión y entrega', k: ['mkOp', 'costeVar', 'costeFijo', 'inversion', 'json'] }
   ];
@@ -2799,7 +2792,7 @@
   }).join('');
   /* color e icono de cada paso, iconos de la teoría y de las 4P */
   var PASO_DECO = { 1: ['var(--acc)', 'book'], 2: ['var(--acc)', 'user'], 3: ['var(--v-costes)', 'box'], 4: ['var(--v-dif)', 'tag'], 5: ['var(--v-enfdif)', 'truck'], 6: ['var(--v-enfcostes)', 'mega'], 7: ['var(--acc)', 'rocket'], 8: ['var(--ink)', 'checkdoc'] };
-  var QA_IC = { 1: ['refresh', 'users', 'compass', 'tag'], 3: ['layers', 'target', 'sprout', 'curve'], 4: ['scale', 'updown', 'sliders', 'percent'], 5: ['route', 'store', 'truck', 'pin'], 6: ['mega', 'route', 'chat', 'heart'], 7: ['flask', 'list', 'flag', 'wallet'] };
+  var QA_IC = { 1: ['refresh', 'users', 'compass', 'tag'], 3: ['layers', 'target', 'sprout', 'curve'], 4: ['scale', 'updown', 'sliders', 'clock'], 5: ['route', 'store', 'truck', 'pin'], 6: ['mega', 'route', 'chat', 'heart', 'tag', 'percent'], 7: ['flask', 'list', 'flag', 'wallet'] };
   steps.forEach(function (s, i) {
     var D = PASO_DECO[i]; if (!D) return;
     s.style.setProperty('--pc', D[0]);
@@ -2927,7 +2920,7 @@
       { n: 'Sesión suelta', d: 'Una sesión de una hora para quien solo necesita algo puntual.', papel: 'comple', anade: 'Reserva por WhatsApp con 24 horas de antelación.', ventaja: false, cuando: 'dia1', precio: '45', unidad: 'por sesión', iva: 'si', canales: ['web', 'redes'] },
       { n: 'Programa tras una operación', d: 'Ocho semanas de recuperación tras una prótesis de cadera o rodilla.', papel: 'premium', anade: 'Plan de ejercicios en vídeo, dos sesiones por semana y contacto con el médico de familia.', ventaja: true, cuando: 'luego', precio: '560', unidad: 'por programa', iva: 'si', canales: ['web', 'persona'] }
     ],
-    precio: { metodo: 'valor', porque: 'Quien contrata es la familia, que valora no tener que llevar a su madre o a su padre a la clínica y recibir un informe. Por eso cobro como el fisioterapeuta a domicilio, aunque la clínica sea más barata.', estrategia: 'igual', compMin: '35', compMax: '45', compUnidad: 'sesión', descuentos: 'grupos', descDet: 'La primera valoración se descuenta del bono si se contrata ese mismo día. Nunca hay descuentos en el programa.', calc: { pvp: '45', iva: '0', com: '1,5' } },
+    precio: { metodo: 'valor', porque: 'Quien contrata es la familia, que valora no tener que llevar a su madre o a su padre a la clínica y recibir un informe. Por eso cobro como el fisioterapeuta a domicilio, aunque la clínica sea más barata.', estrategia: 'igual', compMin: '35', compMax: '45', compUnidad: 'sesión', porqueEnt: 'Me pongo al nivel del fisioterapeuta a domicilio porque doy lo mismo que él en casa y además el informe a la familia. Si entrara más barato parecería peor, y luego me costaría subir.', calc: { pvp: '45', iva: '0', com: '1,5' } },
     canal: { sel: ['web', 'redes', 'persona'], datos: { web: { pct: '1,5', fija: '15', fuente: 'Pago con tarjeta en la web y alojamiento de la web (supuesto del ejemplo)' }, redes: { pct: '0', fija: '0', fuente: 'Reservas por WhatsApp Business' }, persona: { pct: '0', fija: '0', fuente: 'Charlas en centros de mayores y farmacias' } }, entrega: ['casa'], costeEnvio: '6', plazo: 'Cita en 3 días como máximo', pagaEnvio: 'yo', devol: 'ley', devolDet: 'El bono se puede anular en 14 días desde la compra; si ya se han hecho sesiones, se pagan las hechas.' },
     com: { mensaje: 'Tu madre, atendida en casa por la misma fisioterapeuta, y tú, informada después de cada sesión.', mide: 'Cuántas valoraciones acaban en bono y cuántas familias llegan por recomendación. Pasaré la pregunta del NPS cada dos meses.', clientesMes: '8', nps: { p: '14', n: '4', d: '2' },
       acciones: [
