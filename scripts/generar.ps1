@@ -325,7 +325,7 @@ function ItemsTema($c, [string]$href, [switch]$largo) {
 
 # Menú (barra fija, desplegable de escritorio y hoja del móvil). $base: ruta hasta la raíz ('../')
 function Menu([string]$base, [string]$actual = '') {
-  $otras = @(
+  $otras = @(,
     @("$($base)criterios/", 'Por criterios de evaluación', 'Resultados de aprendizaje y criterios'))
   # Tarjeta por camino, encabezada por su materia (IPE 1, IPE 2): así lo busca el alumnado.
   # La espora de la esquina repite el color de la tarjeta del camino en la portada.
