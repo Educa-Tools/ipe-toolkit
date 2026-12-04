@@ -375,7 +375,7 @@ $Simbolo
         <li><a href="$($base)#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <a class="btn nav-cta" href="$($base)generador.html">Prueba el generador</a>
+    <a class="btn btn-sec nav-cta" href="$($base)generador.html">Prueba el generador</a>
     <button type="button" class="btn btn-sec nav-movil" id="hojaBtn" aria-expanded="false" aria-controls="hoja">Menú</button>
   </div>
   <div class="mega wrap" id="mega">
