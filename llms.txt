@@ -16,7 +16,7 @@ Cómo llamarla: no hay API ni cuentas. Elige el recurso en el catálogo de abajo
 
 Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace «abrir»). Las duraciones son aproximadas, para sesiones de clase de 50 minutos.
 
-El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» (https://esplora.es/trabajar/) y «Emprendimiento» (https://esplora.es/emprender/). Las mismas herramientas están también ordenadas por materia (https://esplora.es/materias/) y por criterios de evaluación (https://esplora.es/criterios/).
+El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» (https://esplora.es/trabajar/) y «Emprendimiento» (https://esplora.es/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 por bloques (https://esplora.es/ipe-1/) e IPE 2 por unidades didácticas (https://esplora.es/ipe-2/), y por criterios de evaluación (https://esplora.es/criterios/).
 
 ## Trabajo por cuenta ajena · 1. Prevención de Riesgos Laborales
 
@@ -36,8 +36,8 @@ El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por c
 
 ## Trabajo por cuenta ajena · 3. Seguridad Social
 
-- [Asistente de determinación de contingencias](https://esplora.es/recursos/determinacion-contingencias/): Recorre el procedimiento: calificación, EVI, INSS, reclamación previa y vía judicial. (IPE 1, bloque 2, ≈ 15 min) · [abrir](https://esplora.es/determinacioncontingencias.html)
-- [Prestaciones de la Seguridad Social](https://esplora.es/recursos/prestaciones-seguridad-social/): Incapacidad temporal, nacimiento y desempleo: ficha, comprobador de requisitos, calculadora, casos y glosario. (IPE 1, bloque 2, ≈ 40 min, con informe en PDF) · [abrir](https://esplora.es/prestaciones.html)
+- [Asistente de determinación de contingencias](https://esplora.es/recursos/determinacion-contingencias/): Recorre el procedimiento: calificación, EVI, INSS, reclamación previa y vía judicial. (IPE 1, bloque 3, ≈ 15 min) · [abrir](https://esplora.es/determinacioncontingencias.html)
+- [Prestaciones de la Seguridad Social](https://esplora.es/recursos/prestaciones-seguridad-social/): Incapacidad temporal, nacimiento y desempleo: ficha, comprobador de requisitos, calculadora, casos y glosario. (IPE 1, bloque 3, ≈ 40 min, con informe en PDF) · [abrir](https://esplora.es/prestaciones.html)
 
 ## Emprendimiento · 1. Emprendimiento, innovación y sostenibilidad
 
@@ -49,7 +49,7 @@ El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por c
 ## Emprendimiento · 2. Análisis del entorno, sector y mercado
 
 - [Análisis PESTEL](https://esplora.es/recursos/analisis-pestel/): Mapa de impacto de los factores del entorno general, con dossier imprimible. (IPE 2, unidad didáctica 2, ≈ 40 min, con informe en PDF) · [abrir](https://esplora.es/pestel.html)
-- [Las cinco fuerzas de Porter](https://esplora.es/recursos/analisis-porter/): Mide las cinco fuerzas con 25 factores y saca el nivel de rivalidad y la respuesta estratégica. (≈ 50 min, con informe en PDF) · [abrir](https://esplora.es/porter.html)
+- [Las cinco fuerzas de Porter](https://esplora.es/recursos/analisis-porter/): Mide las cinco fuerzas con 25 factores y saca el nivel de rivalidad y la respuesta estratégica. (IPE 2, unidad didáctica 2, ≈ 50 min, con informe en PDF) · [abrir](https://esplora.es/porter.html)
 - [DAFO cruzado](https://esplora.es/recursos/dafo-came/): Diagnostica tu proyecto con el DAFO y crúzalo para sacar cuatro estrategias con las que decidir qué hacer. (IPE 2, unidad didáctica 2, ≈ 45 min, con informe en PDF) · [abrir](https://esplora.es/dafocame.html)
 - [Benchmarking de la competencia](https://esplora.es/recursos/benchmarking-competencia/): Investiga a tus competidores (qué ofrecen, a cuánto y cómo), colócalos en un mapa de posición y descubre dónde queda hueco para tu proyecto. (IPE 2, unidad didáctica 2, ≈ 50 min, con informe en PDF) · [abrir](https://esplora.es/benchmarking.html)
 - [Ventaja competitiva](https://esplora.es/recursos/ventaja-competitiva/): Reparte tus recursos entre seis palancas, descubre qué estrategia de Porter sale de tu reparto y pon a prueba tu ventaja frente a la competencia. (IPE 2, unidad didáctica 2, ≈ 50 min, con informe en PDF) · [abrir](https://esplora.es/ventaja-competitiva.html)

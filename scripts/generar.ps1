@@ -11,7 +11,7 @@
 
   Qué escribe (todo se puede volver a generar; no edites esos archivos a mano):
     - trabajar/, emprender/        página de cada camino, con sus temas y herramientas
-    - materias/, criterios/        las mismas herramientas por materia y por criterio de evaluación
+    - criterios/                   las mismas herramientas por criterio de evaluación (materias/ solo lleva a la portada)
     - ipe-1/, ipe-2/…              página de cada materia (misma dirección y anclajes #b1, #ud2…)
     - recursos/<slug>/index.html   ficha de cada herramienta (o guía larga, si hay data/fichas/<slug>.md)
     - index.html                   solo lo que va entre marcas <!-- generado:NOMBRE:inicio --> y :fin
@@ -326,7 +326,6 @@ function ItemsTema($c, [string]$href, [switch]$largo) {
 # Menú (barra fija, desplegable de escritorio y hoja del móvil). $base: ruta hasta la raíz ('../')
 function Menu([string]$base, [string]$actual = '') {
   $otras = @(
-    @("$($base)materias/", 'Por materia', 'IPE 1 e IPE 2, por bloques y unidades'),
     @("$($base)criterios/", 'Por criterios de evaluación', 'Resultados de aprendizaje y criterios'))
   # Tarjeta por camino, encabezada por su materia (IPE 1, IPE 2): así lo busca el alumnado.
   # La espora de la esquina repite el color de la tarjeta del camino en la portada.
@@ -422,7 +421,8 @@ function PieNuevo([string]$base) {
       <div>
         <h2>Para docentes</h2>
         <ul>
-          <li><a href="$($base)materias/">Por materia</a></li>
+          <li><a href="$($base)ipe-1/">IPE 1 por bloques</a></li>
+          <li><a href="$($base)ipe-2/">IPE 2 por unidades didácticas</a></li>
           <li><a href="$($base)criterios/">Por criterios de evaluación</a></li>
           <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
         </ul>
@@ -572,7 +572,7 @@ $($secciones -join "`n")
 </div>
 <div class="wrap">
   <div class="vacio" id="vacio" hidden>
-    <p>Ninguna herramienta de este camino coincide con «<span id="vacioQ"></span>». Prueba con otra palabra o busca <a href="../materias/">por materia</a>.</p>
+    <p>Ninguna herramienta de este camino coincide con «<span id="vacioQ"></span>». Prueba con otra palabra o búscala <a href="../#caminos">por módulo en la portada</a>.</p>
     <button type="button" class="btn btn-sec" id="borrar">Borrar la búsqueda</button>
   </div>
 </div>
@@ -585,20 +585,24 @@ $otroHtml
 
 # ---------- Materias: materias/ (todas) e ipe-1/, ipe-2/ (una cada una) ----------
 "Páginas de materia"
+# Un bloque o unidad con la cabecera de la portada: número grande, «Bloque 1», título, frase y miniaturas.
+# La usan la portada (dentro de cada módulo, con h4) e ipe-1/, ipe-2/ (con h2). $id: el id del bloque.
+function UdBloque($m, $u, [string]$base, [string]$id, [string]$etiq) {
+  $w = PalabraUnidad $m
+  $deU = @($u.herramientas | Where-Object { $H[$_] })
+  $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
+  @"
+    <div class="ud" id="$id">
+      <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><$etiq><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</$etiq>$res</div>
+      $(Rejilla $deU $base)
+    </div>
+"@
+}
+function UdsConHerr($m) { @($m.unidades | Where-Object { $_.herramientas | Where-Object { $H[$_] } }) }   # lo que no existe no se muestra
 function SeccionMateria($m, [string]$nivel = 'h2', [switch]$soloUnidades) {
   $w = PalabraUnidad $m
   $suyas = @($m.unidades | ForEach-Object { $_.herramientas } | Where-Object { $H[$_] } | Select-Object -Unique)
-  $unidades = foreach ($u in $m.unidades) {
-    $deU = @($u.herramientas | Where-Object { $H[$_] })
-    if (-not $deU) { continue }   # lo que no existe no se muestra
-    $hid = "$($w.abrev.ToLower())$($u.n)"
-    @"
-  <div class="unidad" id="$hid">
-    <h3><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</h3>
-    $(Rejilla $deU '../' -conTema)
-  </div>
-"@
-  }
+  $unidades = foreach ($u in (UdsConHerr $m)) { UdBloque $m $u '../' "$($w.abrev.ToLower())$($u.n)" 'h2' }
   if ($soloUnidades) { return ($unidades -join "`n") }
   @"
 <section class="materia" id="$(CarpetaModulo $m)" aria-labelledby="$(CarpetaModulo $m)-t">
@@ -609,11 +613,27 @@ $($unidades -join "`n")
 "@
 }
 $conHerr = @($materias | Where-Object { $_.unidades | Where-Object { $_.herramientas | Where-Object { $H[$_] } } })
-$pastillas = '<nav class="pastillas" aria-label="Materias">' + (($conHerr | ForEach-Object { '<a href="#' + (CarpetaModulo $_) + '">' + (Esc $_.tag) + '</a>' }) -join '') + '</nav>'
-$main = (PanelPagina 'Por materia' 'Herramientas por materia' 'Las mismas herramientas, ordenadas según la secuencia de bloques y unidades didácticas de cada módulo. Cada herramienta tiene una única ficha, común a todas las materias en las que se utiliza.' $pastillas) +
-  "<div class=""wrap"">`n$(($conHerr | ForEach-Object { SeccionMateria $_ }) -join "`n")`n</div>`n" +
-  '<div class="wrap"><p class="nota">También puedes verlas <a href="../criterios/">por criterios de evaluación</a> o <a href="../#caminos">por módulo en la portada</a>.</p></div>'
-Escribir 'materias/index.html' (PaginaNueva @{ titulo = 'Herramientas por materia: IPE 1 e IPE 2 · Esplora'; desc = 'Herramientas interactivas de Esplora ordenadas por materia: IPE 1 por bloques e IPE 2 por unidades didácticas, con una ficha para cada una.'; ruta = 'materias/'; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Por materia', "$Sitio/materias/"))) })
+# materias/ (dic-2026): ya no es una página. Lo hace el selector de módulos de la portada; la dirección
+# se mantiene para los enlaces compartidos y lleva allí (sin JavaScript, con la meta refresh).
+$redirMaterias = @"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Generado por scripts/generar.ps1: materias/ lleva al selector de módulos de la portada. No lo edites a mano. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas por módulo · Esplora</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="$Sitio/">
+<meta http-equiv="refresh" content="0; url=../#caminos">
+<script>location.replace('../' + (location.hash && /^#ipe-[12]$/.test(location.hash) ? location.hash : '#caminos'));</script>
+</head>
+<body>
+<p>Las herramientas por módulo están ahora en la portada: <a href="../#caminos">IPE 1 e IPE 2</a>.</p>
+</body>
+</html>
+"@
+Escribir 'materias/index.html' $redirMaterias
 
 foreach ($m in $conHerr) {
   $carpeta = CarpetaModulo $m
@@ -623,7 +643,7 @@ foreach ($m in $conHerr) {
   $desc = Recortar "$($m.tag) · $($m.nombre) (FP): $($m.descripcion) $n recursos gratis, en el navegador y sin registro." 160
   $main = (PanelPagina (Esc $m.tag) "$(Esc $m.tag) · $(Esc $m.nombre)" "$(Esc $m.descripcion) $n herramientas para usar en clase, ordenadas por $(Esc $w.plural)." '' $m.lema) +
     "<div class=""wrap"">`n$(SeccionMateria $m -soloUnidades)`n</div>`n" +
-    '<div class="wrap"><p class="nota">Todas las materias en <a href="../materias/">Por materia</a>. Las mismas herramientas, por temas, en <a href="../trabajar/">Trabajo por cuenta ajena</a> y <a href="../emprender/">Emprendimiento</a>.</p></div>'
+    '<div class="wrap"><p class="nota">Los dos módulos, en la <a href="../#caminos">portada</a>. Las mismas herramientas, por temas, en <a href="../trabajar/">Trabajo por cuenta ajena</a> y <a href="../emprender/">Emprendimiento</a>.</p></div>'
   Escribir "$carpeta/index.html" (PaginaNueva @{ titulo = $titulo; desc = $desc; ruta = "$carpeta/"; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @($m.tag, "$Sitio/$carpeta/"))) })
 }
 
@@ -858,17 +878,7 @@ foreach ($m in $conHerr) {
       <span class="formas"><svg viewBox="28.5 14.5 340.8 372.5" style="--c:$($ce[0]);--s:72px;--x:0px;--y:0px;--r:$($ce[1])deg" aria-hidden="true"><use href="#simbolo" fill="currentColor"/></svg></span>
     </a>
 "@
-  $bloques = foreach ($u in $uds) {
-    $deU = @($u.herramientas | Where-Object { $H[$_] })
-    $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
-    # Cabecera de la unidad: número grande a la izquierda; a su lado, «Bloque 1», el título y la frase
-    @"
-    <div class="ud" id="$car-$($w.abrev.ToLower())$($u.n)">
-      <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><h4><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</h4>$res</div>
-      $(Rejilla $deU '')
-    </div>
-"@
-  }
+  $bloques = foreach ($u in $uds) { UdBloque $m $u '' "$car-$($w.abrev.ToLower())$($u.n)" 'h4' }
   $paneles += @"
   <div class="mod-panel" id="$car" aria-labelledby="mod-$car-t">
     <h3 class="sr" id="mod-$car-t">$(Esc $m.tag) por $(Esc $w.plural)</h3>
@@ -914,6 +924,26 @@ Rellenar 'datos-js' ("`n<script>window.ESPLORA = { guarda: $jsonG, antiguos: $js
 
 $idx = ConVersion $idx
 if ($idx -ne [IO.File]::ReadAllText($rutaIndex, $utf8)) { [IO.File]::WriteAllText($rutaIndex, $idx, $utf8); "  escrito   index.html" } else { "  igual     index.html" }
+
+# ---------- Páginas sueltas (legales y Sobre Esplora): el mismo menú y el mismo pie que el resto ----------
+# Escritas a mano; aquí solo se rellena lo que va entre <!-- generado:menu:… --> y <!-- generado:pie:… -->.
+# Siguen en tema claro (sin la clase tema-auto) y su texto lleva las clases doc y texto en <main>.
+"Páginas sueltas"
+foreach ($rel in @($Legales.Keys) + 'sobre-esplora.html') {
+  $ruta = Join-Path $Root $rel
+  if (-not (Test-Path $ruta)) { $avisos.Add("No existe $rel."); continue }
+  $txt = [IO.File]::ReadAllText($ruta, $utf8)
+  $nl = if ($txt.Contains("`r`n")) { "`r`n" } else { "`n" }
+  $nuevo = $txt
+  foreach ($par in @(@('menu', (Menu './')), @('pie', (PieNuevo './')))) {
+    $re = "(?s)(<!-- generado:$($par[0]):inicio -->).*?(<!-- generado:$($par[0]):fin -->)"
+    if (-not [regex]::IsMatch($nuevo, $re)) { $avisos.Add("$rel no tiene las marcas generado:$($par[0])."); continue }
+    $c = ($nl + $par[1] + $nl).Replace("`r`n", "`n").Replace("`n", $nl)
+    $nuevo = [regex]::Replace($nuevo, $re, { param($x) $x.Groups[1].Value + $c + $x.Groups[2].Value })
+  }
+  $nuevo = ConVersion $nuevo
+  if ($nuevo -ne $txt) { [IO.File]::WriteAllText($ruta, $nuevo, $utf8); "  escrito   $rel" } else { "  igual     $rel" }
+}
 
 # ---------- Herramientas: pie legal y canonical ----------
 "Herramientas"
@@ -998,7 +1028,6 @@ foreach ($url in $paraCompartir) {
 "Índices"
 $urls = @("$Sitio/")
 foreach ($c in $db.caminos) { if ((TemasVisibles $c).Count) { $urls += "$Sitio/$($c.id)/" } }
-$urls += "$Sitio/materias/"
 if ($db.curriculo) { $urls += "$Sitio/criterios/" }
 foreach ($m in $materias) { if ($entradas | Where-Object { $_.m -eq $m }) { $urls += "$Sitio/$(CarpetaModulo $m)/" } }
 foreach ($e in $entradas) { $urls += "$Sitio/recursos/$($e.t.slug)/" }
@@ -1032,7 +1061,7 @@ Cómo llamarla: no hay API ni cuentas. Elige el recurso en el catálogo de abajo
 
 Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace «abrir»). Las duraciones son aproximadas, para sesiones de clase de 50 minutos.
 
-El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por materia ($Sitio/materias/) y por criterios de evaluación ($Sitio/criterios/).
+El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 por bloques ($Sitio/ipe-1/) e IPE 2 por unidades didácticas ($Sitio/ipe-2/), y por criterios de evaluación ($Sitio/criterios/).
 "@
 $llms += "`n`n"
 # Por camino y tema, con la materia y la unidad de cada herramienta entre corchetes

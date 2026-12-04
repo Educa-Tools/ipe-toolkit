@@ -77,8 +77,9 @@
       "descripcion": "Prevención de riesgos, derecho del trabajo, Seguridad Social e itinerario profesional.",
       "unidades": [
         { "n": 1, "titulo": "Prevención de Riesgos Laborales",           "icono": "shield", "resumen": "Los riesgos de cada puesto, los daños que pueden causar, cómo se evalúan y cómo se organiza la prevención en la empresa.", "herramientas": ["patologias", "ruta22", "simuladorprl", "orgpreventiva", "matrizriesgos", "enfprofesionales", "guiaruido"] },
-        { "n": 2, "titulo": "Derecho del trabajo y Seguridad Social",    "icono": "scale",  "resumen": "De dónde salen las normas laborales, qué hay en una nómina y qué te cubre la Seguridad Social cuando no puedes trabajar.", "herramientas": ["piramide", "mapaue", "contingencias", "prestaciones", "casosnomina"] },
-        { "n": 3, "titulo": "Autoconocimiento e itinerario profesional", "icono": "target", "herramientas": [] }
+        { "n": 2, "titulo": "Derecho del trabajo",                       "icono": "scale",  "resumen": "De dónde salen las normas laborales, cuál manda cuando chocan y qué hay en una nómina.", "herramientas": ["piramide", "mapaue", "casosnomina"] },
+        { "n": 3, "titulo": "Seguridad Social",                          "icono": "shield", "resumen": "Qué te cubre la Seguridad Social cuando no puedes trabajar y cómo se decide qué contingencia es.", "herramientas": ["contingencias", "prestaciones"] },
+        { "n": 4, "titulo": "Autoconocimiento e itinerario profesional", "icono": "target", "herramientas": [] }
       ]
     },
     {
@@ -91,7 +92,7 @@
       "descripcion": "Emprendimiento, análisis del entorno, viabilidad e inserción laboral.",
       "unidades": [
         { "n": 1, "titulo": "Emprendimiento, innovación y sostenibilidad", "icono": "bulb",        "resumen": "Encontrar una idea de negocio, ponerla a prueba y ordenarla en un modelo de negocio.", "herramientas": ["generador", "fichaidea", "estrella", "canvas"] },
-        { "n": 2, "titulo": "Análisis del entorno, sector y mercado",     "icono": "chart",       "resumen": "Lo que rodea al proyecto: el entorno general, la competencia, la clientela y cómo llegar a ella.", "herramientas": ["pestel", "dafocame", "benchmarking", "ventaja", "buyer", "marketing"] },
+        { "n": 2, "titulo": "Análisis del entorno, sector y mercado",     "icono": "chart",       "resumen": "Lo que rodea al proyecto: el entorno general, la competencia, la clientela y cómo llegar a ella.", "herramientas": ["pestel", "porter", "dafocame", "benchmarking", "ventaja", "buyer", "marketing"] },
         { "n": 3, "titulo": "La viabilidad del proyecto emprendedor",     "icono": "checkshield", "resumen": "Si el proyecto sale adelante: la forma jurídica, la inversión inicial y cómo financiarla.", "herramientas": ["formajuridica", "inversion"] },
         { "n": 4, "titulo": "Empleabilidad e inserción laboral",          "icono": "compass",     "herramientas": [] }
       ]

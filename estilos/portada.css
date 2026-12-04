@@ -113,17 +113,6 @@
 .js .mod-panel.abierto{animation:mod-entra .35s var(--ease-out)}
 @keyframes mod-entra{from{opacity:0;transform:translateY(8px)}}
 .mod-aviso{font-size:clamp(18px,1.6vw,20px);line-height:1.5}
-/* Cabecera de cada bloque o unidad. Número grande en oliva en una columna de ancho fijo (el 1 y el 3
-   dejan el título en el mismo sitio) y, a su lado, «Bloque 1», el título y la frase, con un solo borde izquierdo.
-   El número mide justo lo que va de lo alto de «BLOQUE 1» a la línea base del título:
-   con --t (tamaño del título), esa distancia es 21.8px + .91·t; las cifras de Fraunces miden .71em de alto. */
-.ud{margin-top:72px;scroll-margin-top:calc(var(--nav-h) + 16px)}
-.ud-cab{--t:clamp(26px,3vw,36px);--n:calc((21.8px + .91 * var(--t)) / .71);display:grid;grid-template-columns:calc(var(--n) * .62) minmax(0,1fr);column-gap:24px;align-items:start;margin-bottom:32px;padding-top:24px;border-top:2px solid var(--ink)}
-.ud-num{grid-row:span 2;margin-top:4.4px;font:600 var(--n)/.71 var(--font-display);color:var(--accent);font-variant-numeric:lining-nums}
-.ud h4{margin:0;font:600 var(--t)/1.1 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
-.ud h4 span{display:block;margin-bottom:8px;font:600 13px/1.4 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.ud-cab p{grid-column:2;margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--ink-soft)}
-@media (max-width:620px){.ud{margin-top:56px}.ud-cab{column-gap:16px;padding-top:16px}.ud-cab p{font-size:16px}}
 .mod-mas{margin-top:40px;color:var(--ink-soft)}
 @media (max-width:860px){.modulo{padding:24px}.modulo .formas{right:20px;top:20px;width:48px;height:48px}.modulo .formas svg{width:48px;height:48px}}
 @media (max-width:620px){.modulos{grid-template-columns:minmax(0,1fr);gap:16px}}

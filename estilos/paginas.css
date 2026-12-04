@@ -60,15 +60,9 @@
 @media (max-width:800px){.otro .camino{grid-template-columns:1fr}.otro .camino .cab-cam{grid-row:auto}}
 
 /* Por materia */
-.pastillas{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.pastillas a{display:inline-flex;align-items:center;min-height:var(--tap);padding:8px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;text-decoration:none;transition:border-color .2s ease}
-@media (hover:hover) and (pointer:fine){.pastillas a:hover{border-color:var(--accent)}}
 .materia{padding-top:72px;scroll-margin-top:calc(var(--nav-h) + 16px)}
 .materia>h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
 .materia>p{margin-top:8px;color:var(--ink-soft)}
-.unidad{margin-top:48px;scroll-margin-top:calc(var(--nav-h) + 16px)}
-.unidad h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1.5px solid var(--ink);font-size:24px;line-height:1.2}
-.unidad h3 span{font:600 14px/1.4 var(--font-ui);letter-spacing:0;color:var(--ink-soft)}
 
 /* Por criterios */
 .ra{margin-top:32px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}

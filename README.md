@@ -10,7 +10,7 @@ Herramientas interactivas y recursos para **Itinerario Personal para la Empleabi
 ## Cómo está organizado
 
 - `index.html` — la portada. Está escrita a mano, pero lo que sale del catálogo (menú, caminos, índice, cifras, pie) lo rellena el generador entre marcas `<!-- generado:… -->`. No hace falta tocarla para añadir herramientas. Las cuatro ventanitas de «Cómo se usa» se eligen en su `data-herramientas`.
-- `trabajar/`, `emprender/`, `materias/`, `criterios/`, `ipe-1/`, `ipe-2/` y `recursos/<slug>/` — páginas que escribe el generador. No se editan a mano.
+- `trabajar/`, `emprender/`, `materias/` (solo redirige a la portada), `criterios/`, `ipe-1/`, `ipe-2/` y `recursos/<slug>/` — páginas que escribe el generador. No se editan a mano.
 - `estilos/` — `esplora.css` (colores y medidas, con modo oscuro en las páginas con la clase `tema-auto`), `comun.css` (menú, botones, ventanitas, banda y pie), `portada.css` y `paginas.css`.
 - `js/` — `esplora.js` (menú, mini dibujos, alturas iguales y buscador de los caminos), `miniaturas.js` (símbolo, iconos y dibujos de las ventanitas) y `portada.js` (lo propio de la portada y los enlaces antiguos con #).
 - `data/estructura.json` — **todo el contenido**, en cinco bloques:
@@ -51,7 +51,7 @@ Cada recurso toma el tipo de su módulo. Si alguno es de otro tipo (por ejemplo,
 pwsh scripts/generar.ps1
 ```
 
-   Crea o actualiza su ficha, su camino y su tema, `materias/`, `criterios/`, `ipe-1/` e `ipe-2/`, el menú y el índice de la portada, `sitemap.xml` y `llms.txt`, y añade la etiqueta canonical a la herramienta si le falta. Al final avisa si algo no cuadra (una herramienta sin camino o tema, un criterio que cita una herramienta que no existe, un slug repetido…). Los archivos generados no se editan a mano: se cambia el JSON y se vuelve a ejecutar.
+   Crea o actualiza su ficha, su camino y su tema, `materias/`, `criterios/`, `ipe-1/` e `ipe-2/`, el menú, los módulos de la portada, `sitemap.xml` y `llms.txt`, y añade la etiqueta canonical a la herramienta si le falta. Al final avisa si algo no cuadra (una herramienta sin camino o tema, un criterio que cita una herramienta que no existe, un slug repetido…). Los archivos generados no se editan a mano: se cambia el JSON y se vuelve a ejecutar.
 5. Guarda (commit) y sube a `main`. En uno o dos minutos está en la web.
 
 Usa siempre rutas relativas (`archivo.html`, no `/archivo.html`), para que funcionen tanto en `esplora.es` como en la dirección antigua.
@@ -63,7 +63,7 @@ Notas:
 ## Enlaces directos para compartir con la clase
 
 - `https://esplora.es/trabajar/` y `https://esplora.es/emprender/`: cada camino con sus temas. `#` + el `id` del tema baja a él (`emprender/#mercado`, `trabajar/#prevencion`).
-- `https://esplora.es/materias/`, `https://esplora.es/ipe-1/` e `https://esplora.es/ipe-2/`: por materia; `ipe-1/#b2` o `ipe-2/#ud1` bajan a un bloque o una unidad.
+- `https://esplora.es/ipe-1/` e `https://esplora.es/ipe-2/`: por materia (`materias/` lleva a la portada); `ipe-1/#b2` o `ipe-2/#ud1` bajan a un bloque o una unidad.
 - `https://esplora.es/criterios/`: por resultados de aprendizaje y criterios de evaluación.
 - `https://esplora.es/recursos/<slug>/`: ficha de una herramienta (por ejemplo, `recursos/dafo-came/`).
 - `https://esplora.es/#caminos`: el selector de módulos de la portada (IPE 1 / IPE 2); `#ipe-1` o `#ipe-2` lo abren ya elegido.
