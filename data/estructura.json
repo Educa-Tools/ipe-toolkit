@@ -76,8 +76,8 @@
       "nombre": "Itinerario Personal para la Empleabilidad I",
       "descripcion": "Prevención de riesgos, derecho del trabajo, Seguridad Social e itinerario profesional.",
       "unidades": [
-        { "n": 1, "titulo": "Prevención de Riesgos Laborales",           "icono": "shield", "herramientas": ["patologias", "ruta22", "simuladorprl", "orgpreventiva", "matrizriesgos", "enfprofesionales", "guiaruido"] },
-        { "n": 2, "titulo": "Derecho del trabajo y Seguridad Social",    "icono": "scale",  "herramientas": ["piramide", "mapaue", "contingencias", "prestaciones", "casosnomina"] },
+        { "n": 1, "titulo": "Prevención de Riesgos Laborales",           "icono": "shield", "resumen": "Los riesgos de cada puesto, los daños que pueden causar, cómo se evalúan y cómo se organiza la prevención en la empresa.", "herramientas": ["patologias", "ruta22", "simuladorprl", "orgpreventiva", "matrizriesgos", "enfprofesionales", "guiaruido"] },
+        { "n": 2, "titulo": "Derecho del trabajo y Seguridad Social",    "icono": "scale",  "resumen": "De dónde salen las normas laborales, qué hay en una nómina y qué te cubre la Seguridad Social cuando no puedes trabajar.", "herramientas": ["piramide", "mapaue", "contingencias", "prestaciones", "casosnomina"] },
         { "n": 3, "titulo": "Autoconocimiento e itinerario profesional", "icono": "target", "herramientas": [] }
       ]
     },
@@ -90,9 +90,9 @@
       "nombre": "Itinerario Personal para la Empleabilidad II",
       "descripcion": "Emprendimiento, análisis del entorno, viabilidad e inserción laboral.",
       "unidades": [
-        { "n": 1, "titulo": "Emprendimiento, innovación y sostenibilidad", "icono": "bulb",        "herramientas": ["generador", "fichaidea", "estrella", "canvas"] },
-        { "n": 2, "titulo": "Análisis del entorno, sector y mercado",     "icono": "chart",       "herramientas": ["pestel", "dafocame", "benchmarking", "ventaja", "buyer", "marketing"] },
-        { "n": 3, "titulo": "La viabilidad del proyecto emprendedor",     "icono": "checkshield", "herramientas": ["formajuridica", "inversion"] },
+        { "n": 1, "titulo": "Emprendimiento, innovación y sostenibilidad", "icono": "bulb",        "resumen": "Encontrar una idea de negocio, ponerla a prueba y ordenarla en un modelo de negocio.", "herramientas": ["generador", "fichaidea", "estrella", "canvas"] },
+        { "n": 2, "titulo": "Análisis del entorno, sector y mercado",     "icono": "chart",       "resumen": "Lo que rodea al proyecto: el entorno general, la competencia, la clientela y cómo llegar a ella.", "herramientas": ["pestel", "dafocame", "benchmarking", "ventaja", "buyer", "marketing"] },
+        { "n": 3, "titulo": "La viabilidad del proyecto emprendedor",     "icono": "checkshield", "resumen": "Si el proyecto sale adelante: la forma jurídica, la inversión inicial y cómo financiarla.", "herramientas": ["formajuridica", "inversion"] },
         { "n": 4, "titulo": "Empleabilidad e inserción laboral",          "icono": "compass",     "herramientas": [] }
       ]
     }

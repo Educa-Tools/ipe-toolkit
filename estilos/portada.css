@@ -55,7 +55,7 @@
 
 /* Seguir donde lo dejaste */
 /* La última usada en grande y las demás en un desplegable, en una sola barra */
-.seguir,.indice{--hover:color-mix(in srgb,var(--ink) 6%,transparent)}
+.seguir{--hover:color-mix(in srgb,var(--ink) 6%,transparent)}
 .seguir:not([hidden]){margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .seguir.sola{grid-template-columns:minmax(0,1fr)}
 .seg-card{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 24px 16px 16px}
@@ -93,9 +93,41 @@
   .seg-mas summary .seg-chev{margin-left:auto}
   .seg-lista{position:static;width:auto;max-height:none;padding:0 8px 8px;border:0;box-shadow:none}
 }
-.caminos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.caminos>li{display:grid;grid-row:span 4;grid-template-rows:subgrid}
-@media (max-width:860px){.caminos{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* ---------- Módulos: IPE 1 e IPE 2 se eligen y debajo se abren sus bloques o unidades ---------- */
+/* Las dos tarjetas comparten filas (subgrid): etiqueta, nombre, leyenda y «Ver sus…» a la misma altura */
+.modulos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.modulo{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:12px;padding:32px 40px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,translate .2s var(--ease-out),background-color .2s ease}
+.modulo:hover{border-color:var(--ink);box-shadow:4px 4px 0 var(--accent);translate:0 -2px}
+.modulo:active{translate:0}
+.modulo[aria-expanded="true"]{background:var(--surface);border-color:var(--ink);box-shadow:4px 4px 0 var(--accent)}
+.modulo .etq{padding:6px 16px;font-size:15px}
+.modulo[aria-expanded="true"] .etq{background:var(--ink);color:var(--bg)}
+.mod-nom{font:600 clamp(24px,2.4vw,30px)/1.15 var(--font-display);letter-spacing:-.015em;max-width:17ch;text-wrap:balance}
+.mod-ley{color:var(--ink-soft)}
+.mod-ir{align-self:end;display:inline-flex;align-items:center;gap:8px;padding-top:8px;font-weight:600}
+.mod-ir svg{width:20px;height:20px;transition:rotate .25s var(--ease-out)}
+.modulo[aria-expanded="true"] .mod-ir svg{rotate:180deg}
+.modulo .formas{right:32px;top:28px;width:72px;height:72px}
+.mod-panel{margin-top:48px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.js .mod-panel:not(.abierto){display:none}
+.js .mod-panel.abierto{animation:mod-entra .35s var(--ease-out)}
+@keyframes mod-entra{from{opacity:0;transform:translateY(8px)}}
+.mod-aviso{font-size:clamp(18px,1.6vw,20px);line-height:1.5}
+/* Cabecera de cada bloque o unidad. Número grande en oliva en una columna de ancho fijo (el 1 y el 3
+   dejan el título en el mismo sitio) y, a su lado, «Bloque 1», el título y la frase, con un solo borde izquierdo.
+   El número mide justo lo que va de lo alto de «BLOQUE 1» a la línea base del título:
+   con --t (tamaño del título), esa distancia es 21.8px + .91·t; las cifras de Fraunces miden .71em de alto. */
+.ud{margin-top:72px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.ud-cab{--t:clamp(26px,3vw,36px);--n:calc((21.8px + .91 * var(--t)) / .71);display:grid;grid-template-columns:calc(var(--n) * .62) minmax(0,1fr);column-gap:24px;align-items:start;margin-bottom:32px;padding-top:24px;border-top:2px solid var(--ink)}
+.ud-num{grid-row:span 2;margin-top:4.4px;font:600 var(--n)/.71 var(--font-display);color:var(--accent);font-variant-numeric:lining-nums}
+.ud h4{margin:0;font:600 var(--t)/1.1 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.ud h4 span{display:block;margin-bottom:8px;font:600 13px/1.4 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.ud-cab p{grid-column:2;margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--ink-soft)}
+@media (max-width:620px){.ud{margin-top:56px}.ud-cab{column-gap:16px;padding-top:16px}.ud-cab p{font-size:16px}}
+.mod-mas{margin-top:40px;color:var(--ink-soft)}
+@media (max-width:860px){.modulo{padding:24px}.modulo .formas{right:20px;top:20px;width:48px;height:48px}.modulo .formas svg{width:48px;height:48px}}
+@media (max-width:620px){.modulos{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media (prefers-reduced-motion:reduce){.modulo,.mod-ir svg{transition:none}.modulo:hover{translate:none}.js .mod-panel.abierto{animation:none}}
 
 /* ---------- Cómo se usa: pasos y vista ---------- */
 .pasos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
@@ -121,48 +153,8 @@
 .globo{position:absolute;z-index:2;max-width:220px;padding:12px 16px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4}
 @media (max-width:900px){.pasos{grid-template-columns:1fr}.vista{position:relative;top:0;min-height:0;padding:32px 16px}}
 
-/* ---------- Índice completo ---------- */
-/* Dos columnas con subgrid: cada tema queda a la altura de su pareja en la otra columna */
-.indice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px}
-.indice>div{display:grid;grid-row:span var(--filas,4);grid-template-rows:subgrid;align-content:start}
-.indice>div>h3{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:16px;border-bottom:1.5px solid var(--ink);font-size:24px;line-height:1.2}
-.indice>div>h3 a{text-decoration:none}
-.indice>div>h3 .etq{flex:none;font:600 13px/1.4 var(--font-ui)}
-.indice>div>h3 small{margin-left:auto;font:500 14px/1.4 var(--font-ui);color:var(--ink-soft);white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.indice>div>h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}}
-.tema-i{padding:8px 8px 8px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
-.tema-i h4{display:flex;align-items:center;gap:12px;margin:0;padding:8px 12px 12px;font:600 15px/1.35 var(--font-ui)}
-.tema-i h4 .num{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--lime-soft);color:#1E1C1A;font-size:13px;line-height:1}
-.tema-i h4 small{margin-left:auto;min-width:24px;font-weight:500;font-size:13px;color:var(--ink-soft);text-align:right}
-.tema-i ul{list-style:none;margin:0;padding:0}
-.tema-i li+li a{box-shadow:inset 0 1px 0 var(--line)}
-.tema-i li a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border-radius:8px;text-decoration:none;transition:background-color .15s ease}
-.tema-i li .c{width:8px;height:8px;margin-left:1px;border-radius:50%;background:var(--c)}
-.tema-i li b{font-weight:500}
-.tema-i li small{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tema-i li svg{width:16px;height:16px;color:var(--ink-soft);transition:transform .18s var(--ease-out),opacity .15s ease}
-/* Con ratón: la flecha solo aparece en la fila que se señala, y la fila se ilumina */
-@media (hover:hover) and (pointer:fine){
-  .tema-i li svg{opacity:0;transform:translateX(-4px)}
-  .tema-i li a:hover{background:var(--hover);box-shadow:none}
-  .tema-i li:hover+li a{box-shadow:none}
-  .tema-i li a:hover svg{opacity:1;transform:none}
-  .tema-i li a:focus-visible svg{opacity:1;transform:none}
-}
-@media (prefers-reduced-motion:reduce){.tema-i li svg{transition:none}}
 .curriculo{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:40px;padding:24px;border-radius:var(--r-lg);background:var(--surface-2)}
 .curriculo p{flex:1 1 280px}
-@media (max-width:800px){.indice{grid-template-columns:minmax(0,1fr);gap:16px}.indice>div{grid-row:auto;grid-template-rows:none;gap:16px}.indice>div+div{margin-top:32px}.indice>div>h3{margin:0}}
-/* En el móvil: el nombre del camino entero y el contador debajo; filas sin flecha para que el nombre respire */
-@media (max-width:620px){
-  .indice>div>h3{flex-wrap:wrap;gap:8px 12px;font-size:22px}
-  .indice>div>h3 small{flex-basis:100%;margin-left:0}
-  .tema-i{padding:4px}
-  .tema-i li a{align-items:start;gap:12px}
-  .tema-i li .c{margin-top:9px}
-  .tema-i li small{line-height:27px}
-  .tema-i li svg{display:none}
-}
 
 /* ---------- Proyecto ---------- */
 /* Texto a la izquierda y, en paralelo, la ilustración del aula a la derecha, centradas en altura */
@@ -171,20 +163,9 @@
 .proyecto-ilustra{display:block;justify-self:center;width:100%;max-width:400px;height:auto}
 .proyecto p+p{margin-top:16px}
 .proyecto .txt{color:var(--ink-soft)}
-.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 0;padding:0}
-.datos div{padding:16px;border-top:1.5px solid var(--ink)}
-.datos dt{font:600 32px/1.1 var(--font-display)}
-.datos dd{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}
 @media (max-width:800px){
   .proyecto{grid-template-columns:1fr}
   .proyecto-ilustra{max-width:340px}
-}
-/* En el móvil, cada cifra en su fila: número a la izquierda y texto al lado, sin palabras sueltas */
-@media (max-width:620px){
-  .datos{grid-template-columns:1fr;gap:0}
-  .datos div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0}
-  .datos div+div{border-top-width:1px;border-top-color:var(--line)}
-  .datos dd{margin:0;font-size:15px}
 }
 
 /* ---------- Demo del Generador (la de la portada anterior, sin cambios) ---------- */

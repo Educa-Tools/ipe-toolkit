@@ -325,9 +325,7 @@ function ItemsTema($c, [string]$href, [switch]$largo) {
 
 # Menú (barra fija, desplegable de escritorio y hoja del móvil). $base: ruta hasta la raíz ('../')
 function Menu([string]$base, [string]$actual = '') {
-  $total = @($ordenH | Where-Object { $H[$_].camino -and $caminos[$H[$_].camino] }).Count
   $otras = @(
-    @("$($base)#todas", 'Índice completo', "Las $total herramientas en una lista"),
     @("$($base)materias/", 'Por materia', 'IPE 1 e IPE 2, por bloques y unidades'),
     @("$($base)criterios/", 'Por criterios de evaluación', 'Resultados de aprendizaje y criterios'))
   # Tarjeta por camino, encabezada por su materia (IPE 1, IPE 2): así lo busca el alumnado.
@@ -373,7 +371,6 @@ $Simbolo
       <ul class="nav-links">
         <li><button type="button" id="megaBtn" aria-expanded="false" aria-controls="mega">Herramientas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
         <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
-        <li><a href="$($base)#todas">Índice</a></li>
         <li><a href="$($base)#proyecto">Proyecto</a></li>
         <li><a href="$($base)#contacto">Contacto</a></li>
       </ul>
@@ -575,7 +572,7 @@ $($secciones -join "`n")
 </div>
 <div class="wrap">
   <div class="vacio" id="vacio" hidden>
-    <p>Ninguna herramienta de este camino coincide con «<span id="vacioQ"></span>». Prueba con otra palabra o busca en el <a href="../#todas">índice completo</a>.</p>
+    <p>Ninguna herramienta de este camino coincide con «<span id="vacioQ"></span>». Prueba con otra palabra o busca <a href="../materias/">por materia</a>.</p>
     <button type="button" class="btn btn-sec" id="borrar">Borrar la búsqueda</button>
   </div>
 </div>
@@ -615,7 +612,7 @@ $conHerr = @($materias | Where-Object { $_.unidades | Where-Object { $_.herramie
 $pastillas = '<nav class="pastillas" aria-label="Materias">' + (($conHerr | ForEach-Object { '<a href="#' + (CarpetaModulo $_) + '">' + (Esc $_.tag) + '</a>' }) -join '') + '</nav>'
 $main = (PanelPagina 'Por materia' 'Herramientas por materia' 'Las mismas herramientas, ordenadas según la secuencia de bloques y unidades didácticas de cada módulo. Cada herramienta tiene una única ficha, común a todas las materias en las que se utiliza.' $pastillas) +
   "<div class=""wrap"">`n$(($conHerr | ForEach-Object { SeccionMateria $_ }) -join "`n")`n</div>`n" +
-  '<div class="wrap"><p class="nota">También puedes verlas <a href="../criterios/">por criterios de evaluación</a> o en el <a href="../#todas">índice completo</a>.</p></div>'
+  '<div class="wrap"><p class="nota">También puedes verlas <a href="../criterios/">por criterios de evaluación</a> o <a href="../#caminos">por módulo en la portada</a>.</p></div>'
 Escribir 'materias/index.html' (PaginaNueva @{ titulo = 'Herramientas por materia: IPE 1 e IPE 2 · Esplora'; desc = 'Herramientas interactivas de Esplora ordenadas por materia: IPE 1 por bloques e IPE 2 por unidades didácticas, con una ficha para cada una.'; ruta = 'materias/'; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Por materia', "$Sitio/materias/"))) })
 
 foreach ($m in $conHerr) {
@@ -838,28 +835,50 @@ $conInforme = @($enCamino | Where-Object { $H[$_].informe })
 
 Rellenar 'menu' ("$nlI" + (Menu './') + "$nlI")
 
-# Caminos: tarjetas simétricas con sus temas en recuadros y una espora en la esquina
 $coloresEspora = @(@('#6B7028', -12), @('#C5CD78', 18))
-$k = 0
-$tarjetas = foreach ($c in $db.caminos) {
-  $vis = TemasVisibles $c; if (-not $vis) { continue }
-  $n = ($vis | ForEach-Object { (HerrDeTema $c $_).Count } | Measure-Object -Sum).Sum
-  $lista = if ($c.numerado) { 'ol' } else { 'ul' }
+
+# Módulos (dic-2026): IPE 1 e IPE 2 como dos tarjetas que se eligen; al elegir una se abre su panel con
+# un aviso y sus bloques o unidades, cada uno con una frase («resumen» en el JSON) y sus miniaturas.
+# Sin JavaScript se ven los dos paneles seguidos; js/portada.js los convierte en selector.
+$k = 0; $selector = @(); $paneles = @()
+foreach ($m in $conHerr) {
+  $w = PalabraUnidad $m; $car = CarpetaModulo $m
   $ce = $coloresEspora[$k % 2]; $k++
-  $etq = if ($c.etiqueta) { '<span class="etq">' + (Esc $c.etiqueta) + '</span>' } else { '' }
-  @"
-    <li><article class="camino" aria-labelledby="cam-$($c.id)">
-      <div class="cab-cam">$etq<h3 id="cam-$($c.id)">$(Esc $c.nombre)</h3></div>
-      <p class="ley">$(Esc $c.leyenda)</p>
-      <$lista>$(ItemsTema $c "$($c.id)/" -largo)</$lista>
-      <p class="pie"><a class="btn btn-sec" href="$($c.id)/">Ver las $n herramientas</a></p>
-      <div class="formas"><svg viewBox="28.5 14.5 340.8 372.5" style="--c:$($ce[0]);--s:88px;--x:0px;--y:0px;--r:$($ce[1])deg" aria-hidden="true"><use href="#simbolo" fill="currentColor"/></svg></div>
-    </article></li>
+  $uds = @($m.unidades | Where-Object { $_.herramientas | Where-Object { $H[$_] } })
+  $n = @($uds | ForEach-Object { $_.herramientas } | Where-Object { $H[$_] } | Select-Object -Unique).Count
+  $el = if ($m.nomUnidad.este -eq 'este') { 'el' } else { 'la' }
+  $cm = @($db.caminos | Where-Object { $_.etiqueta -eq $m.tag })[0]
+  $cam = if ($cm) { " · <a href=""$($cm.id)/"">Las mismas herramientas, por temas</a>" } else { '' }
+  $selector += @"
+    <a class="modulo" href="#$car" id="mod-$car" aria-controls="$car">
+      <span class="etq">$(Esc $m.tag)</span>
+      <span class="mod-nom">$(Esc $m.nombre)</span>
+      <span class="mod-ley">$(Esc $m.lema) · $(Plural $n 'herramienta' 'herramientas') en $((Plural $uds.Count $w.sing.ToLower() $w.plural) -replace '^(\d+) ', '$1&nbsp;')</span>
+      <span class="mod-ir">Ver sus $(Esc $w.plural)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      <span class="formas"><svg viewBox="28.5 14.5 340.8 372.5" style="--c:$($ce[0]);--s:72px;--x:0px;--y:0px;--r:$($ce[1])deg" aria-hidden="true"><use href="#simbolo" fill="currentColor"/></svg></span>
+    </a>
+"@
+  $bloques = foreach ($u in $uds) {
+    $deU = @($u.herramientas | Where-Object { $H[$_] })
+    $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
+    # Cabecera de la unidad: número grande a la izquierda; a su lado, «Bloque 1», el título y la frase
+    @"
+    <div class="ud" id="$car-$($w.abrev.ToLower())$($u.n)">
+      <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><h4><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</h4>$res</div>
+      $(Rejilla $deU '')
+    </div>
+"@
+  }
+  $paneles += @"
+  <div class="mod-panel" id="$car" aria-labelledby="mod-$car-t">
+    <h3 class="sr" id="mod-$car-t">$(Esc $m.tag) por $(Esc $w.plural)</h3>
+    <p class="mod-aviso">Hemos distribuido los contenidos de $((Esc $m.tag) -replace " ", "&nbsp;") en $(Esc $w.plural) y hemos colocado cada herramienta en $el $(Esc $w.sing.ToLower()) donde se trabaja.</p>
+$($bloques -join "`n")
+    <p class="mod-mas"><a href="$car/">Página de $(Esc $m.tag)</a>$cam</p>
+  </div>
 "@
 }
-Rellenar 'caminos' ("`n" + ($tarjetas -join "`n") + "`n")
-
-Rellenar 'total' "$($enCamino.Count)"
+Rellenar 'modulos' ("`n  <div class=""modulos"">`n" + ($selector -join "`n") + "`n  </div>`n" + ($paneles -join "`n") + "`n")
 
 # Vista de «Cómo se usa»: las ventanitas que dice data-herramientas (id o id:estado), en orden
 $mv = [regex]::Match($idx, 'id="vista" data-herramientas="([^"]+)"')
@@ -874,34 +893,6 @@ if ($mv.Success) {
   Rellenar 'vista' ("`n" + ($vista -join "`n") + "`n")
 }
 
-# Índice completo, por camino y tema
-$flechaFina = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-$cols = foreach ($c in $db.caminos) {
-  $vis = TemasVisibles $c; if (-not $vis) { continue }
-  $i = 0; $nC = 0
-  $bloques = foreach ($te in $vis) {
-    $i++
-    $lis = foreach ($id in (HerrDeTema $c $te)) {
-      $t = $H[$id]
-      $busca = Norm "$($t.titulo) $($t.pregunta) $($t.descripcion) $($te.nombre) $($t.busca)"
-      $min = if ($t.minutos) { Duracion $t.minutos } else { '' }
-      "        <li data-busca=""$(Esc $busca)""><a href=""recursos/$($t.slug)/""><span class=""c"" style=""--c:$($t.color)"" aria-hidden=""true""></span><b>$(Esc $t.titulo)</b><small>$min$flechaFina</small></a></li>"
-    }
-    # Cabecera del tema: número en círculo (como en los caminos), nombre y cuántas herramientas tiene
-    $nT = @($lis).Count; $nC += $nT
-    $num = if ($c.numerado) { "<span class=""num"" aria-hidden=""true"">$i</span><span class=""sr"">$i. </span>" } else { '' }
-    "      <div class=""tema-i"">`n        <h4>$num<span>$(Esc $te.nombre)</span><small>$nT</small></h4>`n        <ul>`n$($lis -join "`n")`n        </ul>`n      </div>"
-  }
-  $etq = if ($c.etiqueta) { "<span class=""etq"">$(Esc $c.etiqueta)</span>" } else { '' }
-  "    <div style=""--filas:$($i + 1)"">`n      <h3>$etq<a href=""$($c.id)/"">$(Esc $c.nombre)</a><small>$(Plural $nC 'herramienta' 'herramientas')</small></h3>`n$($bloques -join "`n")`n    </div>"
-}
-Rellenar 'indice' ("`n" + ($cols -join "`n") + "`n")
-
-$datos = @(
-  @($enCamino.Count, 'herramientas en el catálogo'),
-  @($conInforme.Count, 'generan un informe para entregar'),
-  @(@($enCamino | Where-Object { $H[$_].guarda }).Count, 'guardan el progreso en el navegador'))
-Rellenar 'datos' ("`n" + (($datos | ForEach-Object { "        <div><dt>$($_[0])</dt><dd>$($_[1])</dd></div>" }) -join "`n") + "`n")
 
 Rellenar 'pie' ("`n" + (PieNuevo './') + "`n")
 

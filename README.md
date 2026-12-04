@@ -66,7 +66,7 @@ Notas:
 - `https://esplora.es/materias/`, `https://esplora.es/ipe-1/` e `https://esplora.es/ipe-2/`: por materia; `ipe-1/#b2` o `ipe-2/#ud1` bajan a un bloque o una unidad.
 - `https://esplora.es/criterios/`: por resultados de aprendizaje y criterios de evaluación.
 - `https://esplora.es/recursos/<slug>/`: ficha de una herramienta (por ejemplo, `recursos/dafo-came/`).
-- `https://esplora.es/#todas`: el índice completo de la portada.
+- `https://esplora.es/#caminos`: el selector de módulos de la portada (IPE 1 / IPE 2); `#ipe-1` o `#ipe-2` lo abren ya elegido.
 
 Los enlaces antiguos de la portada siguen funcionando: `#ipe1` y `#ipe2` llevan a `ipe-1/` e `ipe-2/`; `#ipe2-ud1` o `#ipe1-b2`, al tema equivalente; `#tema-prl` y compañía (el campo `antes` de cada tema), a su tema; `#catalogo`, `#tematicas` y `#tipo-…`, al índice. Lo resuelve `js/portada.js` con los datos que escribe el generador.
 

@@ -1,6 +1,6 @@
 // Esplora · portada. La escribe a mano index.html y la rellena scripts/generar.ps1 (window.ESPLORA).
 // Aquí: enlaces antiguos con #, entrada del panel, «Seguir donde lo dejaste», pasos de «Cómo se usa»,
-// buscador del índice y la animación del Generador (la de la portada anterior, sin cambios).
+// selector de módulos y la animación del Generador (la de la portada anterior, sin cambios).
 
 // ---------- Enlaces antiguos con # (#ipe2-ud1, #tema-prl, #catalogo…) ----------
 // El servidor no ve lo que va detrás de #, así que se resuelve aquí, antes de pintar nada más.
@@ -11,10 +11,13 @@
     if (!h) return;
     const antiguos = (window.ESPLORA && window.ESPLORA.antiguos) || {};
     if (antiguos[h]) { location.replace(antiguos[h]); return; }
-    if (h === 'catalogo' || h === 'tematicas' || /^tipo-/.test(h) || h === 'explorar' || h === 'recursos') {
-      history.replaceState(null, '', '#todas');
-      const todas = document.getElementById('todas');
-      if (todas) todas.scrollIntoView();
+    // El índice completo (#todas) se quitó en dic-2026: lo antiguo lleva a los módulos
+    if (h === 'todas' || h === 'catalogo' || h === 'tematicas' || /^tipo-/.test(h) || h === 'explorar' || h === 'recursos') {
+      history.replaceState(null, '', '#caminos');
+      const destino = document.getElementById('caminos');
+      // Al cargar, el navegador ya ha buscado #todas y no lo ha encontrado: se baja cuando la página está lista
+      const bajar = () => setTimeout(() => destino.scrollIntoView({ behavior: 'instant' }), 0);
+      if (destino) { if (document.readyState === 'complete') bajar(); else addEventListener('load', bajar, { once: true }); }
     }
   }
   resolver();
@@ -23,8 +26,6 @@
 
 (function () {
   const $ = s => document.querySelector(s);
-  const norm = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 
   // ---------- Panel principal: datos y botón del generador en una fila, y entrada ----------
   const facts = $('.gen-facts'), go = $('.gen-go');
@@ -97,30 +98,6 @@
     document.querySelectorAll('#vista > div').forEach((d, k) => d.setAttribute('aria-hidden', k !== i));
   });
 
-  // ---------- Índice completo: buscador ----------
-  const q = $('#q');
-  if (q) {
-    const filtrar = () => {
-      const txt = norm(q.value.trim());
-      let total = 0;
-      document.querySelectorAll('#indice > div').forEach(d => {
-        let enCol = 0;
-        d.querySelectorAll('.tema-i').forEach(t => {
-          let n = 0;
-          t.querySelectorAll('li[data-busca]').forEach(li => { const ok = !txt || li.dataset.busca.includes(txt); li.hidden = !ok; if (ok) n++; });
-          t.hidden = !n; enCol += n;
-          const s = t.querySelector('h4 small'); if (s) s.textContent = n;   // los contadores siguen a la búsqueda
-        });
-        d.hidden = !enCol; total += enCol;
-        const s = d.querySelector('h3 small'); if (s) s.textContent = plural(enCol, 'herramienta', 'herramientas');
-      });
-      $('#vacio').hidden = !!total;
-      $('#vacioQ').textContent = q.value.trim();
-      $('#cuenta').textContent = txt ? plural(total, 'herramienta encontrada', 'herramientas encontradas') : '';
-    };
-    q.addEventListener('input', filtrar);
-    $('#borrar').addEventListener('click', () => { q.value = ''; filtrar(); q.focus(); });
-  }
 })();
 
 // ---------- Animación del Generador ----------
@@ -181,4 +158,54 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       await wait(4800);
     }
   })();
+})();
+
+// ---------- Módulos: IPE 1 o IPE 2 ----------
+// Sin JavaScript los dos paneles se ven seguidos. Con él, las dos tarjetas eligen cuál se abre (o lo dice
+// el # del enlace: esplora.es/#ipe-2). Volver a pulsar la abierta la cierra.
+(function () {
+  const tarjetas = [...document.querySelectorAll('.modulo[aria-controls]')];
+  if (!tarjetas.length) return;
+  const panel = t => document.getElementById(t.getAttribute('aria-controls'));
+  function abrir(id, desdeClic) {
+    let abierto = null;
+    tarjetas.forEach(t => {
+      const si = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-expanded', si);
+      panel(t).classList.toggle('abierto', si);
+      if (si) abierto = panel(t);
+    });
+    if (!desdeClic) return;
+    history.replaceState(null, '', abierto ? '#' + id : location.pathname + location.search);
+    if (abierto) {
+      // Miniaturas a la misma altura (js/esplora.js las iguala al cambiar el tamaño de la ventana)
+      dispatchEvent(new Event('resize'));
+      // En el móvil el panel queda debajo de las dos tarjetas: se baja hasta él si no se ve
+      if (abierto.getBoundingClientRect().top > innerHeight * .75) {
+        abierto.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+  }
+  tarjetas.forEach(t => {
+    t.setAttribute('role', 'button');
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', e => {
+      e.preventDefault();
+      abrir(t.getAttribute('aria-expanded') === 'true' ? '' : t.getAttribute('aria-controls'), true);
+    });
+    // Un role="button" también se pulsa con la barra espaciadora
+    t.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); t.click(); } });
+  });
+  const desdeHash = () => {
+    const h = location.hash.slice(1);
+    const t = tarjetas.find(x => x.getAttribute('aria-controls') === h || (h && panel(x).querySelector('[id="' + CSS.escape(h) + '"]')));
+    if (!t) return;
+    abrir(t.getAttribute('aria-controls'), false);
+    dispatchEvent(new Event('resize'));
+    const destino = document.getElementById(h);
+    const bajar = () => setTimeout(() => destino.scrollIntoView({ behavior: 'instant' }), 0);
+    if (destino) { if (document.readyState === 'complete') bajar(); else addEventListener('load', bajar, { once: true }); }
+  };
+  desdeHash();
+  addEventListener('hashchange', desdeHash);
 })();
