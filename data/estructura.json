@@ -83,11 +83,11 @@
         { "id": "trabajo-salud",   "bloque": "prl", "antes": ["b1"], "titulo": "Trabajo y salud",                          "resumen": "Qué es la prevención, qué dice la ley y qué daños puede causar el trabajo: accidentes, enfermedades profesionales y otras patologías.", "herramientas": ["patologias", "enfprofesionales"] },
         { "id": "riesgos",         "bloque": "prl",                  "titulo": "Riesgos y medidas preventivas",            "resumen": "Los factores de riesgo de cada puesto, cómo se evalúan y qué medidas los controlan.", "herramientas": ["matrizriesgos", "guiaruido"] },
         { "id": "gestion-prevencion", "bloque": "prl",               "titulo": "Gestión de la prevención y emergencias",   "resumen": "Derechos y deberes, quién organiza la prevención en la empresa, la vigilancia de la salud y qué hacer en una emergencia.", "herramientas": ["simuladorprl", "ruta22", "orgpreventiva"] },
-        { "id": "sector",          "bloque": "empleabilidad",        "titulo": "El sector y su empleo",                    "herramientas": [] },
-        { "id": "autoconocimiento", "bloque": "empleabilidad", "antes": ["b4"], "titulo": "Autoconocimiento y proyecto personal", "herramientas": [] },
-        { "id": "aprendizaje",     "bloque": "empleabilidad",        "titulo": "Aprendizaje autónomo e identidad digital", "herramientas": [] },
+        { "id": "sector",          "bloque": "empleabilidad",        "titulo": "El sector y su empleo", "resumen": "Cómo es el sector de tu título: sus empresas, los puestos que ofrece, hacia dónde va y qué opciones hay por cuenta ajena, propia o en el empleo público.", "herramientas": [] },
+        { "id": "autoconocimiento", "bloque": "empleabilidad", "antes": ["b4"], "titulo": "Autoconocimiento y proyecto personal", "resumen": "Quién eres como profesional: intereses, valores, aptitudes y motivaciones, y cómo convertirlos en un proyecto personal y profesional con objetivos.", "herramientas": [] },
+        { "id": "aprendizaje",     "bloque": "empleabilidad",        "titulo": "Aprendizaje autónomo e identidad digital", "resumen": "Aprender por tu cuenta toda la vida: tu entorno personal de aprendizaje, tu plan de desarrollo y la huella que dejas en la red.", "herramientas": [] },
         { "id": "derecho",         "bloque": "laboral", "antes": ["b2"], "titulo": "Derecho del trabajo y relación laboral", "resumen": "De dónde salen las normas laborales, cuál manda cuando chocan y qué derechos y deberes nacen de la relación laboral.", "herramientas": ["piramide", "mapaue"] },
-        { "id": "contrato",        "bloque": "laboral",              "titulo": "El contrato de trabajo",                   "herramientas": [] },
+        { "id": "contrato",        "bloque": "laboral",              "titulo": "El contrato de trabajo", "resumen": "Cómo se firma un contrato, qué modalidades hay, cuánto se trabaja y qué pasa cuando la relación cambia, se suspende o se acaba.", "herramientas": [] },
         { "id": "nomina",          "bloque": "laboral",              "titulo": "Salario y nómina",                         "resumen": "Qué se cobra, qué se descuenta y cómo se lee un recibo de salarios.", "herramientas": ["casosnomina"] },
         { "id": "seguridad-social", "bloque": "laboral", "antes": ["b3"], "titulo": "Seguridad Social",                    "resumen": "Qué te cubre la Seguridad Social cuando no puedes trabajar y cómo se decide qué contingencia es.", "herramientas": ["contingencias", "prestaciones"] }
       ]
@@ -101,8 +101,8 @@
       "nombre": "Itinerario Personal para la Empleabilidad II",
       "descripcion": "Empleo, competencias, emprendimiento, análisis del entorno y viabilidad.",
       "unidades": [
-        { "id": "empleo",      "antes": ["ud4"], "titulo": "Empleo y selección",                 "herramientas": [] },
-        { "id": "competencias",                  "titulo": "Competencias y trabajo en equipo",   "herramientas": [] },
+        { "id": "empleo",      "antes": ["ud4"], "titulo": "Empleo y selección", "resumen": "Buscar empleo con método: dónde están las ofertas, cómo preparar la candidatura, superar un proceso de selección y cuidar tu marca personal.", "herramientas": [] },
+        { "id": "competencias",                  "titulo": "Competencias y trabajo en equipo", "resumen": "Las competencias que buscan las empresas: comunicarte, trabajar en equipo, liderar, resolver conflictos y gestionar tu tiempo.", "herramientas": [] },
         { "id": "idea",        "antes": ["ud1"], "titulo": "Emprender: de la persona a la idea", "resumen": "Qué supone emprender, encontrar una idea de negocio, ponerla a prueba y ordenarla en un modelo de negocio.", "herramientas": ["generador", "fichaidea", "estrella", "canvas"] },
         { "id": "entorno",     "antes": ["ud2"], "titulo": "Entorno y mercado",                  "resumen": "Lo que rodea al proyecto: el entorno general, la competencia, la clientela y cómo llegar a ella.", "herramientas": ["pestel", "porter", "dafocame", "benchmarking", "ventaja", "buyer", "marketing"] },
         { "id": "viabilidad",  "antes": ["ud3"], "titulo": "La viabilidad del proyecto",         "resumen": "Si el proyecto sale adelante: la forma jurídica, la inversión inicial y cómo financiarla.", "herramientas": ["formajuridica", "inversion"] }

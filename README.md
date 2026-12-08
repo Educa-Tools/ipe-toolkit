@@ -57,7 +57,7 @@ pwsh scripts/generar.ps1
 Usa siempre rutas relativas (`archivo.html`, no `/archivo.html`), para que funcionen tanto en `esplora.es` como en la dirección antigua.
 
 Notas:
-- Un tema, un bloque o una unidad sin herramientas no se muestra (lo que no existe no se enseña). Las unidades se numeran solas, seguidas, contando solo las que se muestran; por eso los enlaces usan su `id`, que no cambia.
+- Un tema sin herramientas no se muestra. Las unidades sí: todas salen, numeradas solas y seguidas, y las que aún no tienen herramientas dicen «En construcción». Los enlaces usan el `id` de la unidad, que no cambia.
 - Separa los elementos con **comas**, sin coma después del último. Si la web muestra un aviso de error, casi siempre es eso.
 
 ## Enlaces directos para compartir con la clase

@@ -122,8 +122,8 @@ foreach ($mc in $db.curriculo) {
   } } }
 }
 
-# Numeración propia (dic-2026): solo cuentan las unidades con alguna herramienta, seguidas y sin huecos.
-# El ancla de cada unidad es su id (fijo): el número puede cambiar cuando se llena una unidad vacía.
+# Numeración propia (dic-2026): todas las unidades, seguidas. Las que aún no tienen herramientas se
+# muestran «En construcción» (decisión del autor, 8-dic-2026). El ancla de cada unidad es su id (fijo).
 # «cur»: los RA y CE (numeración del BOE) que trabajan sus herramientas, p. ej. «RA2 · CE a, c».
 foreach ($m in $materias) {
   $k = 0; $ids = @{}
@@ -131,8 +131,7 @@ foreach ($m in $materias) {
   foreach ($u in $m.unidades) {
     if ($ids[$u.id]) { $avisos.Add("La unidad «$($u.id)» está repetida en $($m.tag).") }; $ids[$u.id] = 1
     if ($u.bloque -and -not ($m.bloques | Where-Object id -eq $u.bloque)) { $avisos.Add("La unidad «$($u.id)» dice bloque «$($u.bloque)», que no existe en $($m.tag).") }
-    $vis = @($u.herramientas | Where-Object { $H[$_] }).Count -gt 0
-    $num = if ($vis) { $k++; $k } else { $null }
+    $k++; $num = $k
     $u | Add-Member -Force -NotePropertyName n -NotePropertyValue $num
     $partes = foreach ($ra in @($mc.ras)) {
       if (-not $ra) { continue }
@@ -612,19 +611,20 @@ function UdBloque($m, $u, [string]$base, [string]$id, [string]$etiq) {
   $w = PalabraUnidad $m
   $deU = @($u.herramientas | Where-Object { $H[$_] })
   $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
+  if (-not $deU) { $res += '<p class="ud-obras"><b>En construcción.</b> Esta unidad todavía no tiene herramientas.</p>' }
   if ($u.cur) { $res += "<p class=""ud-cur""><a href=""$($base)criterios/#c-$($m.id)""><span class=""sr"">Currículo: </span>$(Esc $u.cur)</a></p>" }
   @"
     <div class="ud" id="$id">
       <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><$etiq class="ud-t"><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</$etiq>$res</div>
-      $(Rejilla $deU $base)
+      $(if ($deU) { Rejilla $deU $base })
     </div>
 "@
 }
 # Las unidades visibles de una materia; si la materia tiene bloques (IPE 1), agrupadas bajo el título
-# de cada bloque (sin número: solo ordena). Un bloque sin unidades visibles no se muestra.
+# de cada bloque (sin número: solo ordena). Las unidades sin herramientas salen «En construcción».
 # $pref: prefijo de los id (portada: «ipe-1-»); $nb: nivel de título del bloque (la unidad va un nivel por debajo).
 function UnidadesHtml($m, [string]$base, [string]$pref, [int]$nb) {
-  $uds = UdsConHerr $m
+  $uds = @($m.unidades)
   if (-not $m.bloques) { return (($uds | ForEach-Object { UdBloque $m $_ $base "$pref$($_.id)" "h$nb" }) -join "`n") }
   $nu = $nb + 1
   $partes = foreach ($b in $m.bloques) {
@@ -914,7 +914,7 @@ $k = 0; $selector = @(); $paneles = @()
 foreach ($m in $conHerr) {
   $w = PalabraUnidad $m; $car = CarpetaModulo $m
   $ce = $coloresEspora[$k % 2]; $k++
-  $uds = @($m.unidades | Where-Object { $_.herramientas | Where-Object { $H[$_] } })
+  $uds = @($m.unidades)
   $n = @($uds | ForEach-Object { $_.herramientas } | Where-Object { $H[$_] } | Select-Object -Unique).Count
   $el = if ($m.nomUnidad.este -eq 'este') { 'el' } else { 'la' }
   $cm = @($db.caminos | Where-Object { $_.etiqueta -eq $m.tag })[0]

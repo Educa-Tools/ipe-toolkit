@@ -216,6 +216,8 @@ footer{background:var(--band);color:var(--on-band-soft);border-top:1px solid rgb
 .ud-cab p{grid-column:2;margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--ink-soft)}
 .ud-cab .ud-cur{margin-top:12px;font:600 13px/1.4 var(--font-ui);letter-spacing:.04em}
 .ud-cur a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.ud-cab .ud-obras{margin-top:16px;font:500 15px/1.5 var(--font-ui);color:var(--ink-soft)}
+.ud-obras b{color:var(--accent);font-weight:600}
 .bloque{margin-top:104px}
 .bloque-t{margin:0;font:600 clamp(20px,2vw,24px)/1.2 var(--font-display);letter-spacing:-.01em}
 .bloque-t span{display:block;margin-bottom:8px;font:600 13px/1.4 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
