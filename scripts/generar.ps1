@@ -122,6 +122,27 @@ foreach ($mc in $db.curriculo) {
   } } }
 }
 
+# Numeración propia (dic-2026): solo cuentan las unidades con alguna herramienta, seguidas y sin huecos.
+# El ancla de cada unidad es su id (fijo): el número puede cambiar cuando se llena una unidad vacía.
+# «cur»: los RA y CE (numeración del BOE) que trabajan sus herramientas, p. ej. «RA2 · CE a, c».
+foreach ($m in $materias) {
+  $k = 0; $ids = @{}
+  $mc = @($db.curriculo | Where-Object materia -eq $m.id)[0]
+  foreach ($u in $m.unidades) {
+    if ($ids[$u.id]) { $avisos.Add("La unidad «$($u.id)» está repetida en $($m.tag).") }; $ids[$u.id] = 1
+    if ($u.bloque -and -not ($m.bloques | Where-Object id -eq $u.bloque)) { $avisos.Add("La unidad «$($u.id)» dice bloque «$($u.bloque)», que no existe en $($m.tag).") }
+    $vis = @($u.herramientas | Where-Object { $H[$_] }).Count -gt 0
+    $num = if ($vis) { $k++; $k } else { $null }
+    $u | Add-Member -Force -NotePropertyName n -NotePropertyValue $num
+    $partes = foreach ($ra in @($mc.ras)) {
+      if (-not $ra) { continue }
+      $ces = @($ra.ces | Where-Object { @($_.herramientas | Where-Object { $H[$_.id] -and ($u.herramientas -contains $_.id) }).Count } | ForEach-Object { $_.id })
+      if ($ces) { "$($ra.id) · CE $($ces -join ', ')" }
+    }
+    $u | Add-Member -Force -NotePropertyName cur -NotePropertyValue (@($partes) -join '; ')
+  }
+}
+
 $UNIDAD_DEF = @{ sing = 'Unidad didáctica'; plural = 'unidades didácticas'; abrev = 'UD' }
 function PalabraUnidad($m) { if ($m.nomUnidad) { @{ sing = $m.nomUnidad.sing; plural = $m.nomUnidad.plural; abrev = $m.nomUnidad.abrev } } else { $UNIDAD_DEF } }
 function CarpetaModulo($m) { $m.id -replace '^([a-z]+)(\d+)$', '$1-$2' }   # ipe1 -> ipe-1
@@ -421,7 +442,7 @@ function PieNuevo([string]$base) {
       <div>
         <h2>Para docentes</h2>
         <ul>
-          <li><a href="$($base)ipe-1/">IPE 1 por bloques</a></li>
+          <li><a href="$($base)ipe-1/">IPE 1 por unidades didácticas</a></li>
           <li><a href="$($base)ipe-2/">IPE 2 por unidades didácticas</a></li>
           <li><a href="$($base)criterios/">Por criterios de evaluación</a></li>
           <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
@@ -591,18 +612,38 @@ function UdBloque($m, $u, [string]$base, [string]$id, [string]$etiq) {
   $w = PalabraUnidad $m
   $deU = @($u.herramientas | Where-Object { $H[$_] })
   $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
+  if ($u.cur) { $res += "<p class=""ud-cur""><a href=""$($base)criterios/#c-$($m.id)""><span class=""sr"">Currículo: </span>$(Esc $u.cur)</a></p>" }
   @"
     <div class="ud" id="$id">
-      <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><$etiq><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</$etiq>$res</div>
+      <div class="ud-cab"><span class="ud-num" aria-hidden="true">$($u.n)</span><$etiq class="ud-t"><span>$(Esc $w.sing) $($u.n)</span>$(Esc $u.titulo)</$etiq>$res</div>
       $(Rejilla $deU $base)
     </div>
 "@
+}
+# Las unidades visibles de una materia; si la materia tiene bloques (IPE 1), agrupadas bajo el título
+# de cada bloque (sin número: solo ordena). Un bloque sin unidades visibles no se muestra.
+# $pref: prefijo de los id (portada: «ipe-1-»); $nb: nivel de título del bloque (la unidad va un nivel por debajo).
+function UnidadesHtml($m, [string]$base, [string]$pref, [int]$nb) {
+  $uds = UdsConHerr $m
+  if (-not $m.bloques) { return (($uds | ForEach-Object { UdBloque $m $_ $base "$pref$($_.id)" "h$nb" }) -join "`n") }
+  $nu = $nb + 1
+  $partes = foreach ($b in $m.bloques) {
+    $suyas = @($uds | Where-Object bloque -eq $b.id)
+    if (-not $suyas) { continue }
+    @"
+    <section class="bloque" id="$pref$($b.id)" aria-labelledby="$pref$($b.id)-t">
+      <h$nb class="bloque-t" id="$pref$($b.id)-t"><span>Bloque</span>$(Esc $b.titulo)</h$nb>
+$(($suyas | ForEach-Object { UdBloque $m $_ $base "$pref$($_.id)" "h$nu" }) -join "`n")
+    </section>
+"@
+  }
+  $partes -join "`n"
 }
 function UdsConHerr($m) { @($m.unidades | Where-Object { $_.herramientas | Where-Object { $H[$_] } }) }   # lo que no existe no se muestra
 function SeccionMateria($m, [string]$nivel = 'h2', [switch]$soloUnidades) {
   $w = PalabraUnidad $m
   $suyas = @($m.unidades | ForEach-Object { $_.herramientas } | Where-Object { $H[$_] } | Select-Object -Unique)
-  $unidades = foreach ($u in (UdsConHerr $m)) { UdBloque $m $u '../' "$($w.abrev.ToLower())$($u.n)" 'h2' }
+  $unidades = @(UnidadesHtml $m '../' '' 2)
   if ($soloUnidades) { return ($unidades -join "`n") }
   @"
 <section class="materia" id="$(CarpetaModulo $m)" aria-labelledby="$(CarpetaModulo $m)-t">
@@ -635,6 +676,14 @@ $redirMaterias = @"
 "@
 Escribir 'materias/index.html' $redirMaterias
 
+# Los # antiguos de ipe-1/ e ipe-2/ (#b1, #ud2…: numeración anterior a dic-2026) llevan a la unidad
+# que dice «antes» en el JSON; si esa unidad no se muestra, al principio de la página.
+function EnlacesAntiguosModulo($m) {
+  $map = [ordered]@{}
+  foreach ($u in $m.unidades) { foreach ($a in @($u.antes)) { if ($a) { $map[$a] = if ($u.n) { $u.id } else { '' } } } }
+  if (-not $map.Count) { return '' }
+  "<script>(function(){var r=$(ConvertTo-Json $map -Compress),h=location.hash.slice(1);if(!(h in r))return;history.replaceState(null,'',r[h]?'#'+r[h]:location.pathname+location.search);if(r[h])addEventListener('DOMContentLoaded',function(){var e=document.getElementById(r[h]);if(e)e.scrollIntoView()})})();</script>`n"
+}
 foreach ($m in $conHerr) {
   $carpeta = CarpetaModulo $m
   $w = PalabraUnidad $m
@@ -643,6 +692,7 @@ foreach ($m in $conHerr) {
   $desc = Recortar "$($m.tag) · $($m.nombre) (FP): $($m.descripcion) $n recursos gratis, en el navegador y sin registro." 160
   $main = (PanelPagina (Esc $m.tag) "$(Esc $m.tag) · $(Esc $m.nombre)" "$(Esc $m.descripcion) $n herramientas para usar en clase, ordenadas por $(Esc $w.plural)." '' $m.lema) +
     "<div class=""wrap"">`n$(SeccionMateria $m -soloUnidades)`n</div>`n" +
+    (EnlacesAntiguosModulo $m) +
     '<div class="wrap"><p class="nota">Los dos módulos, en la <a href="../#caminos">portada</a>. Las mismas herramientas, por temas, en <a href="../trabajar/">Trabajo por cuenta ajena</a> y <a href="../emprender/">Emprendimiento</a>.</p></div>'
   Escribir "$carpeta/index.html" (PaginaNueva @{ titulo = $titulo; desc = $desc; ruta = "$carpeta/"; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @($m.tag, "$Sitio/$carpeta/"))) })
 }
@@ -659,7 +709,7 @@ $bloquesCur = foreach ($mc in $db.curriculo) {
       if (-not $hs) { continue }   # solo los criterios con alguna herramienta
       $chips = ($hs | ForEach-Object { $t = $H[$_.id]
         "<li><a href=""../recursos/$($t.slug)/""><span class=""c"" style=""--c:$($t.color)"" aria-hidden=""true""></span>$(Esc $t.titulo)$(if ($_.parcial) { ' <small>(cobertura parcial)</small>' })</a></li>" }) -join ''
-      "<li class=""ce""><p class=""que""><b>$(Esc $ce.id)</b>$(Esc $ce.texto)</p><ul aria-label=""Herramientas para $(Esc $ce.id)"">$chips</ul></li>"
+      "<li class=""ce""><p class=""que""><b>CE $(Esc $ce.id)</b>$(Esc $ce.texto)</p><ul aria-label=""Herramientas para $(Esc $ra.id), CE $(Esc $ce.id)"">$chips</ul></li>"
     }
     if (-not $ces) { continue }
     "<div class=""ra""><div class=""ra-cab""><span class=""etq"">$(Esc $ra.id)</span><h3>$(Esc $ra.titulo)</h3></div><ul class=""ces"">$($ces -join '')</ul></div>"
@@ -701,7 +751,7 @@ foreach ($mc in $db.curriculo) {
   $tagMc = if ($mm) { $mm.tag } else { $mc.materia }
   foreach ($ra in $mc.ras) { foreach ($ce in $ra.ces) { foreach ($x in $ce.herramientas) {
     if (-not $enCriterios[$x.id]) { $enCriterios[$x.id] = [System.Collections.Generic.List[object]]::new() }
-    $enCriterios[$x.id].Add([pscustomobject]@{ materia = $mc.materia; tag = $tagMc; ce = $ce; parcial = [bool]$x.parcial })
+    $enCriterios[$x.id].Add([pscustomobject]@{ materia = $mc.materia; tag = $tagMc; ra = $ra; ce = $ce; parcial = [bool]$x.parcial })
   } } }
 }
 function DondeEncaja($id) {
@@ -711,11 +761,11 @@ function DondeEncaja($id) {
     $filas += '<div><dt>Camino y tema</dt><dd><a href="../../' + $c.id + '/">' + (Esc $c.nombre) + '</a> › <a href="../../' + $c.id + '/#' + $te.id + '">' + (Esc (DondeTxt $id)) + '</a></dd></div>'
   }
   if ($enMaterias[$id]) {
-    $ls = $enMaterias[$id] | ForEach-Object { '<li><a href="../../' + (CarpetaModulo $_.m) + '/#' + $_.w.abrev.ToLower() + $_.u.n + '">' + (Esc $_.m.tag) + ' · ' + (Esc $_.w.sing) + ' ' + $_.u.n + '</a>: ' + (Esc $_.u.titulo) + '</li>' }
+    $ls = $enMaterias[$id] | ForEach-Object { '<li><a href="../../' + (CarpetaModulo $_.m) + '/#' + $_.u.id + '">' + (Esc $_.m.tag) + ' · ' + (Esc $_.w.sing) + ' ' + $_.u.n + '</a>: ' + (Esc $_.u.titulo) + '</li>' }
     $filas += '<div><dt>Materia</dt><dd><ul>' + ($ls -join '') + '</ul></dd></div>'
   }
   if ($enCriterios[$id]) {
-    $ls = $enCriterios[$id] | ForEach-Object { $p = if ($_.parcial) { ' <small>(cobertura parcial)</small>' } else { '' }; '<li><a href="../../criterios/#c-' + $_.materia + '">' + (Esc $_.tag) + ' · ' + (Esc $_.ce.id) + '</a>: ' + (Esc $_.ce.texto) + $p + '</li>' }
+    $ls = $enCriterios[$id] | ForEach-Object { $p = if ($_.parcial) { ' <small>(cobertura parcial)</small>' } else { '' }; '<li><a href="../../criterios/#c-' + $_.materia + '">' + (Esc $_.tag) + ' · ' + (Esc $_.ra.id) + ' · CE ' + (Esc $_.ce.id) + '</a>: ' + (Esc $_.ce.texto) + $p + '</li>' }
     $filas += '<div><dt>Criterios de evaluación</dt><dd><ul>' + ($ls -join '') + '</ul></dd></div>'
   }
   if (-not $filas) { return '' }
@@ -878,7 +928,7 @@ foreach ($m in $conHerr) {
       <span class="formas"><svg viewBox="28.5 14.5 340.8 372.5" style="--c:$($ce[0]);--s:72px;--x:0px;--y:0px;--r:$($ce[1])deg" aria-hidden="true"><use href="#simbolo" fill="currentColor"/></svg></span>
     </a>
 "@
-  $bloques = foreach ($u in $uds) { UdBloque $m $u '' "$car-$($w.abrev.ToLower())$($u.n)" 'h4' }
+  $bloques = @(UnidadesHtml $m '' "$car-" 4)
   $paneles += @"
   <div class="mod-panel" id="$car" aria-labelledby="mod-$car-t">
     <h3 class="sr" id="mod-$car-t">$(Esc $m.tag) por $(Esc $w.plural)</h3>
@@ -914,7 +964,12 @@ foreach ($m in $materias) {
   $red[$m.id] = "$(CarpetaModulo $m)/"
   foreach ($u in $m.unidades) {
     $primera = @($u.herramientas | Where-Object { $H[$_] -and $caminos[$H[$_].camino] }) | Select-Object -First 1
-    $red["$($m.id)-$($w.abrev.ToLower())$($u.n)"] = if ($primera) { "$($H[$primera].camino)/#$($H[$primera].tema)" } else { "$(CarpetaModulo $m)/" }
+    $destino = if ($primera) { "$($H[$primera].camino)/#$($H[$primera].tema)" } else { "$(CarpetaModulo $m)/" }
+    # Claves antiguas: #ipe1-b1, #ipe2-ud3 (catálogo anterior) y #ipe-1-b1 (selector de módulos, dic-2026)
+    foreach ($a in @($u.antes)) { if ($a) {
+      $red["$($m.id)-$a"] = $destino
+      $red["$(CarpetaModulo $m)-$a"] = if ($u.n) { "#$(CarpetaModulo $m)-$($u.id)" } else { "#$(CarpetaModulo $m)" }
+    } }
   }
 }
 foreach ($c in $db.caminos) { foreach ($te in $c.temas) { foreach ($a in @($te.antes)) { if ($a) { $red["tema-$a"] = "$($c.id)/#$($te.id)" } } } }
@@ -1061,12 +1116,12 @@ Cómo llamarla: no hay API ni cuentas. Elige el recurso en el catálogo de abajo
 
 Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace «abrir»). Las duraciones son aproximadas, para sesiones de clase de 50 minutos.
 
-El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 por bloques ($Sitio/ipe-1/) e IPE 2 por unidades didácticas ($Sitio/ipe-2/), y por criterios de evaluación ($Sitio/criterios/).
+El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 e IPE 2 por unidades didácticas ($Sitio/ipe-1/ y $Sitio/ipe-2/), y por criterios de evaluación ($Sitio/criterios/).
 "@
 $llms += "`n`n"
 # Por camino y tema, con la materia y la unidad de cada herramienta entre corchetes
 $dondeMat = @{}
-foreach ($m in $materias) { $w = PalabraUnidad $m; foreach ($u in $m.unidades) { foreach ($id in $u.herramientas) { if (-not $dondeMat[$id]) { $dondeMat[$id] = "$($m.tag), $($w.sing.ToLower()) $($u.n)" } } } }
+foreach ($m in $materias) { $w = PalabraUnidad $m; foreach ($u in $m.unidades) { foreach ($id in $u.herramientas) { if (-not $dondeMat[$id] -and $u.n) { $dondeMat[$id] = "$($m.tag), $($w.sing.ToLower()) $($u.n): $($u.titulo)" } } } }
 foreach ($c in $db.caminos) {
   $i = 0
   foreach ($te in (TemasVisibles $c)) {

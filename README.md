@@ -57,16 +57,16 @@ pwsh scripts/generar.ps1
 Usa siempre rutas relativas (`archivo.html`, no `/archivo.html`), para que funcionen tanto en `esplora.es` como en la dirección antigua.
 
 Notas:
-- Un tema, un bloque o una unidad sin herramientas no se muestra (lo que no existe no se enseña).
+- Un tema, un bloque o una unidad sin herramientas no se muestra (lo que no existe no se enseña). Las unidades se numeran solas, seguidas, contando solo las que se muestran; por eso los enlaces usan su `id`, que no cambia.
 - Separa los elementos con **comas**, sin coma después del último. Si la web muestra un aviso de error, casi siempre es eso.
 
 ## Enlaces directos para compartir con la clase
 
 - `https://esplora.es/trabajar/` y `https://esplora.es/emprender/`: cada camino con sus temas. `#` + el `id` del tema baja a él (`emprender/#mercado`, `trabajar/#prevencion`).
-- `https://esplora.es/ipe-1/` e `https://esplora.es/ipe-2/`: por materia (`materias/` lleva a la portada); `ipe-1/#b2` o `ipe-2/#ud1` bajan a un bloque o una unidad.
+- `https://esplora.es/ipe-1/` e `https://esplora.es/ipe-2/`: por materia (`materias/` lleva a la portada); `#` + el `id` de la unidad baja a ella (`ipe-1/#nomina`, `ipe-2/#entorno`). Los `#b2` o `#ud1` antiguos llevan a la unidad que dice su campo `antes`.
 - `https://esplora.es/criterios/`: por resultados de aprendizaje y criterios de evaluación.
 - `https://esplora.es/recursos/<slug>/`: ficha de una herramienta (por ejemplo, `recursos/dafo-came/`).
-- `https://esplora.es/#caminos`: el selector de módulos de la portada (IPE 1 / IPE 2); `#ipe-1` o `#ipe-2` lo abren ya elegido.
+- `https://esplora.es/#caminos`: el selector de módulos de la portada (IPE 1 / IPE 2); `#ipe-1` o `#ipe-2` lo abren ya elegido, y `#ipe-1-nomina` baja a una unidad.
 
 Los enlaces antiguos de la portada siguen funcionando: `#ipe1` y `#ipe2` llevan a `ipe-1/` e `ipe-2/`; `#ipe2-ud1` o `#ipe1-b2`, al tema equivalente; `#tema-prl` y compañía (el campo `antes` de cada tema), a su tema; `#catalogo`, `#tematicas` y `#tipo-…`, al índice. Lo resuelve `js/portada.js` con los datos que escribe el generador.
 
