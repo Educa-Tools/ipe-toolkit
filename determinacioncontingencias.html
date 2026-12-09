@@ -193,13 +193,13 @@ h1.display em { font-style: italic; font-weight: 300; color: var(--tool-deep); }
     <div class="card fade" style="padding: 22px 24px; margin-bottom: 32px;">
       <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;">¿Qué es la determinación de contingencias?</p>
       <p class="prose" style="font-size: 15px;">
-        Es el procedimiento por el que el INSS decide si una baja se debe realmente a una <span style="font-weight:500;">enfermedad común</span>, un <span style="font-weight:500;">accidente no laboral</span>, un <span style="font-weight:500;">accidente de trabajo</span> o una <span style="font-weight:500;">enfermedad profesional</span> — cuando el trabajador, la empresa o la mutua no están de acuerdo con la calificación inicial.
+        Es el procedimiento por el que el INSS decide si una baja se debe realmente a una <span style="font-weight:500;">enfermedad común</span>, un <span style="font-weight:500;">accidente no laboral</span>, un <span style="font-weight:500;">accidente de trabajo</span> o una <span style="font-weight:500;">enfermedad profesional</span>, cuando el trabajador, la empresa o la mutua no están de acuerdo con la calificación inicial.
       </p>
     </div>
 
     <div class="reassure-card fade">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1 9l11 6 9-4.91V17"/><path d="M5 10.5V16c0 1.5 3 3 7 3s7-1.5 7-3v-5.5"/></svg>
-      <p>Antes de empezar: te vas a encontrar términos como <strong>INSS</strong>, <strong>EVI</strong> o <strong>base reguladora</strong> que ahora mismo pueden sonarte a chino. Es totalmente normal — los iremos viendo uno a uno, con calma, a lo largo del curso. De momento no hace falta que te los aprendas: quédate con la <em>lógica del proceso</em>, y usa el glosario (aquí abajo y durante el recorrido) cada vez que te encalles con una palabra.</p>
+      <p>Antes de empezar: te vas a encontrar términos como <strong>INSS</strong>, <strong>EVI</strong> o <strong>base reguladora</strong> que ahora mismo pueden sonarte a chino. Es totalmente normal: los iremos viendo uno a uno, con calma, a lo largo del curso. De momento no hace falta que te los aprendas: quédate con la <em>lógica del proceso</em>, y usa el glosario (aquí abajo y durante el recorrido) cada vez que te encalles con una palabra.</p>
     </div>
 
     <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;">Elige cómo empezar</p>
@@ -335,7 +335,7 @@ h1.display em { font-style: italic; font-weight: 300; color: var(--tool-deep); }
 const CASOS = [
   { id: "tendinitis", nombre: "Marta, administrativa", texto: "Tras meses de dolor en la muñeca por el uso del teclado, la mutua calificó su baja como enfermedad común." },
   { id: "panadero", nombre: "Antonio, panadero", texto: "Se lesionó la espalda levantando un saco de harina en el obrador. El médico del Servicio Público de Salud calificó la baja como enfermedad común." },
-  { id: "ninguno", nombre: "Sin caso concreto — quiero explorar el proceso general", texto: "" },
+  { id: "ninguno", nombre: "Sin caso concreto: quiero explorar el proceso general", texto: "" },
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -345,7 +345,7 @@ const NODES = {
   n1: {
     type: "info", title: "Calificación inicial de la baja",
     text: "Cuando te dan la baja médica, el médico del Servicio Público de Salud (SPS) o el médico de la mutua colaboradora la califica como una contingencia: enfermedad común, accidente no laboral, accidente de trabajo o enfermedad profesional, según el cuadro del RD 1299/2006.",
-    enPlata: "En cuanto te dan la baja, alguien le pone una primera etiqueta —de qué tipo es— basándose en lo que cuentas y en los informes médicos.",
+    enPlata: "En cuanto te dan la baja, alguien le pone una primera etiqueta (de qué tipo es) basándose en lo que cuentas y en los informes médicos.",
     who: "Interviene: SPS o mutua colaboradora", next: "n2",
     relacionados: ["contingencia", "sps", "mutua"],
   },
@@ -358,22 +358,22 @@ const NODES = {
   },
   n3: {
     type: "info", title: "Inicio del procedimiento de determinación de contingencias",
-    text: "Puede instarlo el propio trabajador o trabajadora, la empresa, la mutua, o iniciarlo de oficio el INSS —a propuesta de la Inspección de Trabajo o del Servicio Público de Salud—. Se presenta ante el INSS, aportando informes médicos, partes de baja, informe de empresa sobre el puesto y las tareas, y los datos de cotización.",
-    enPlata: "Como no estás de acuerdo, alguien —tú, la empresa, la mutua o el propio INSS— tiene que pedir formalmente que se revise esa etiqueta.",
+    text: "Puede instarlo el propio trabajador o trabajadora, la empresa, la mutua, o iniciarlo de oficio el INSS (a propuesta de la Inspección de Trabajo o del Servicio Público de Salud). Se presenta ante el INSS, aportando informes médicos, partes de baja, informe de empresa sobre el puesto y las tareas, y los datos de cotización.",
+    enPlata: "Como no estás de acuerdo, alguien (tú, la empresa, la mutua o el propio INSS) tiene que pedir formalmente que se revise esa etiqueta.",
     who: "Puede pedirlo: trabajador/a, empresa, mutua o el propio INSS de oficio", next: "n4",
     relacionados: ["inss", "expediente"],
   },
   n4: {
     type: "info", title: "Instrucción del expediente",
     text: "El INSS comunica el inicio del procedimiento a las partes implicadas (mutua, empresa, Servicio Público de Salud), que disponen de 4 días hábiles para aportar los antecedentes que tengan. Al trabajador o trabajadora se le conceden 10 días hábiles para presentar alegaciones y documentación adicional.",
-    enPlata: "Antes de decidir nada, el INSS reúne toda la documentación de todas las partes implicadas — como armar un puzle con la pieza de cada uno.",
+    enPlata: "Antes de decidir nada, el INSS reúne toda la documentación de todas las partes implicadas: como armar un puzle con la pieza de cada uno.",
     who: "Interviene: INSS, mutua, empresa, SPS", next: "n5",
     relacionados: ["expediente", "alegaciones", "dias_habiles"],
   },
   n5: {
     type: "info", title: "Valoración del EVI",
-    text: "El Equipo de Valoración de Incapacidades (EVI) estudia todo el expediente —informes médicos, de empresa, de Inspección de Trabajo si los hay— y emite una propuesta sobre el origen real de la contingencia.",
-    enPlata: "Un equipo médico-técnico del INSS —el EVI— estudia todo ese puzle y hace una propuesta sobre cuál es realmente el origen de la baja.",
+    text: "El Equipo de Valoración de Incapacidades (EVI) estudia todo el expediente (informes médicos, de empresa, de Inspección de Trabajo si los hay) y emite una propuesta sobre el origen real de la contingencia.",
+    enPlata: "Un equipo médico-técnico del INSS (el EVI) estudia todo ese puzle y hace una propuesta sobre cuál es realmente el origen de la baja.",
     who: "Interviene: Equipo de Valoración de Incapacidades (EVI)", next: "n6",
     relacionados: ["evi", "expediente"],
   },
@@ -394,13 +394,13 @@ const NODES = {
   n8: {
     type: "info", title: "Reclamación previa",
     text: "Antes de poder acudir a los tribunales es obligatorio presentar una reclamación previa ante el propio INSS, en el plazo de 30 días desde que se notifica la resolución.",
-    enPlata: "Es un paso obligatorio antes de poder ir a juicio — como pedirle al INSS, por escrito y con plazo, que reconsidere su propia decisión.",
+    enPlata: "Es un paso obligatorio antes de poder ir a juicio: como pedirle al INSS, por escrito y con plazo, que reconsidere su propia decisión.",
     who: "Se presenta ante: el INSS · Plazo: 30 días", next: "n9",
     relacionados: ["reclamacion_previa", "dias_habiles"],
   },
   n9: {
     type: "decision", title: "¿Se resuelve la reclamación a tu favor?",
-    text: "Si el INSS desestima la reclamación —o no contesta en plazo—, queda abierta la vía judicial.",
+    text: "Si el INSS desestima la reclamación (o no contesta en plazo), queda abierta la vía judicial.",
     yes: { label: "Sí, se resuelve a mi favor", next: "endC" },
     no: { label: "No, se desestima o no hay respuesta", next: "n10" },
     relacionados: ["via_judicial"],
@@ -408,7 +408,7 @@ const NODES = {
   n10: {
     type: "info", title: "Vía judicial: demanda ante el Juzgado de lo Social",
     text: "El último paso es presentar una demanda ante los Juzgados de lo Social, también en el plazo de 30 días. Es el juzgado quien dicta sentencia y fija, ya con carácter judicial, la contingencia definitiva.",
-    enPlata: "Si ninguno de los pasos anteriores ha funcionado, quien decide ya no es el INSS, sino un juez — y su decisión sí es definitiva, salvo recurso posterior.",
+    enPlata: "Si ninguno de los pasos anteriores ha funcionado, quien decide ya no es el INSS, sino un juez, y su decisión sí es definitiva, salvo recurso posterior.",
     who: "Resuelve: Juzgado de lo Social", next: "endD",
     relacionados: ["via_judicial", "recurso_suplicacion"],
   },
@@ -424,7 +424,7 @@ const GLOSARIO = [
   { key: "mutua", term: "Mutua colaboradora", def: "Entidad privada, sin ánimo de lucro, que colabora con la Seguridad Social gestionando las contingencias profesionales (accidentes de trabajo y enfermedades profesionales) de las empresas asociadas." },
   { key: "sps", term: "Servicio Público de Salud (SPS)", def: "Sistema sanitario público autonómico. Sus médicos de atención primaria emiten y califican inicialmente la baja cuando la contingencia parece común." },
   { key: "evi", term: "EVI", def: "Equipo de Valoración de Incapacidades. Órgano técnico del INSS que estudia el expediente médico y laboral y propone la resolución sobre el origen de la contingencia o el grado de incapacidad." },
-  { key: "expediente", term: "Expediente", def: "El conjunto de documentos —informes médicos, partes de baja, informe de la empresa, datos de cotización— que se reúne para poder resolver el caso. Piensa en él como la carpeta con todas las pruebas." },
+  { key: "expediente", term: "Expediente", def: "El conjunto de documentos (informes médicos, partes de baja, informe de la empresa, datos de cotización) que se reúne para poder resolver el caso. Piensa en él como la carpeta con todas las pruebas." },
   { key: "alegaciones", term: "Alegaciones", def: "Los argumentos y documentos que una persona puede aportar para defender su versión durante un procedimiento, antes de que se resuelva." },
   { key: "dias_habiles", term: "Días hábiles", def: "Los días que cuentan para los plazos administrativos, sin contar domingos ni festivos (y, según el trámite, tampoco los sábados). No es lo mismo que 'días naturales'." },
   { key: "base_reguladora", term: "Base reguladora", def: "La cantidad, calculada a partir de tu salario, sobre la que se calcula el importe de tu prestación económica. A más base reguladora, más se cobra." },
@@ -439,11 +439,11 @@ const FAQ = [
   { q: "¿Qué son las mutuas y qué papel juegan aquí?",
     a: "Asociaciones privadas de empresarios, sin ánimo de lucro, que colaboran con la Seguridad Social. Gestionan la asistencia y las prestaciones de las contingencias profesionales (AT/EP) de las empresas asociadas a ellas, y a veces también la IT por contingencias comunes si la empresa lo ha contratado así." },
   { q: "¿Están tan cualificadas como el SPS para calificar? ¿Y si no se ponen de acuerdo?",
-    a: "Técnicamente sí —tienen servicios médicos especializados en patología laboral— pero legalmente ninguna tiene la última palabra: ambas califican en primera instancia, no en firme. Si discrepan, se activa este mismo procedimiento: resuelve el INSS con apoyo del EVI, con carácter vinculante para las dos." },
+    a: "Técnicamente sí (tienen servicios médicos especializados en patología laboral), pero legalmente ninguna tiene la última palabra: ambas califican en primera instancia, no en firme. Si discrepan, se activa este mismo procedimiento: resuelve el INSS con apoyo del EVI, con carácter vinculante para las dos." },
   { q: "¿Cuánto puede tardar todo esto, hasta llegar a un juzgado?",
     a: "La reclamación previa tiene plazos claros: 30 días para presentarla y 45 días que tiene el INSS para responder (si no contesta, se entiende desestimada). La vía judicial, en cambio, no tiene un plazo legal fijo: en la práctica puede ir de varios meses a más de un año, y más si hay recurso de suplicación." },
   { q: "Si me tengo que incorporar antes de que esto termine, ¿qué pasa?",
-    a: "El alta médica y la determinación de contingencia son trámites distintos. Si te dan el alta antes de cumplir 365 días de baja, tienes que reincorporarte aunque el conflicto sobre la contingencia siga abierto —no hacerlo puede acarrear sanción—. El procedimiento sigue corriendo en paralelo y, si cambia el resultado, te pagan la diferencia con efecto retroactivo." },
+    a: "El alta médica y la determinación de contingencia son trámites distintos. Si te dan el alta antes de cumplir 365 días de baja, tienes que reincorporarte aunque el conflicto sobre la contingencia siga abierto (no hacerlo puede acarrear sanción). El procedimiento sigue corriendo en paralelo y, si cambia el resultado, te pagan la diferencia con efecto retroactivo." },
 ];
 
 // ═══════════════════════════════════════════════════════════════

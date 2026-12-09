@@ -227,12 +227,12 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line-s
 
     <div class="card intro-card">
       <p style="font-size: 14px; color: var(--ink-soft); line-height: 1.7;">
-        Recuerda: son patologías <strong>relacionadas con la actividad laboral</strong>, pero en las que también han influido <strong>factores no laborales</strong> — la situación personal de cada trabajador, su carácter, etc. Por eso no aparecen en ningún cuadro legal cerrado (a diferencia de las enfermedades profesionales del RD 1299/2006): se identifican por sus síntomas y su origen.
+        Recuerda: son patologías <strong>relacionadas con la actividad laboral</strong>, pero en las que también han influido <strong>factores no laborales</strong>: la situación personal de cada trabajador, su carácter, etc. Por eso no aparecen en ningún cuadro legal cerrado (a diferencia de las enfermedades profesionales del RD 1299/2006): se identifican por sus síntomas y su origen.
       </p>
 
       <div class="intro-note">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <p>Selecciona primero un <strong>caso</strong> de la columna izquierda y después la <strong>patología</strong> que le corresponda a la derecha. Puedes volver a intentarlo si fallas, pero cada fallo resta puntos a ese caso — y pedir la pista también tiene un coste. Varios casos se parecen mucho entre sí a propósito: lee bien antes de decidir.</p>
+        <p>Selecciona primero un <strong>caso</strong> de la columna izquierda y después la <strong>patología</strong> que le corresponda a la derecha. Puedes volver a intentarlo si fallas, pero cada fallo resta puntos a ese caso, y pedir la pista también tiene un coste. Varios casos se parecen mucho entre sí a propósito: lee bien antes de decidir.</p>
       </div>
 
       <div class="legend" id="legend"></div>
@@ -282,7 +282,7 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line-s
       <button class="btn btn-ghost" onclick="go('screen-intro')">Volver al inicio</button>
     </div>
 
-    <footer>Esplora — herramienta didáctica basada en la UD1 de Prevención de Riesgos Laborales (IPE I). El listado de patologías inespecíficas es orientativo y no constituye un cuadro legal cerrado.</footer>
+    <footer>Esplora · herramienta didáctica basada en la UD1 de Prevención de Riesgos Laborales (IPE I). El listado de patologías inespecíficas es orientativo y no constituye un cuadro legal cerrado.</footer>
   </div>
 
 </div>
@@ -292,7 +292,7 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line-s
 <script>
 const PATOLOGIAS = {
   fatiga:        { nombre: "Fatiga profesional",        fam: "t",  def: "Agotamiento físico o mental de la persona trabajadora, causado por realizar tareas de forma continuada sin efectuar un descanso adecuado al esfuerzo realizado." },
-  insatisfaccion:{ nombre: "Insatisfacción laboral",     fam: "e2", def: "Se produce cuando las expectativas del trabajador —en salario o en cualquier otra condición de trabajo: responsabilidad, horario, ascensos...— no se cumplen, generando así insatisfacción." },
+  insatisfaccion:{ nombre: "Insatisfacción laboral",     fam: "e2", def: "Se produce cuando las expectativas del trabajador (en salario o en cualquier otra condición de trabajo: responsabilidad, horario, ascensos...) no se cumplen, generando así insatisfacción." },
   estres:        { nombre: "Estrés laboral",             fam: "s",  def: "Se genera por situaciones en las que las tareas a realizar en el trabajo, tanto en cantidad como en calidad, superan las capacidades de la persona trabajadora." },
   envejecimiento:{ nombre: "Envejecimiento prematuro",   fam: "p",  def: "Aceleración en el ritmo de envejecimiento de la persona trabajadora, a causa del esfuerzo físico o psicológico vinculado al desempeño de su puesto de trabajo." },
   mobbing:       { nombre: "Mobbing / acoso laboral",    fam: "l",  def: "Se produce cuando la persona trabajadora sufre, dentro de su propio entorno de trabajo, violencia psicológica de forma continuada por parte de otra persona o grupo de personas." },
@@ -303,32 +303,32 @@ const CASOS = [
   { id:'ruben', patologia:'quemado', confundible:'estres', nombre:'Rubén', rol:'Teleoperador de atención al cliente',
     texto:'Domina su trabajo perfectamente y nunca ha tenido problemas para resolver una llamada. Pero pasa toda su jornada atendiendo a clientes que le gritan, y desde hace meses ya no siente ninguna motivación: describe sentirse "vacío" y agotado emocionalmente, día tras día.',
     hint:'No es que las llamadas le queden grandes técnicamente. ¿Qué es lo que se ha ido agotando entonces?',
-    explicacion:'Es síndrome del quemado (burnout). No es que las tareas le superen técnicamente —las domina perfectamente, eso descartaría el estrés— es el desgaste emocional cronificado de mantener trato constante y directo con público hostil, día tras día.' },
+    explicacion:'Es síndrome del quemado (burnout). No es que las tareas le superen técnicamente (las domina perfectamente, y eso descartaría el estrés): es el desgaste emocional cronificado de mantener trato constante y directo con público hostil, día tras día.' },
 
   { id:'alba', patologia:'mobbing', confundible:'insatisfaccion', nombre:'Alba', rol:'Recepcionista',
     texto:'Desde hace meses, su responsable de turno la ignora sistemáticamente en las reuniones, le asigna siempre las peores tareas y hace comentarios despectivos sobre ella delante de sus compañeros. Alba siente que, haga lo que haga, nunca es suficiente para esa persona.',
     hint:'Fíjate en quién provoca la situación y durante cuánto tiempo se repite exactamente igual.',
-    explicacion:'Es mobbing o acoso laboral. No es un trato injusto puntual ni una simple frustración con sus condiciones: es la misma persona quien repite el mismo patrón —ningunearla, asignarle las peores tareas, humillarla— de forma sostenida durante meses.' },
+    explicacion:'Es mobbing o acoso laboral. No es un trato injusto puntual ni una simple frustración con sus condiciones: es la misma persona quien repite el mismo patrón (ningunearla, asignarle las peores tareas, humillarla) de forma sostenida durante meses.' },
 
   { id:'fermin', patologia:'envejecimiento', confundible:'fatiga', nombre:'Fermín', rol:'Camionero de larga distancia',
     texto:'Lleva veinte años al volante, con horarios irregulares y esfuerzo físico constante. No se trata de una mala racha: aunque coge sus vacaciones y descansa entre rutas con normalidad, su médico observa año tras año un deterioro de su salud más acelerado de lo esperable para su edad.',
     hint:'¿Es un cansancio que se le pasaría en un par de días libres, o algo que se ha ido acumulando durante años?',
-    explicacion:'Es envejecimiento prematuro. No es un cansancio puntual que se resuelva descansando —de hecho descansa con normalidad— sino un deterioro que se ha ido acumulando a lo largo de veinte años de esfuerzo físico y ritmos irregulares.' },
+    explicacion:'Es envejecimiento prematuro. No es un cansancio puntual que se resuelva descansando (de hecho descansa con normalidad), sino un deterioro que se ha ido acumulando a lo largo de veinte años de esfuerzo físico y ritmos irregulares.' },
 
   { id:'nerea', patologia:'estres', confundible:'fatiga', nombre:'Nerea', rol:'Community manager',
     texto:'Gestiona sola ocho cuentas de redes sociales con plazos que se solapan constantemente. Duerme sus ocho horas y desconecta los fines de semana, pero aun así no consigue sacar adelante todo lo que se le pide dentro de su jornada.',
     hint:'¿Es que no descansa lo suficiente, o que le piden más de lo que puede abarcar aunque descanse bien?',
-    explicacion:'Es estrés laboral. El problema no es la falta de descanso —de hecho descansa bien— sino que el volumen y la exigencia de las tareas asignadas superan lo que puede sacar adelante en su jornada, por bien organizada que esté.' },
+    explicacion:'Es estrés laboral. El problema no es la falta de descanso (de hecho descansa bien), sino que el volumen y la exigencia de las tareas asignadas superan lo que puede sacar adelante en su jornada, por bien organizada que esté.' },
 
   { id:'iago', patologia:'insatisfaccion', confundible:'mobbing', nombre:'Iago', rol:'Técnico de control de calidad',
     texto:'Lleva más de dos años cumpliendo con rigor los estándares exigidos. Tras un desacuerdo puntual con su supervisora sobre un informe, esta le hizo algún comentario fuera de tono delante del equipo. Iago siente que su trabajo no se valora como esperaba y empieza a mirar otras ofertas.',
     hint:'¿Es algo que se ha repetido en el tiempo por parte de esa persona, o un episodio aislado?',
-    explicacion:'Es insatisfacción laboral. Lo que falla son sus expectativas de reconocimiento, no una violencia sostenida contra él: al ser un episodio puntual —no un patrón que se repite por parte de la misma persona—, no llega a constituir mobbing.' },
+    explicacion:'Es insatisfacción laboral. Lo que falla son sus expectativas de reconocimiento, no una violencia sostenida contra él: al ser un episodio puntual (no un patrón que se repite por parte de la misma persona), no llega a constituir mobbing.' },
 
   { id:'marcos', patologia:'fatiga', confundible:'estres', nombre:'Marcos', rol:'Reponedor en un supermercado',
     texto:'Lleva ocho años en el mismo puesto y podría hacerlo con los ojos cerrados. El problema es la campaña de Navidad: turnos de diez horas varios días seguidos, con muy poco margen entre uno y otro. Ya no llega descansado a ningún turno.',
     hint:'Piensa en qué le falta en su rutina, no en si el trabajo en sí le queda grande.',
-    explicacion:'Es fatiga profesional. Marcos domina de sobra su tarea — no es que el trabajo le supere, eso sería estrés — lo que le falta es un descanso proporcional al esfuerzo que repite turno tras turno.' },
+    explicacion:'Es fatiga profesional. Marcos domina de sobra su tarea (si el trabajo le superase, sería estrés): lo que le falta es un descanso proporcional al esfuerzo que repite turno tras turno.' },
 ];
 
 let state = { selectedCase: null, matched: new Set(), attempts: 0, score: 0, wrongTries: {}, hintUsed: new Set(), caseScores: {} };
@@ -439,7 +439,7 @@ function selectPatologia(key) {
     casoEl.classList.add('wrong');
     patPill.classList.add('wrong');
     setTimeout(() => { casoEl.classList.remove('wrong'); patPill.classList.remove('wrong'); }, 350);
-    showToast('No es esa — pierdes puntos en este caso. Vuelve a intentarlo', 'ko');
+    showToast('No es esa: pierdes puntos en este caso. Vuelve a intentarlo', 'ko');
   }
   updateHUD();
 
@@ -482,7 +482,7 @@ function renderResumen() {
       <div class="resumen-item" style="border-left-color: var(--${p.fam}-deep);">
         <div class="resumen-item-head">
           <span class="resumen-pat">${p.nombre}</span>
-          <span class="resumen-caso">— caso de ${c.nombre}, ${c.rol.toLowerCase()}</span>
+          <span class="resumen-caso">· caso de ${c.nombre}, ${c.rol.toLowerCase()}</span>
           <span class="resumen-caso" style="margin-left:auto; font-weight:600;">${pts} pts</span>
         </div>
         <div class="resumen-def">${c.explicacion}</div>

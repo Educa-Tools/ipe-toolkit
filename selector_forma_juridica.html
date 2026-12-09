@@ -69,7 +69,7 @@ h1, h2, h3, .serif { font-family: 'Fraunces', serif; }
 }
 
 /* ================================================
-   SCREEN 1 · INTRO — Portada editorial
+   SCREEN 1 · INTRO: Portada editorial
    ================================================ */
 .hero-badge-row {
   display: flex;
@@ -1128,7 +1128,7 @@ var FORMS = {
     name: 'Empresario Individual (Autónomo)',
     sub: 'La forma más sencilla para emprender en solitario, sin separación de patrimonios',
     socios: '1 persona física',
-    responsabilidad: 'Ilimitada — responde con todo su patrimonio personal',
+    responsabilidad: 'Ilimitada (responde con todo su patrimonio personal)',
     capital: 'No se exige capital mínimo',
     fiscalidad: 'IRPF (estimación directa u objetiva)',
     ss: 'RETA (Régimen Especial de Trabajadores Autónomos)',
@@ -1174,7 +1174,7 @@ var FORMS = {
     socios: '2 o más comuneros (personas físicas)',
     responsabilidad: 'Ilimitada y mancomunada entre los comuneros',
     capital: 'No se exige capital mínimo',
-    fiscalidad: 'Atribución de rentas — cada comunero tributa en su IRPF por su parte',
+    fiscalidad: 'Atribución de rentas (cada comunero tributa en su IRPF por su parte)',
     ss: 'RETA para todos los comuneros que trabajen en la actividad',
     tramites: 'Contrato privado entre comuneros + alta en Hacienda y RETA de cada uno',
     pros: [
@@ -1284,7 +1284,7 @@ var FORMS = {
     socios: 'Mínimo habitual: 3 socios cooperativistas (varía según la normativa autonómica)',
     responsabilidad: 'Limitada a las aportaciones al capital social',
     capital: 'Variable, fijado en los estatutos (sin mínimo legal único a nivel estatal)',
-    fiscalidad: 'Impuesto de Sociedades con tipo reducido — 20% para cooperativas fiscalmente protegidas',
+    fiscalidad: 'Impuesto de Sociedades con tipo reducido (20 % para cooperativas fiscalmente protegidas)',
     ss: 'Los socios pueden optar entre el régimen general o el RETA según estatutos',
     tramites: 'Estatutos + escritura pública + inscripción en el Registro de Cooperativas',
     pros: [
@@ -1305,7 +1305,7 @@ var FORMS = {
     sub: 'La mayoría del capital está en manos de los socios trabajadores',
     socios: 'Mínimo habitual: 3 socios trabajadores (la mayoría del capital en sus manos)',
     responsabilidad: 'Limitada al capital aportado',
-    capital: 'Mismo mínimo que la SL — 1 € (recomendado 3.000 €)',
+    capital: 'Mismo mínimo que la SL: 1 € (recomendado 3.000 €)',
     fiscalidad: 'Impuesto de Sociedades con bonificaciones específicas por fomento del autoempleo colectivo',
     ss: 'Régimen general para los socios trabajadores',
     tramites: 'Estatutos + escritura pública + calificación e inscripción como Sociedad Laboral',
@@ -1337,7 +1337,7 @@ var FORMS = {
       'Estructura sencilla en su funcionamiento interno y en la toma de decisiones'
     ],
     cons: [
-      'Responsabilidad ilimitada y solidaria — cada socio responde por las deudas de todos',
+      'Responsabilidad ilimitada y solidaria: cada socio responde por las deudas de todos',
       'Muy poco utilizada hoy frente a la SL, que ofrece mucha mejor protección',
       'Difícil acceso a financiación externa con esta forma jurídica'
     ],
@@ -1409,9 +1409,9 @@ var QUESTIONS = [
     text: '¿Qué régimen de Seguridad Social prefieres para el promotor principal?',
     hint: 'El RETA es más flexible pero con menos prestaciones; el régimen general ofrece mejores coberturas.',
     options: [
-      { id:'a', text:'RETA — quiero flexibilidad y no me preocupa cotizar menos', points:{aut:3, erl:3, cb:2, sc:2, colectiva:2, slu:1, sl:1} },
-      { id:'b', text:'Régimen general — quiero las mejores coberturas y prestaciones', points:{sll:3, coop:2, sa:2, sl:1, aut:-2, erl:-2, slu:-2, cb:-2, sc:-2} },
-      { id:'c', text:'Me es indiferente — decide lo que sea más ventajoso', points:{sl:1, slu:1, coop:1, sll:1} }
+      { id:'a', text:'RETA: quiero flexibilidad y no me preocupa cotizar menos', points:{aut:3, erl:3, cb:2, sc:2, colectiva:2, slu:1, sl:1} },
+      { id:'b', text:'Régimen general: quiero las mejores coberturas y prestaciones', points:{sll:3, coop:2, sa:2, sl:1, aut:-2, erl:-2, slu:-2, cb:-2, sc:-2} },
+      { id:'c', text:'Me es indiferente: decide lo que sea más ventajoso', points:{sl:1, slu:1, coop:1, sll:1} }
     ]
   },
   {
@@ -2151,7 +2151,7 @@ function renderReport(ranking, contributions) {
 }
 
 /* Tabla comparativa de las 3 mejores */
-function cellShort(t) { return t.split(' — ')[0].split(' (')[0].replace(/^Mínimo legal: /, ''); }
+function cellShort(t) { return t.split(' (')[0].replace(/^Mínimo legal: /, ''); }
 function renderCompareTable(top) {
   var criterios = [
     { label: 'Nº socios', key: 'socios' },

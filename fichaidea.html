@@ -429,7 +429,7 @@
     { label:"Cliente objetivo", get:function(d){ return d.cliente; }, go:3 },
     { label:"Qué ofrecemos", get:function(d){ return d.oferta; }, go:4 },
     { label:"Cómo se resuelve hoy", get:function(d){ return d.competencia; }, go:5 },
-    { label:"Qué tiene de nuevo", get:function(d){ return d.novedadTipo ? d.novedadTipo + (d.novedadTexto ? " — " + d.novedadTexto : "") : d.novedadTexto; }, go:6 },
+    { label:"Qué tiene de nuevo", get:function(d){ return d.novedadTipo ? d.novedadTipo + (d.novedadTexto ? ": " + d.novedadTexto : "") : d.novedadTexto; }, go:6 },
     { label:"Por qué nosotros", get:function(d){ return d.equipo2; }, go:7 },
     { label:"Para arrancar necesitamos", get:function(d){ return d.viabilidadNecesita; }, go:8 },
     { label:"Mayor riesgo o duda", get:function(d){ return d.viabilidadRiesgo; }, go:8 }

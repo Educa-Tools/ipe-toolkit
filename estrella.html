@@ -445,7 +445,7 @@ html body{ background:var(--kit-bg) !important; color:var(--kit-ink); -webkit-fo
     <button class="link-btn" id="btn-restart">Reiniciar</button>
   </div>
 
-  <footer class="credit">Esplora · Matriz Estrella — evaluación preliminar de riesgo emprendedor</footer>
+  <footer class="credit">Esplora · Matriz Estrella · evaluación preliminar de riesgo emprendedor</footer>
 </div>
 
 <script>
@@ -827,7 +827,7 @@ html body{ background:var(--kit-bg) !important; color:var(--kit-ink); -webkit-fo
   function band(total) {
     if (total >= 80) return { cls: 'fav', label: 'Idea muy tangible', txt: 'Tienes motivos de sobra para dar el siguiente paso y empezar a validarla con datos reales del mercado.' };
     if (total >= 65) return { cls: 'fav', label: 'Idea tangible', txt: 'Buen punto de partida: antes de lanzarte, refuerza las dimensiones que te hayan salido en neutro o desfavorable.' };
-    if (total >= 45) return { cls: 'neu', label: 'Potencial frágil', txt: 'Hay pilares por reforzar. No es un no, es un «todavía no».' };
+    if (total >= 45) return { cls: 'neu', label: 'Potencial frágil', txt: 'Hay pilares por reforzar antes de lanzarte, pero también base sobre la que trabajar.' };
     if (total >= 25) return { cls: 'neu', label: 'Poco tangible', txt: 'Conviene revisar a fondo varias dimensiones antes de invertir tiempo o dinero en ella.' };
     return { cls: 'desf', label: 'Alto riesgo', txt: 'Tal y como está planteada, es buen momento para replantear el enfoque, no necesariamente para abandonar la idea de fondo.' };
   }
