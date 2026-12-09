@@ -164,13 +164,15 @@
   .def .q { font-family: var(--font-display); font-size: 64px; line-height: .8; color: var(--lime-mid); }
   .def p { font-size: 18px; line-height: 1.45; }
   .def small { display: block; margin-top: 8px; font-size: 13px; color: #CFE3E5; }
-  .fn { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
-  .fn .ic { flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--acc-soft); display: grid; place-items: center; color: var(--acc); }
+  /* Subgrid: título y texto de las tarjetas de una misma fila empiezan a la misma altura */
+  .fn { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; grid-row: span 2; grid-template-rows: subgrid; column-gap: 12px; row-gap: 3px; align-items: start; }
+  .fn .ic { grid-row: span 2; flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--acc-soft); display: grid; place-items: center; color: var(--acc); }
   .fn .ic svg { width: 26px; height: 26px; }
   .fn h3 { font-size: 17px; }
-  .fn p { font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
+  .fn h3 { grid-column: 2; }
+  .fn p { grid-column: 2; font-size: 14px; color: var(--ink-soft); }
   .fn .lt { font-family: var(--font-display); font-weight: 700; color: var(--acc); margin-right: 4px; }
-  .spec { border: var(--frame); background: var(--surface); border-radius: 16px; padding: 14px 16px; border-top: 6px solid var(--acc); display: flex; flex-direction: column; gap: 6px; }
+  .spec { border: var(--frame); background: var(--surface); border-radius: 16px; padding: 14px 16px; border-top: 6px solid var(--acc); display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 6px; align-content: start; }
   .spec .sn { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--acc); line-height: 1; }
   .spec h3 { font-size: 18px; }
   .spec p { font-size: 14px; color: var(--ink-soft); }
@@ -245,7 +247,7 @@
   .opts.row .opt { border-radius: var(--radius-pill); font-weight: 600; }
   .opt:hover { background: var(--surface-alt); }
   .opt.sel-right { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .opt.sel-wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .opt.sel-wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); }
   .fb { font-size: 14.5px; border-radius: 10px; padding: 9px 12px; display: none; margin-top: 10px; }
   .fb.on { display: block; animation: enter .35s var(--ease); }
   .fb.right { background: var(--ok-soft); }
@@ -384,7 +386,8 @@
   }
   @media print {
     @page { size: A4; margin: 16mm; }
-    body { background: #fff; font-size: 11.5pt; }
+    html, body { background: #fff; }
+    body { font-size: 11.5pt; }
     body > *:not(#printSheet) { display: none !important; }
     #printSheet { display: block; color: #1E1C1A; }
     #printSheet .ph { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #2F6670; padding-bottom: 6pt; margin-bottom: 12pt; }
@@ -392,6 +395,9 @@
     #printSheet .meta { color: #4A463F; font-size: 10pt; text-align: right; }
     #printSheet h2 { font-family: 'Fraunces', Georgia, serif; font-size: 14pt; margin: 14pt 0 5pt; color: #1F4950; }
     #printSheet .enun { font-size: 10.5pt; color: #4A463F; margin-bottom: 6pt; }
+    /* El título y el enunciado no se quedan solos al pie de una página */
+    #printSheet h2, #printSheet .enun { break-after: avoid; page-break-after: avoid; }
+    #printSheet tr { break-inside: avoid; }
     #printSheet .pq { border: 1px solid #CFCAC0; border-radius: 6pt; padding: 7pt 9pt; margin-bottom: 7pt; break-inside: avoid; }
     #printSheet .pq b { display: block; font-size: 10.5pt; }
     #printSheet .ans { white-space: pre-wrap; margin-top: 3pt; }
@@ -544,7 +550,7 @@
       <div class="confuse">
         <div class="cf"><span class="vs">≠ trabajador designado</span><h3>Delegado de prevención</h3><p>Lo eligen los representantes de la plantilla para <b>vigilar y proponer</b> (art. 35 LPRL). El designado lo nombra la empresa para <b>hacer</b> la prevención (art. 30 LPRL).</p></div>
         <div class="cf"><span class="vs">≠ modalidad preventiva</span><h3>Recurso preventivo</h3><p>Persona que debe <b>estar presente</b> en ciertas tareas peligrosas para vigilar que se cumplen las medidas (art. 32 bis LPRL). No organiza la prevención de la empresa.</p></div>
-        <div class="cf"><span class="vs">≠ servicio ajeno</span><h3>Mutua colaboradora</h3><p>Gestiona las contingencias profesionales de la Seguridad Social. Desde 2005 las mutuas ya no pueden actuar como SPA: aquella actividad pasó a <b>sociedades de prevención</b> independientes.</p></div>
+        <div class="cf"><span class="vs">≠ servicio ajeno</span><h3>Mutua colaboradora</h3><p>Gestiona las contingencias profesionales de la Seguridad Social. No puede actuar como <b>servicio de prevención ajeno</b> ni participar con su patrimonio histórico en sociedades de prevención (art. 32 LPRL).</p></div>
       </div>
     </div>
     <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>El Anexo I →</button></div>
@@ -668,10 +674,10 @@
         </div>
       </div>
       <div class="hook">
-        <span class="bigk">IPE I</span>
+        <span class="bigk">IPE 1</span>
         <div>
           <h3>Este módulo te da el nivel básico</h3>
-          <p>Los RD 499/2024 (grado medio) y 500/2024 (grado superior) trasladan a <b>Itinerario personal para la empleabilidad I</b> la capacitación que antes daba FOL: superarlo te capacita para responsabilidades equivalentes a las de <b>nivel básico</b> en prevención (art. 35 RSP). Es decir, podrías asumir funciones básicas como trabajador designado.</p>
+          <p>Desde 2024, la capacitación que antes daba FOL está en <b>Itinerario personal para la empleabilidad I</b>, que los RD 499/2024 (grado medio) y 500/2024 (grado superior) añaden a los títulos: superarlo te da las competencias para las funciones de <b>nivel básico</b> en prevención (RD 659/2023, anexo V, módulo 1709, apartado 2; art. 35 RSP). Es decir, podrías asumir funciones básicas como trabajador designado.</p>
         </div>
       </div>
       <div class="panel">
@@ -806,7 +812,7 @@
     ['f', 'i-heart', 'Vigilancia de la salud', 'Reconocimientos médicos en función de los riesgos. Solo la puede hacer personal sanitario.']
   ];
   $('#fnGrid').innerHTML = FN.map(function (f) {
-    return '<div class="fn"><span class="ic">' + ico(f[1]) + '</span><div><h3><span class="lt">' + f[0] + ')</span>' + esc(f[2]) + '</h3><p>' + esc(f[3]) + '</p></div></div>';
+    return '<div class="fn"><span class="ic">' + ico(f[1]) + '</span><h3><span class="lt">' + f[0] + ')</span>' + esc(f[2]) + '</h3><p>' + esc(f[3]) + '</p></div>';
   }).join('');
   var SPEC = [
     ['Seguridad en el trabajo', 'Accidentes: máquinas, caídas, electricidad, incendios, espacios de trabajo.'],
@@ -1190,7 +1196,7 @@
       var s = state.sim, a = analyze(s);
       h += '<h2>Empresa analizada en el simulador</h2><p class="enun">' + s.n + ' personas · ' + (s.uno === '1' ? 'un único centro' : 'varios centros') + ' · ' + (s.anx === '1' ? 'con Anexo I' : 'sin Anexo I') + ' · empresario ' + (s.pres === '1' ? 'presente' : 'no presente') + ' y ' + FORM_TXT[+s.form] + (s.itss === '1' ? ' · con requerimiento de la ITSS' : '') + '</p>';
       h += '<div class="pq"><b>' + esc(a.v.t) + '</b><div class="ans">' + esc(a.v.s) + '</div></div>';
-      h += '<table><tr><th>Modalidad</th><th>Resultado</th><th>Motivo</th></tr>' + RES_ORDER.map(function (id) { var m = MODES.filter(function (x) { return x.id === id; })[0], r = a.R[id]; return '<tr><td>' + esc(m.t) + '</td><td>' + ST_TXT[r.st] + '</td><td>' + esc(r.why.join(' ')) + '</td></tr>'; }).join('') + '</table>';
+      h += '<table><thead><tr><th>Modalidad</th><th>Resultado</th><th>Motivo</th></tr></thead><tbody>' + RES_ORDER.map(function (id) { var m = MODES.filter(function (x) { return x.id === id; })[0], r = a.R[id]; return '<tr><td>' + esc(m.t) + '</td><td>' + ST_TXT[r.st] + '</td><td>' + esc(r.why.join(' ')) + '</td></tr>'; }).join('') + '</tbody></table>';
     }
     var tq = QZ.filter(function (q) { return +state.q[q[0]] === q[3]; }).length, ta = GAME.filter(function (g) { return state.anx[g[0]] != null && +state.anx[g[0]] === g[2]; }).length;
     h += '<p class="foot">Test: ' + tq + ' de ' + QZ.length + ' · Anexo I: ' + ta + ' de ' + GAME.length + ' · Esplora · esplora.es/organizacion-preventiva.html</p>';
