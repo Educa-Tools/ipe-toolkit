@@ -95,6 +95,12 @@ $H = @{}; foreach ($p in $db.herramientas.PSObject.Properties) { $H[$p.Name] = $
 $tipos = @{}; foreach ($t in $db.tipos) { $tipos[$t.id] = $t }
 # Materias (antes «modulos»): IPE 1, IPE 2 y, más adelante, las afines. Se admite el nombre antiguo.
 $materias = if ($db.materias) { $db.materias } else { $db.modulos }
+# Novedades normativas aprobadas (data/novedades.json), de la más reciente a la más antigua
+$rutaNov = Join-Path $Root 'data/novedades.json'
+$novedades = @()
+if (Test-Path $rutaNov) {
+  $novedades = @((Get-Content -Raw -Encoding utf8 $rutaNov | ConvertFrom-Json).novedades | Sort-Object -Property @{ Expression = { $_.fecha }; Descending = $true }, id)
+}
 
 # Caminos y temas: cada herramienta dice en su ficha a qué camino y tema pertenece
 $caminos = @{}; $temas = @{}
@@ -379,7 +385,7 @@ function Menu([string]$base, [string]$actual = '') {
       '<li><a href="' + $base + $c.id + '/#' + $_.id + '"><span>' + $num + (Esc $_.nombre) + '</span><small>' + $cnt + '</small></a></li>' }) -join '') + '</ul>'
   }
   $otrasLis = ($otras | ForEach-Object { '<li><a href="' + $_[0] + '">' + $_[1] + '<span>' + $_[2] + '</span></a></li>' }) -join ''
-  $mas = @(, @("$($base)#como-se-usa", 'Cómo se usa')) + @($otras | ForEach-Object { , @($_[0], $_[1]) }) + @(@("$($base)#proyecto", 'Proyecto'), @("$($base)#contacto", 'Contacto'))
+  $mas = @(, @("$($base)#como-se-usa", 'Cómo se usa')) + @(if ($novedades.Count) { , @("$($base)novedades/", 'Novedades normativas') }) + @($otras | ForEach-Object { , @($_[0], $_[1]) }) + @(@("$($base)#proyecto", 'Proyecto'), @("$($base)#contacto", 'Contacto'))
   $masLis = ($mas | ForEach-Object { '<li><a href="' + $_[0] + '">' + $_[1] + '</a></li>' }) -join ''
   @"
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -391,7 +397,7 @@ $Simbolo
       <ul class="nav-links">
         <li><button type="button" id="megaBtn" aria-expanded="false" aria-controls="mega">Herramientas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
         <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
-        <li><a href="$($base)#proyecto">Proyecto</a></li>
+$(if ($novedades.Count) { "        <li><a href=""$($base)novedades/"">Novedades</a></li>`n" })        <li><a href="$($base)#proyecto">Proyecto</a></li>
         <li><a href="$($base)#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -445,7 +451,7 @@ function PieNuevo([string]$base) {
           <li><a href="$($base)ipe-1/">IPE 1 por unidades didácticas</a></li>
           <li><a href="$($base)ipe-2/">IPE 2 por unidades didácticas</a></li>
           <li><a href="$($base)criterios/">Por criterios de evaluación</a></li>
-          <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
+$(if ($novedades.Count) { "          <li><a href=""$($base)novedades/"">Novedades normativas</a></li>`n" })          <li><a href="$($base)#como-se-usa">Cómo se usa</a></li>
         </ul>
       </div>
       <div>
@@ -736,11 +742,6 @@ Escribir 'criterios/index.html' (PaginaNueva @{ titulo = 'Herramientas por crite
 # ---------- Novedades normativas: novedades/ (desde data/novedades.json) ----------
 # Solo entradas aprobadas por el autor. Lo que no existe no se muestra: sin entradas no hay página.
 "Novedades normativas"
-$rutaNov = Join-Path $Root 'data/novedades.json'
-$novedades = @()
-if (Test-Path $rutaNov) {
-  $novedades = @((Get-Content -Raw -Encoding utf8 $rutaNov | ConvertFrom-Json).novedades | Sort-Object -Property @{ Expression = { $_.fecha }; Descending = $true }, id)
-}
 $Meses = @('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')
 function FechaLarga([string]$iso) { $d = [datetime]::ParseExact($iso, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture); "$($d.Day) de $($Meses[$d.Month - 1]) de $($d.Year)" }
 # Dónde encaja cada novedad: materia y unidad, con su enlace (ipe-1/#nomina)
@@ -750,13 +751,13 @@ function NovDonde($n, [string]$base) {
   $u = $m.unidades | Where-Object id -eq $n.unidad | Select-Object -First 1
   $tag = $m.tag
   $html = if ($u) { "<a href=""$($base)$(CarpetaModulo $m)/#$($u.id)"">$(Esc $tag) · $(Esc $u.titulo)</a>" } else { Esc $tag }
-  @{ tag = $tag; html = $html }
+  @{ tag = $tag; html = $html; unidad = $(if ($u) { $u.titulo } else { '' }) }
 }
 function NovItem($n, [string]$base, [string]$nivel = 'h3') {
   $d = NovDonde $n $base
   $hs = @($n.herramientas | Where-Object { $H[$_] })
   $herr = if ($hs) { '<p class="nov-herr">Herramienta ya actualizada: ' + (($hs | ForEach-Object { "<a href=""$($base)recursos/$($H[$_].slug)/"">$(Esc $H[$_].titulo)</a>" }) -join ', ') + '</p>' } else { '' }
-  $norma = "<a href=""https://www.boe.es/buscar/doc.php?id=$($n.boe)"" rel=""noopener"">$(Esc $n.norma)</a>$(if ($n.articulo) { ', ' + (Esc $n.articulo) })"
+  $norma = "<a href=""https://www.boe.es/buscar/doc.php?id=$($n.boe)"" rel=""noopener"" class=""nw"">$(Esc $n.norma)</a>$(if ($n.articulo) { ', ' + (Esc $n.articulo) })"
   @"
 <li class="nov" id="$($n.id)" data-materia="$($n.materia)">
   <p class="nov-meta"><time datetime="$($n.fecha)">Desde el $(FechaLarga $n.fecha)</time> · $($d.html)</p>
@@ -952,6 +953,30 @@ $enCamino = @($ordenH | Where-Object { $caminos[$H[$_].camino] -and $temas["$($H
 $conInforme = @($enCamino | Where-Object { $H[$_].informe })
 
 Rellenar 'menu' ("$nlI" + (Menu './') + "$nlI")
+
+# Novedades normativas (dic-2026): las tres más recientes, entre «Cómo se usa» y «Proyecto».
+# Sin novedades no sale nada (ni el título).
+$novPortada = if ($novedades.Count) {
+  $its = ($novedades | Select-Object -First 3 | ForEach-Object {
+    $d = NovDonde $_ ''
+    "    <li><p class=""nov-meta""><time datetime=""$($_.fecha)"">Desde el $(FechaLarga $_.fecha)</time></p><h3><a href=""novedades/#$($_.id)"">$(Esc $_.titulo)</a></h3><p class=""nov-donde"">$(Esc $d.tag)$(if ($d.unidad) { ' · ' + (Esc $d.unidad) }) · <span class=""nw"">$(Esc $_.norma)</span></p></li>"
+  }) -join "`n"
+  @"
+
+<section class="seccion wrap" id="novedades" aria-labelledby="novedades-t">
+  <div class="cab-sec">
+    <h2 id="novedades-t">La normativa, al día</h2>
+    <p>Lo último que ha cambiado en la ley y afecta a lo que se enseña en IPE 1 e IPE 2. Las herramientas se actualizan con cada cambio.</p>
+  </div>
+  <ol class="novs-portada">
+$its
+  </ol>
+  <p class="ver-novs"><a href="novedades/">Todas las novedades normativas <span aria-hidden="true">→</span></a></p>
+</section>
+
+"@
+} else { '' }
+Rellenar 'novedades' $novPortada
 
 $coloresEspora = @(@('#6B7028', -12), @('#C5CD78', 18))
 
