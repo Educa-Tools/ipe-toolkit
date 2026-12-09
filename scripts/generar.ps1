@@ -101,6 +101,11 @@ $novedades = @()
 if (Test-Path $rutaNov) {
   $novedades = @((Get-Content -Raw -Encoding utf8 $rutaNov | ConvertFrom-Json).novedades | Sort-Object -Property @{ Expression = { $_.fecha }; Descending = $true }, id)
 }
+$Meses = @('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')
+function FechaLarga([string]$iso) { $d = [datetime]::ParseExact($iso, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture); "$($d.Day) de $($Meses[$d.Month - 1]) de $($d.Year)" }
+# Aviso de novedad en unidades y fichas: la más reciente de cada unidad y de cada herramienta
+function NovDeUnidad($m, $u) { $novedades | Where-Object { $_.materia -eq $m.id -and $_.unidad -eq $u.id } | Select-Object -First 1 }
+function NovDeHerr([string]$id) { $novedades | Where-Object { @($_.herramientas) -contains $id } | Select-Object -First 1 }
 
 # Caminos y temas: cada herramienta dice en su ficha a qué camino y tema pertenece
 $caminos = @{}; $temas = @{}
@@ -619,6 +624,8 @@ function UdBloque($m, $u, [string]$base, [string]$id, [string]$etiq) {
   $deU = @($u.herramientas | Where-Object { $H[$_] })
   $res = if ($u.resumen) { "<p>$(Esc $u.resumen)</p>" } else { '' }
   if (-not $deU) { $res += '<p class="ud-obras"><b>En construcción.</b> Esta unidad todavía no tiene herramientas.</p>' }
+  $nv = NovDeUnidad $m $u
+  if ($nv) { $res += "<p class=""ud-nov""><a href=""$($base)novedades/#$($nv.id)""><span class=""ud-nov-etq"">Novedad normativa</span> <span class=""ud-nov-t"">$(Esc $nv.titulo)</span> <span class=""ud-nov-f"">Desde el $(FechaLarga $nv.fecha)</span></a></p>" }
   if ($u.cur) { $res += "<p class=""ud-cur""><a href=""$($base)criterios/#c-$($m.id)""><span class=""sr"">Currículo: </span>$(Esc $u.cur)</a></p>" }
   @"
     <div class="ud" id="$id">
@@ -742,8 +749,6 @@ Escribir 'criterios/index.html' (PaginaNueva @{ titulo = 'Herramientas por crite
 # ---------- Novedades normativas: novedades/ (desde data/novedades.json) ----------
 # Solo entradas aprobadas por el autor. Lo que no existe no se muestra: sin entradas no hay página.
 "Novedades normativas"
-$Meses = @('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')
-function FechaLarga([string]$iso) { $d = [datetime]::ParseExact($iso, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture); "$($d.Day) de $($Meses[$d.Month - 1]) de $($d.Year)" }
 # Dónde encaja cada novedad: materia y unidad, con su enlace (ipe-1/#nomina)
 function NovDonde($n, [string]$base) {
   $m = $materias | Where-Object id -eq $n.materia | Select-Object -First 1
@@ -777,8 +782,43 @@ if ($novedades.Count) {
   } else { '' }
   $main = (PanelPagina 'Novedades normativas' 'Novedades normativas' 'Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan a lo que se enseña en IPE 1 e IPE 2, con su norma y su artículo. Las herramientas de Esplora se actualizan a cada cambio.' $filtroNov) +
     "<div class=""wrap""><ol class=""novs"" reversed>`n$(($novedades | ForEach-Object { NovItem $_ '../' 'h2' }) -join "`n")`n</ol>`n" +
-    '<p class="nota">Fecha: entrada en vigor. Cada novedad enlaza al texto publicado en el BOE.</p></div>'
-  Escribir 'novedades/index.html' (PaginaNueva @{ titulo = 'Novedades normativas para IPE 1 e IPE 2 · Esplora'; desc = 'Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan al temario de IPE 1 e IPE 2 de FP, con su norma, su artículo y las herramientas de Esplora actualizadas.'; ruta = 'novedades/'; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Novedades normativas', "$Sitio/novedades/"))) })
+    '<p class="nota">Fecha: entrada en vigor. Cada novedad enlaza al texto publicado en el BOE.</p>' +
+    '<p class="nov-rss"><a href="feed.xml" type="application/rss+xml">Sigue las novedades por RSS</a> <span>Pega esta dirección en tu lector de noticias (Feedly, Inoreader, Thunderbird…) y te avisará de cada cambio.</span></p></div>'
+  Escribir 'novedades/index.html' (PaginaNueva @{ titulo = 'Novedades normativas para IPE 1 e IPE 2 · Esplora'; desc = 'Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan al temario de IPE 1 e IPE 2 de FP, con su norma, su artículo y las herramientas de Esplora actualizadas.'; ruta = 'novedades/'; base = '../'; main = $main; cabeza = "<link rel=""alternate"" type=""application/rss+xml"" title=""Novedades normativas · Esplora"" href=""$Sitio/novedades/feed.xml"">"; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Novedades normativas', "$Sitio/novedades/"))) })
+}
+
+# Canal RSS de las novedades (novedades/feed.xml). Hora fija 07:00 GMT: en España es siempre el mismo día.
+if ($novedades.Count) {
+  function FechaRss([string]$iso) { [datetime]::ParseExact($iso, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture).ToString('ddd, dd MMM yyyy', [cultureinfo]::InvariantCulture) + ' 07:00:00 GMT' }
+  $itemsRss = $novedades | ForEach-Object {
+    $d = NovDonde $_ ''
+    $donde = if ($d.unidad) { "$($d.tag) · $($d.unidad)" } else { $d.tag }
+    $desc = "$($_.texto) Desde el $(FechaLarga $_.fecha). $donde. Norma: $($_.norma)$(if ($_.articulo) { ', ' + $_.articulo })."
+    @"
+    <item>
+      <title>$(Esc $_.titulo)</title>
+      <link>$Sitio/novedades/#$($_.id)</link>
+      <guid isPermaLink="true">$Sitio/novedades/#$($_.id)</guid>
+      <pubDate>$(FechaRss $_.fecha)</pubDate>
+      <category>$(Esc $d.tag)</category>
+      <description>$(Esc $desc)</description>
+    </item>
+"@
+  }
+  Escribir 'novedades/feed.xml' @"
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Novedades normativas · Esplora</title>
+    <link>$Sitio/novedades/</link>
+    <atom:link href="$Sitio/novedades/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan al temario de IPE 1 e IPE 2 de FP.</description>
+    <language>es-ES</language>
+    <pubDate>$(FechaRss $novedades[0].fecha)</pubDate>
+$($itemsRss -join "`n")
+  </channel>
+</rss>
+"@
 }
 
 # ---------- Fichas: recursos/<slug>/index.html ----------
@@ -802,6 +842,12 @@ foreach ($mc in $db.curriculo) {
     if (-not $enCriterios[$x.id]) { $enCriterios[$x.id] = [System.Collections.Generic.List[object]]::new() }
     $enCriterios[$x.id].Add([pscustomobject]@{ materia = $mc.materia; tag = $tagMc; ra = $ra; ce = $ce; parcial = [bool]$x.parcial })
   } } }
+}
+# Ficha de una herramienta actualizada por una novedad normativa: aviso bajo los datos
+function NovFicha([string]$id) {
+  $nv = NovDeHerr $id
+  if (-not $nv) { return '' }
+  "`n    <p class=""ficha-nov""><span class=""ud-nov-etq"">Actualizada</span> <a href=""../../novedades/#$($nv.id)"">$(Esc $nv.titulo)</a> <span class=""ud-nov-f"">Desde el $(FechaLarga $nv.fecha) · <span class=""nw"">$(Esc $nv.norma)</span></span></p>"
 }
 function DondeEncaja($id) {
   $t = $H[$id]; $c = $caminos[$t.camino]; $te = $temas["$($t.camino)/$($t.tema)"]
@@ -885,7 +931,7 @@ foreach ($id in $ordenH) {
     <div class="lede">$($md.intro)</div>
     <dl class="facts">
       $factsMd
-    </dl>
+    </dl>$(NovFicha $id)
     <p class="acciones">$abrir<button type="button" class="btn btn-sec" data-rubrica>Descargar rúbrica</button>$verTema</p>
     <p class="nota">Se abre en el navegador del aula o del móvil, sin instalar nada y sin crear cuentas.</p>
   </div>
@@ -924,7 +970,7 @@ $mas
     <p class="lede">$(Esc $t.descripcion)</p>
     <dl class="facts">
       $($facts -join "`n      ")
-    </dl>
+    </dl>$(NovFicha $id)
     <p class="acciones">$abrir$verTema</p>
     <p class="nota">Se abre en el navegador del aula o del móvil, sin instalar nada y sin crear cuentas.</p>
   </div>
@@ -1195,7 +1241,7 @@ Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace 
 
 El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 e IPE 2 por unidades didácticas ($Sitio/ipe-1/ y $Sitio/ipe-2/), y por criterios de evaluación ($Sitio/criterios/).
 "@
-if ($novedades.Count) { $llms += "`n`nNovedades normativas que afectan al temario de IPE 1 e IPE 2, con su norma y su artículo: $Sitio/novedades/" }
+if ($novedades.Count) { $llms += "`n`nNovedades normativas que afectan al temario de IPE 1 e IPE 2, con su norma y su artículo: $Sitio/novedades/ (canal RSS: $Sitio/novedades/feed.xml)" }
 $llms += "`n`n"
 # Por camino y tema, con la materia y la unidad de cada herramienta entre corchetes
 $dondeMat = @{}

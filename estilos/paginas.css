@@ -153,3 +153,12 @@
 .nov-norma,.nov-herr{font-size:15px;color:var(--ink-soft)}
 .nov .nw{white-space:nowrap}
 @media (prefers-color-scheme:dark){.tema-auto .novs{--nv-acento:#C5CD78;--nv-sobre:#1E1C1A}}
+.nov-rss{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:15px;color:var(--ink-soft)}
+.nov-rss a{font-weight:600;color:var(--accent);white-space:nowrap}
+.nov-rss a::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:2px 2px 2px 12px;background:#4B4F1D;vertical-align:-1px}
+/* Ficha de herramienta actualizada por una novedad normativa (bajo los datos del panel) */
+.ficha-pag .ficha-nov{--nv-acento:#C5CD78;--nv-sobre:#1E1C1A;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:880px;margin:16px 0 0;padding:12px 16px;border:1px solid #4B4F1D;border-radius:12px;background:#4B4F1D;color:#FBFCEF;font:500 15px/1.5 var(--font-ui)}
+.ficha-nov a{font-weight:600;color:#FBFCEF;text-underline-offset:3px}
+.ficha-nov .ud-nov-f{color:#E8EDC4}
+.ficha-nov .nw{white-space:nowrap}
+@media (prefers-color-scheme:dark){.tema-auto .ficha-pag .ficha-nov{background:#2B2D14}.tema-auto .ficha-nov a{color:#C5CD78}.tema-auto .ficha-nov .ud-nov-f{color:#E8EDC4}.tema-auto .nov-rss a::before{background:#C5CD78}}
