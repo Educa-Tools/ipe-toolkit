@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* Esplora: recupera el progreso guardado con el nombre antiguo (educa…) */try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^educa/.test(k)){var n=k.replace(/^educatools/,'esplora').replace(/^educa/,'esplora');if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));}}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCP y desfibrilador minuto a minuto: simulador de parada cardiaca · Esplora</title>
+<meta name="description" content="Una parada cardiaca en el trabajo, decisión a decisión y con el reloj en marcha: reconocerla, llamar al 112, comprimir al ritmo correcto y usar el desfibrilador. Gratis.">
+<link rel="icon" href="marca/simbolo-oliva.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<style>
+  :root {
+    --bg:#FBFCEF; --surface:#FFFFFF; --surface-alt:#F5F6E4;
+    --ink:#1E1C1A; --ink-soft:#4A463F; --ink-muted:#8B847A;
+    --line:#E8E1D6; --line-soft:#EEEFD8;
+    --olive-deep:#6B7028; --lime-soft:#E8EDC4; --lime-mid:#C5CD78;
+    /* Acento de la herramienta: rojo «Planificar» de COLORES.txt */
+    --acc:#A84539; --acc-deep:#8B3A3A; --acc-soft:#F4E0DC;
+    --ok:#557A35; --ok-soft:#E5EDDB; --warn:#946500; --warn-soft:#F6ECD2; --bad:#B5482F; --bad-soft:#F7E1DA;
+    --font-display:'Fraunces', Georgia, serif;
+    --font-ui:'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --frame:1px solid var(--ink);
+    --ease:cubic-bezier(.22,1,.36,1);
+    color-scheme: light;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { background:var(--bg); }
+  body { margin:0; font-family:var(--font-ui); color:var(--ink); -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.55; }
+  h1,h2,h3,h4 { font-family:var(--font-display); margin:0; text-wrap:balance; line-height:1.12; font-weight:600; }
+  p { margin:0; }
+  a { color:var(--acc-deep); text-underline-offset:3px; }
+  button { font-family:var(--font-ui); cursor:pointer; color:inherit; }
+  b, strong { font-weight:650; }
+  abbr[title] { text-decoration:underline dotted; text-underline-offset:3px; cursor:help; }
+  :focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+
+  /* Cabecera */
+  .brandbar { background:var(--acc); }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; }
+  .top-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip-btn { border:1px solid rgba(251,252,239,.6); background:transparent; color:#FBFCEF; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; text-decoration:none; }
+  .chip-btn:hover { background:rgba(251,252,239,.14); }
+
+  /* Portada */
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center; padding:22px 0 26px; }
+  .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:var(--acc-deep); background:var(--acc-soft); border-radius:999px; padding:5px 12px; margin-bottom:14px; }
+  h1.title { font-size:clamp(34px,6vw,54px); font-weight:700; letter-spacing:-1px; position:relative; z-index:0; }
+  h1.title em { font-style:italic; color:var(--acc); position:relative; white-space:nowrap; }
+  h1.title em::after { content:""; position:absolute; left:-2px; right:-2px; bottom:.08em; height:.36em; background:var(--lime-mid); z-index:-1; transform-origin:left; animation:marker 1s var(--ease) .3s both; }
+  @keyframes marker { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  .lead { margin-top:14px; font-size:18px; color:var(--ink-soft); max-width:56ch; }
+  .lead b { color:var(--ink); }
+  .norm { margin-top:18px; display:flex; gap:12px; align-items:center; background:var(--surface); border:var(--frame); border-radius:14px; padding:10px 14px; max-width:560px; }
+  .norm .rd { flex:none; background:var(--acc); color:#fff; font-weight:700; font-size:13px; padding:6px 10px; border-radius:8px; }
+  .norm p { font-size:14px; color:var(--ink-soft); }
+  .facts { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .fact { font-size:13px; font-weight:600; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; color:var(--ink-soft); }
+  .fact b { color:var(--acc-deep); }
+  .scene { width:100%; max-width:360px; justify-self:center; }
+  .scene svg { display:block; width:100%; height:auto; overflow:visible; }
+  .scene .arc { stroke-dasharray:603; stroke-dashoffset:603; animation:arc 2.4s var(--ease) .4s forwards; }
+  .scene .ecg { stroke-dasharray:520; stroke-dashoffset:520; animation:arc 2s linear .9s forwards; }
+  .scene .hand { transform-origin:180px 160px; animation:tick 2.4s var(--ease) .4s both; }
+  @keyframes arc { to { stroke-dashoffset:0; } }
+  @keyframes tick { from { transform:rotate(-120deg); } to { transform:rotate(0); } }
+  .toc { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .toc button { text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; transition:border-color .2s, transform .2s; }
+  .toc button:hover { border-color:var(--acc); transform:translateY(-2px); }
+  .toc .k { font-size:12px; font-weight:700; color:var(--acc); }
+  .toc .t { font-weight:650; font-size:15px; }
+  .toc .d { font-size:13px; color:var(--ink-soft); }
+  .aviso { margin-top:16px; }
+
+  /* Pasos */
+  .stepper { position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line-soft); }
+  .stepper .wrap { display:flex; gap:8px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none; }
+  .stepper .wrap::-webkit-scrollbar { display:none; }
+  .step-chip { flex:none; display:inline-flex; align-items:center; gap:7px; border:var(--frame); background:var(--surface); border-radius:999px; padding:6px 13px 6px 7px; font-size:13.5px; font-weight:600; white-space:nowrap; }
+  .step-chip .n { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--surface-alt); font-size:12px; font-weight:700; }
+  .step-chip.done .n { background:var(--lime-mid); }
+  .step-chip.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .step-chip.on .n { background:#fff; color:var(--acc); }
+  .progress { height:4px; background:var(--line-soft); }
+  .progress span { display:block; height:100%; background:var(--acc); width:0; transition:width .5s var(--ease); }
+  main { padding:26px 0 70px; }
+  .step { display:none; animation:enter .5s var(--ease); }
+  .step.on { display:block; }
+  @keyframes enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .step-head { margin-bottom:20px; }
+  .step-num { font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:var(--acc); }
+  .step-head h2 { font-size:clamp(26px,4.4vw,38px); margin-top:4px; letter-spacing:-.4px; }
+  .step-head p { margin-top:8px; color:var(--ink-soft); font-size:17px; max-width:72ch; }
+  .stack { display:flex; flex-direction:column; gap:16px; }
+  .panel { background:var(--surface); border:var(--frame); border-radius:18px; padding:18px 20px; }
+  .panel.soft { background:var(--surface-alt); border-color:var(--line); }
+  .panel h3 { font-size:21px; }
+  .k-lab { display:block; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--acc); margin-bottom:6px; }
+  .art { display:inline-block; font-size:12px; font-weight:700; color:var(--acc-deep); background:var(--acc-soft); border-radius:6px; padding:1px 7px; white-space:nowrap; vertical-align:1px; }
+  .note { display:flex; gap:12px; align-items:flex-start; background:var(--acc-soft); border-radius:14px; padding:12px 16px; font-size:15px; }
+  .note .tag { flex:none; font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; background:var(--acc); color:#fff; border-radius:999px; padding:3px 10px; margin-top:2px; }
+  .note.warn { background:var(--warn-soft); } .note.warn .tag { background:var(--warn); }
+  .note .art { background:#fff; }
+  .muted { color:var(--ink-soft); }
+
+  /* Botones */
+  .btn-main { border:1.5px solid var(--ink); background:var(--lime-mid); box-shadow:0 2px 0 var(--ink); border-radius:999px; padding:11px 22px; font-weight:700; font-size:15px; transition:transform .15s, box-shadow .15s; }
+  .btn-main:hover { transform:translateY(-1px); box-shadow:0 3px 0 var(--ink); }
+  .btn-main:active { transform:translateY(2px); box-shadow:none; }
+  .btn-main:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+  .btn-ghost { border:var(--frame); background:var(--surface); border-radius:999px; padding:10px 18px; font-weight:600; font-size:14.5px; }
+  .btn-ghost:hover { background:var(--surface-alt); }
+  .nav-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+
+  /* Paso 1: preguntas y respuestas */
+  .qa { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; grid-auto-rows:1fr; }
+  .qa .panel { display:flex; flex-direction:column; gap:8px; }
+  .qa h3 { font-size:19px; }
+  .qa p { font-size:15px; color:var(--ink-soft); }
+  .qa .art { align-self:flex-start; margin-top:auto; }
+  .chain { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:4px; }
+  .chain div { position:relative; border:var(--frame); border-right:0; padding:14px 16px; background:var(--surface); display:flex; flex-direction:column; gap:4px; }
+  .chain div:first-child { border-radius:16px 0 0 16px; }
+  .chain div:last-child { border-right:var(--frame); border-radius:0 16px 16px 0; }
+  .chain div.us { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .chain div.us + div { border-left-color:var(--acc); }
+  .chain b { font-family:var(--font-display); font-size:30px; line-height:1; }
+  .chain span { font-size:14px; line-height:1.4; }
+  .chain div.us span { color:#fff; }
+  .chain div:not(.us) span { color:var(--ink-soft); }
+
+  /* Paso 2: minuto a minuto */
+  .mm { display:grid; grid-template-columns:260px 1fr; gap:20px; align-items:start; }
+  .clock { position:sticky; top:84px; border:var(--frame); border-radius:20px; background:var(--surface); padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .clock .face { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .clock .time { font-family:var(--font-display); font-size:46px; font-weight:700; letter-spacing:-1px; font-variant-numeric:tabular-nums; line-height:1; color:var(--acc); }
+  .clock .lbl { font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); }
+  .milestones { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+  .milestones li { display:grid; grid-template-columns:18px 1fr auto; gap:8px; align-items:center; font-size:14px; color:var(--ink-soft); }
+  .milestones li i { width:12px; height:12px; border-radius:50%; border:1.5px solid var(--ink-muted); }
+  .milestones li.hit { color:var(--ink); }
+  .milestones li.hit i { background:var(--acc); border-color:var(--acc); }
+  .milestones li b { font-variant-numeric:tabular-nums; font-size:13.5px; }
+  .clock .errs { font-size:13.5px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:10px; }
+  .story { display:flex; flex-direction:column; gap:14px; }
+  .sc { border:var(--frame); border-radius:20px; background:var(--surface); padding:18px 20px; display:flex; flex-direction:column; gap:10px; box-shadow:4px 4px 0 var(--acc); }
+  .sc .at { font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--acc); display:flex; justify-content:space-between; gap:12px; }
+  .sc h3 { font-size:22px; }
+  .sc p { font-size:16px; color:var(--ink-soft); }
+  .sc p b { color:var(--ink); }
+  .choices { display:flex; flex-direction:column; gap:8px; }
+  .choice { text-align:left; border:var(--frame); background:var(--surface); border-radius:14px; padding:11px 16px; font-size:15.5px; font-weight:500; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; }
+  .choice .l { font-family:var(--font-display); font-weight:700; color:var(--acc); font-size:17px; line-height:1.3; }
+  .choice:hover:not(:disabled) { background:var(--surface-alt); }
+  .choice.wrong { background:var(--bad-soft); border-color:var(--bad); color:var(--ink-soft); cursor:default; }
+  .choice.right { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .choice.right .l { color:#fff; }
+  .choice:disabled { cursor:default; }
+  .fbk { border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; animation:enter .35s var(--ease); }
+  .fbk.ok { background:var(--ok-soft); } .fbk.ko { background:var(--bad-soft); }
+  .fbk h4 { font-family:var(--font-display); font-size:19px; }
+  .fbk p { font-size:15px; }
+  .fbk .cost { font-size:13px; font-weight:700; color:var(--ink-soft); }
+  .log { display:flex; flex-direction:column; gap:6px; }
+  .log div { display:grid; grid-template-columns:52px 1fr; gap:10px; font-size:14px; color:var(--ink-soft); border-left:3px solid var(--line); padding:2px 0 2px 10px; }
+  .log div b { font-variant-numeric:tabular-nums; color:var(--ink); }
+  .end { border:var(--frame); border-radius:20px; background:var(--surface); padding:18px 20px; display:flex; flex-direction:column; gap:12px; }
+  .end .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .end .nums div { border-top:1px solid var(--ink); padding-top:8px; }
+  .end .nums b { display:block; font-family:var(--font-display); font-size:32px; font-variant-numeric:tabular-nums; color:var(--acc); line-height:1.1; }
+  .end .nums span { font-size:13.5px; color:var(--ink-soft); }
+
+  /* Paso 3: llamada */
+  .call { display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start; }
+  .chat { border:var(--frame); border-radius:20px; background:var(--surface); padding:16px; display:flex; flex-direction:column; gap:10px; min-height:300px; }
+  .bub { max-width:82%; border-radius:16px; padding:10px 14px; font-size:15px; line-height:1.45; animation:enter .35s var(--ease); }
+  .bub.op { align-self:flex-start; background:var(--surface-alt); border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .bub.me { align-self:flex-end; background:var(--acc); color:#fff; border-bottom-right-radius:4px; }
+  .bub .who { display:block; font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; opacity:.85; }
+  .bub.fb { align-self:stretch; max-width:none; background:var(--bad-soft); font-size:14.5px; }
+  .phone { border:var(--frame); border-radius:24px; background:var(--surface); padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .phone .num { font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--acc); text-align:center; }
+  .phone .st { text-align:center; font-size:13.5px; color:var(--ink-soft); }
+  .tips { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--ink-soft); }
+  .tips li { border-top:1px solid var(--line); padding-top:8px; }
+  .tips b { color:var(--ink); }
+
+  /* Paso 4: metrónomo */
+  .metro { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .pad { border:var(--frame); border-radius:24px; background:var(--surface); padding:18px; display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .pump { width:200px; height:200px; border-radius:50%; border:2px solid var(--ink); background:var(--acc-soft); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--acc-deep); touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .06s, background .06s; }
+  .pump small { display:block; font:600 13px var(--font-ui); color:var(--ink-soft); margin-top:4px; }
+  .pump.hit { transform:scale(.94); background:#EBC8C1; }
+  .guide { width:16px; height:16px; border-radius:50%; background:var(--line); }
+  .guide.beat { background:var(--acc); }
+  .pad .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  .gauge { border:var(--frame); border-radius:20px; background:var(--surface); padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .bar { position:relative; height:44px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--line); overflow:hidden; }
+  .bar .zone { position:absolute; top:0; bottom:0; background:var(--ok-soft); border-left:2px solid var(--ok); border-right:2px solid var(--ok); }
+  .bar .needle { position:absolute; top:4px; bottom:4px; width:4px; margin-left:-2px; border-radius:2px; background:var(--ink); transition:left .2s var(--ease); }
+  .scale { display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .readout { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .readout div { border-top:1px solid var(--ink); padding-top:8px; }
+  .readout b { display:block; font-family:var(--font-display); font-size:30px; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .readout span { font-size:13.5px; color:var(--ink-soft); }
+  .verdict { font-size:15px; border-radius:12px; padding:10px 14px; background:var(--surface-alt); }
+  .verdict.ok { background:var(--ok-soft); } .verdict.ko { background:var(--warn-soft); }
+
+  /* Paso 5: RCP o de lado */
+  .sits { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .sit { border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+  .sit.right { border-color:var(--ok); } .sit.wrong { border-color:var(--bad); }
+  .sit p { font-size:15px; }
+  .sit .n { font-family:var(--font-display); font-weight:700; color:var(--acc); margin-right:6px; }
+  .sit .opts { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:auto; }
+  .sit .opts button { border:var(--frame); background:var(--surface); border-radius:12px; padding:8px 6px; font-size:13.5px; font-weight:600; line-height:1.25; }
+  .sit .opts button.sel-right { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .sit .opts button.sel-wrong { background:var(--bad-soft); border-color:var(--bad); color:var(--bad); }
+  .sit .fb { font-size:14px; border-radius:10px; padding:8px 12px; }
+
+  /* Test */
+  .quiz { display:flex; flex-direction:column; gap:12px; }
+  .q { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .q.right { border-color:var(--ok); } .q.wrong { border-color:var(--bad); }
+  .q .qs { font-size:15.5px; font-weight:500; }
+  .q .qn { font-family:var(--font-display); font-weight:700; color:var(--acc); margin-right:6px; }
+  .opts-q { display:flex; flex-direction:column; gap:7px; margin-top:10px; }
+  .opt { text-align:left; border:var(--frame); background:var(--surface); border-radius:12px; padding:8px 14px; font-size:14.5px; font-weight:500; }
+  .opt:hover { background:var(--surface-alt); }
+  .opt.sel-right { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.sel-wrong { background:var(--bad-soft); border-color:var(--bad); color:var(--bad); }
+  .fb { font-size:14.5px; border-radius:10px; padding:9px 12px; display:none; margin-top:10px; }
+  .fb.on { display:block; }
+  .fb.right { background:var(--ok-soft); } .fb.wrong { background:var(--bad-soft); }
+  .score { display:inline-flex; font-weight:700; font-size:14px; background:var(--surface); border:var(--frame); border-radius:999px; padding:5px 14px; }
+  .quiz-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+
+  /* Campos */
+  .field input { width:100%; font-family:var(--font-ui); font-size:15px; color:var(--ink); border:1px solid var(--ink-muted); border-radius:10px; padding:9px 11px; background:#fff; }
+  .field { display:flex; flex-direction:column; }
+  .flab { display:block; font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; }
+  .saved { font-size:13px; color:var(--ok); font-weight:600; opacity:0; transition:opacity .3s; }
+  .saved.on { opacity:1; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .hint { font-size:13.5px; color:var(--ink-soft); }
+  .src { font-size:13.5px; color:var(--ink-soft); }
+  .src li { margin-bottom:4px; }
+  #printSheet { display:none; }
+  svg.espora { width:1em; height:1em; fill:currentColor; vertical-align:-.12em; }
+
+  @media (max-width:920px) { .mm, .call, .metro { grid-template-columns:1fr; } .clock { position:static; } .qa { grid-template-columns:1fr 1fr; } }
+  @media (max-width:860px) { .hero { grid-template-columns:1fr; } .scene { max-width:240px; order:-1; } .toc { grid-template-columns:1fr 1fr; } .chain { grid-template-columns:1fr 1fr; } .chain div { border-right:var(--frame); border-radius:0 !important; } .chain div:first-child { border-radius:16px 0 0 0 !important; } .chain div:nth-child(2) { border-radius:0 16px 0 0 !important; } .chain div:nth-child(3) { border-radius:0 0 0 16px !important; } .chain div:last-child { border-radius:0 0 16px 0 !important; } .sits { grid-template-columns:1fr; } }
+  @media (max-width:520px) {
+    .wrap { padding:0 16px; }
+    .qa, .toc { grid-template-columns:1fr; grid-auto-rows:auto; }
+    .chain { grid-template-columns:1fr; } .chain div { border-radius:0 !important; } .chain div:first-child { border-radius:16px 16px 0 0 !important; } .chain div:last-child { border-radius:0 0 16px 16px !important; }
+    .end .nums { grid-template-columns:1fr; }
+    .sit .opts { grid-template-columns:1fr; }
+    .bub { max-width:92%; }
+    .pump { width:170px; height:170px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .scene .arc, .scene .ecg { stroke-dashoffset:0; } }
+  @media print {
+    @page { size:A4; margin:16mm; }
+    body { background:#fff; font-size:11pt; }
+    body > *:not(#printSheet) { display:none !important; }
+    #printSheet { display:block; color:#1E1C1A; }
+    #printSheet .ph { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2pt solid #A84539; padding-bottom:6pt; margin-bottom:12pt; }
+    #printSheet h1 { font-family:'Fraunces', Georgia, serif; font-size:20pt; margin:0; }
+    #printSheet .meta { color:#4A463F; font-size:10pt; text-align:right; }
+    #printSheet h2 { font-family:'Fraunces', Georgia, serif; font-size:13.5pt; margin:14pt 0 5pt; color:#8B3A3A; }
+    #printSheet table { border-collapse:collapse; width:100%; font-size:9.5pt; }
+    #printSheet td, #printSheet th { border:1px solid #CFCAC0; padding:4pt 6pt; text-align:left; vertical-align:top; }
+    #printSheet th { background:#F5F6E4; }
+    #printSheet tr { break-inside:avoid; }
+    #printSheet .foot { margin-top:14pt; font-size:9pt; color:#4A463F; border-top:1px solid #CFCAC0; padding-top:5pt; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol fill="currentColor" id="espora" viewBox="28.5 14.5 340.8 372.5"><path d="M 217.7 41.6C230.4 48.3 239.5 48.5 241.6 44.4C243.8 40.3 238.3 33.5 225.6 26.7C212.8 20 203.4 18.9 201.2 23C199.1 27.1 205 34.9 217.7 41.6"/><path d="M 70.2 105.1C82.3 97.3 86.9 89.5 84.3 85.6C81.8 81.7 73.1 83.2 61.1 91.1C49 98.9 43.4 106.6 45.9 110.5C48.5 114.4 58.2 113 70.2 105.1"/><path d="M 363.1 135.7C362.2 121.3 357.7 113.5 353.1 113.8C348.5 114.1 345.5 122.3 346.3 136.7C347.2 151.1 351.1 159.8 355.8 159.5C360.4 159.2 364 150.1 363.1 135.7"/><path d="M 328 295.8C315.8 303.4 310 311 312.5 314.9C314.9 318.9 324.7 317.7 336.9 310.1C349.1 302.5 353.8 294.8 351.4 290.8C348.9 286.9 340.2 288.2 328 295.8"/><path d="M 181.2 360.3C168.5 353.3 159.1 352 156.9 356C154.7 360.1 160.4 368 173 375C185.7 381.9 194.7 382.3 196.9 378.2C199.2 374.2 193.8 367.2 181.2 360.3"/><path d="M 42.1 242.9C37.5 243.2 33.9 252.3 34.8 266.7C35.6 281.1 40.1 288.9 44.8 288.6C49.4 288.3 52.4 280.1 51.5 265.7C50.7 251.3 46.7 242.6 42.1 242.9"/><path d="M 215.2 256.3C213.1 255.2 211.2 253.9 208.9 253C205 251.3 200.7 250.4 196.4 250.4C191.2 250.4 186.2 251.7 181.8 254C177.3 256 171.3 258.3 166.5 256.3C161.5 254.2 160.5 248.5 160.5 243.7C160.6 230.9 156.7 219.5 145.3 212.5C144.8 212.1 144.2 211.8 143.6 211.5C138.6 208.4 126.3 198.4 146.5 185.1C151.9 181.5 155.9 176.3 158.3 170.3C160.7 164.1 160.1 157.6 162.3 151.4C164.2 145.8 168.7 141.8 174.9 142.4C179.4 142.9 183.1 145.6 187 147.7C191.6 150.3 196.4 151.7 201.7 151.7C207.8 151.7 213.4 150 218.3 147.1C222.6 144.5 228.2 142.8 232.8 145.9C237.2 148.9 238.6 153.6 238.4 158.7C237.8 170.4 244.2 181.7 254.2 187.5C261.8 191.9 266.3 201.3 259.6 208.6C257.1 211.3 253.9 212.7 250.8 214.8C248 216.7 245.4 219.2 243.4 221.9C239.1 227.6 237.2 234.2 236.9 241.2C236.8 246.4 235.8 252.5 231.6 256C228.3 258.7 223.8 258.9 219.8 258C218.2 257.6 216.7 257 215.2 256.3M322.5 230.4C322.5 230.4 322.6 230.5 322.6 230.5C322.7 230.5 322.8 230.5 322.8 230.5C331.1 230.9 340.7 224.3 346 213.6C352.6 200.5 350.4 186 341.1 181.4C331.7 176.7 318.9 183.6 312.3 196.8C310.9 199.6 309.9 202.4 309.3 205.2C309.3 205.2 309.3 205.2 309.3 205.2C308.9 205.7 308.8 207.3 308.6 207.9C308.3 209 308 209.9 307.6 210.9C306.8 212.8 305.8 214.7 304.5 216.3C301.4 219.8 297 220.9 292.8 218.6C290.7 217.5 288.8 216 286.9 214.6C284.9 213.2 282.5 212.4 280.6 211C271 203.6 279 192 286.8 187.4C296.2 181.8 302.5 171.5 302.5 159.7C302.5 152.8 300.1 146 295.9 140.5C292.2 135.6 286.8 132.2 284 126.6C281.4 121.4 281.3 113.9 285.6 109.6C286.2 109 286.7 108.4 287.2 107.8C287.2 107.7 287.3 107.6 287.3 107.6L287.3 107.6C292.2 100.5 291.1 88.5 283.9 78.4C275.4 66.4 261.6 61.6 253.1 67.6C244.6 73.6 244.6 88.2 253.1 100.2C255.1 103 257.4 105.4 260.1 107.5C263 109.7 264.5 112.6 265.4 116C266.7 120.7 265.2 125.4 261.2 128.2C259.4 129.6 257.2 130.5 255.2 131.6C251.2 133.7 247.3 135.9 242.6 135.3C238.6 134.7 235.9 131.7 234.7 127.9C232.9 122 234.2 115.8 232.3 109.8C230.6 104.4 227.4 99.4 223.1 95.6C215.1 88.5 204.7 86.4 194.3 88.4C185.7 90.1 177.1 92.7 169.3 87.1C166.4 85.1 164.1 82.1 162.8 78.8C162.8 78.8 162.8 78.8 162.8 78.8C159.3 70.3 147.4 65.4 134.4 67.5C119.9 69.9 109.5 80.1 111.2 90.4C112.8 100.7 125.9 107.1 140.5 104.8C145.5 103.9 150.2 100.7 155.3 100.6C163.5 100.5 170.2 106.4 169.9 114.8C169.7 116.4 169.6 118 169.6 119.6C168.8 129.6 162.9 136.2 152.2 133.7C148.1 132.7 144.7 130.3 140.8 128.7C136.9 127.1 132.8 126.3 128.6 126.3C119.7 126.3 111.1 130.1 105 136.6C102.1 139.8 99.7 143.6 98.3 147.7C97.5 149.8 97 152 96.7 154.3C96.4 156.6 96.9 159.1 95.7 161.3C95.5 161.7 95.3 162 95.1 162.4C93.8 164 92 165.2 90.1 166.2C86 168.4 81.6 169.8 77.1 170.3C74.8 170.6 72.4 170.7 70.2 171.2C65.9 172.2 62.1 174.8 59 177.9C52.9 184.2 49.1 192.7 48.8 201.5C48.7 205.2 49.1 209.1 50.7 212.5C52.2 215.9 54.8 218.9 58.2 220.5C61.6 222 65.6 222 69.2 220.9C72.8 219.7 75.9 217.5 78.6 214.9C83.6 210.1 87.1 203.7 88.5 196.8C89 194.1 89.2 191.4 90.2 188.8C91.3 185.7 93.6 183.5 96.6 182.4C98.8 181.5 101.4 181 103.8 181.2C105.1 181.3 106.1 181.6 107 182.3C108.3 183.3 109.5 184.3 110.8 185.1C112.5 186.3 114.4 187.2 116.1 188.4C119 190.5 121.2 193.3 121.6 196.9C122.3 203.4 116.9 208.7 112.1 212.3C102.7 217.9 96.4 228.2 96.4 239.9C96.4 247.9 99.5 255.6 104.8 261.5C107.4 264.3 110.9 266.1 113.4 268.9C116.1 272.1 117.3 276.3 117 280.5C116.7 285.1 115 288.3 112.1 291.8C105 300.4 109 313.6 114.8 321.8C123.3 333.8 137.1 338.7 145.6 332.6C159.2 322.9 149.2 301.5 139.3 293.2C134.9 289.5 131.4 284.1 132.8 278.1C133.2 276.4 133.9 274.6 134.8 273.2C136.6 270.2 140.8 269.6 143.7 268C146.9 266.4 150.2 264.7 153.9 265.1C157.7 265.5 161.1 267.5 162.9 270.9C164.4 273.8 164.8 276.7 164.5 279.9C162.6 298.4 178.1 314.7 196.4 314.7C205.5 314.7 214.1 309 223.3 310.7C228 311.5 233.1 314.8 234.5 319.6L234.5 319.5C237.2 328.2 248.5 334.3 261.6 333.5C276.3 332.6 287.7 323.5 287.1 313.1C286.4 302.7 274 295 259.3 295.9C255.9 296.1 252.5 296.8 249.3 297.9C243.5 300.1 234.6 303 230 296.9C227.5 293.6 227.8 290.4 228.3 286.5C228.6 283.7 228.4 280.8 228.7 277.9C229.6 270.9 235.2 267 242 267C244.7 267 247.4 267.4 250 268.2C251.7 268.6 253.1 269 254.6 269.8C259 272.2 264.1 273.3 269.1 273.3C285 273.3 298.3 261.7 300.8 246.4C300.8 246.4 300.8 246.3 300.8 246.3C300.8 246 300.9 245.7 300.9 245.4C303.3 228.9 320.3 230.2 322.5 230.4"/></symbol></svg>
+
+<div class="brandbar">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Esplora, volver al catálogo"><img src="marca/logo-horizontal-crema.svg" alt="" width="114" height="28"></a>
+      <div class="top-actions">
+        <a class="chip-btn" href="index.html">← Todas las herramientas</a>
+        <button class="chip-btn" id="btnReset" type="button">Empezar de cero</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="stepper" aria-label="Pasos de la herramienta">
+  <div class="wrap" id="stepper"></div>
+  <div class="progress"><span id="progBar"></span></div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 0 · PORTADA -->
+  <section class="step" data-title="Empezar" aria-labelledby="t0">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Primeros auxilios · Prevención de riesgos</span>
+        <h1 class="title" id="t0">Una parada cardiaca, <em>minuto a minuto</em></h1>
+        <p class="lead">Alguien cae al suelo en el trabajo y no responde. Lo que hagan las personas que están cerca en los primeros minutos decide si sobrevive. Aquí lo vives <b>decisión a decisión y con el reloj en marcha</b>: reconocer la parada, <b>llamar al 112</b>, <b>comprimir al ritmo correcto</b> y usar el <b>desfibrilador</b>.</p>
+        <div class="norm"><span class="rd">ERC 2025</span><p>Recomendaciones de soporte vital básico del Consejo Europeo de Resucitación (2025), con la Ley 31/1995 (<abbr title="Ley de Prevención de Riesgos Laborales">LPRL</abbr>) art. 20 y el RD 365/2009 sobre desfibriladores.</p></div>
+        <div class="facts"><span class="fact"><b>10</b> decisiones contrarreloj</span><span class="fact"><b>112</b> la llamada</span><span class="fact"><b>100-120</b> compresiones por minuto</span><span class="fact"><b>6</b> situaciones</span></div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 360 345">
+          <rect x="160" y="20" width="40" height="22" rx="6" fill="#FFFFFF" stroke="#1E1C1A" stroke-width="1.4"/>
+          <circle cx="180" cy="160" r="118" fill="#FFFFFF" stroke="#1E1C1A" stroke-width="1.4"/>
+          <circle class="arc" cx="180" cy="160" r="96" fill="none" stroke="#A84539" stroke-width="14" stroke-linecap="round" transform="rotate(-90 180 160)"/>
+          <g stroke="#1E1C1A" stroke-width="2" stroke-linecap="round">
+            <path d="M180 52v12M288 160h-12M180 268v-12M72 160h12"/>
+          </g>
+          <path class="ecg" d="M40 320h90l10-18 12 34 12-50 12 44 10-10h134" fill="none" stroke="#A84539" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g class="hand"><path d="M180 160V92" stroke="#1E1C1A" stroke-width="4" stroke-linecap="round"/></g>
+          <circle cx="180" cy="160" r="8" fill="#1E1C1A"/>
+          <text x="180" y="210" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#A84539">00:00</text>
+        </svg>
+      </div>
+    </div>
+    <div class="toc" id="toc"></div>
+    <div class="note warn aviso"><span class="tag">Aviso</span><p>Esta herramienta sirve para entender qué hacer y en qué orden. <b>No sustituye a un curso práctico de soporte vital básico</b> con maniquí y monitor acreditado. En una emergencia real, llama al <b>112</b> y sigue las indicaciones de quien te atiende.</p></div>
+  </section>
+
+  <!-- 1 · ANTES DE NADA -->
+  <section class="step" data-title="Antes de nada" data-desc="Qué es una parada y quién actúa" aria-labelledby="t1">
+    <div class="step-head">
+      <span class="step-num">Paso 1 · ERC 2025 · LPRL art. 20</span>
+      <h2 id="t1">Lo que hay que saber antes de que pase</h2>
+      <p>Seis preguntas para entender la parada cardiaca y por qué cada minuto cuenta. Y una pregunta más: en el trabajo, ¿a quién le toca organizar todo esto?</p>
+    </div>
+    <div class="stack">
+      <div class="qa">
+        <div class="panel"><h3>¿Qué es una parada cardiaca?</h3><p>El corazón deja de bombear sangre de forma eficaz. La persona <b>no responde y no respira con normalidad</b>. Sin ayuda inmediata, no sobrevive.</p><span class="art">ERC 2025</span></div>
+        <div class="panel"><h3>¿Y si parece que respira?</h3><p>Bocanadas, ronquidos, suspiros o gorgoteos al principio de una parada: es la <b>respiración agónica</b>. No es respirar. Se confunde a menudo con una señal de vida.</p><span class="art">ERC 2025</span></div>
+        <div class="panel"><h3>¿Y si se mueve como en una convulsión?</h3><p>Al principio puede haber <b>movimientos breves, parecidos a una convulsión</b>. Cuando paran, comprueba enseguida si respira con normalidad.</p><span class="art">ERC 2025</span></div>
+        <div class="panel"><h3>¿Por qué cuenta cada minuto?</h3><p>Cada minuto de retraso en la desfibrilación <b>reduce un 10 %</b> la probabilidad de sobrevivir. Cuando alguien que está cerca ayuda, sobrevive alrededor del <b>15 %</b> de las personas.</p><span class="art">ERC 2025</span></div>
+        <div class="panel"><h3>¿Qué es la conducta PAS?</h3><p>El orden de cualquier emergencia: <b>Proteger</b> (que la zona sea segura para ti y para la víctima), <b>Avisar</b> (112) y <b>Socorrer</b>. Si te pones en peligro, habrá dos víctimas.</p><span class="art">Primeros auxilios</span></div>
+        <div class="panel"><h3>¿Quién lo organiza en la empresa?</h3><p>El empresario: analiza las posibles emergencias, adopta medidas de primeros auxilios, <b>designa al personal</b> que las aplica, con formación, en número suficiente y con material, y organiza la relación con los servicios externos.</p><span class="art">LPRL art. 20</span></div>
+      </div>
+      <div class="panel soft">
+        <span class="k-lab">La cadena de supervivencia (ERC 2025)</span>
+        <div class="chain">
+          <div><b>1</b><span>Prevenir y reconocer la emergencia, y pedir ayuda enseguida</span></div>
+          <div class="us"><b>2</b><span>RCP y desfibrilación precoces: aquí actúas tú</span></div>
+          <div><b>3</b><span>Atención médica especializada para estabilizar a la persona</span></div>
+          <div><b>4</b><span>Recuperación y apoyo a quien sobrevive y a su entorno</span></div>
+        </div>
+      </div>
+      <div class="note"><span class="tag">El desfibrilador</span><p>¿Hace falta un curso para usarlo? Lo regula cada comunidad autónoma, que autoriza a quien tiene los conocimientos básicos <span class="art">RD 365/2009 art. 6</span>. Si en ese momento no hay nadie formado, el servicio de emergencias puede autorizar y guiar a cualquier persona: así lo dice, por ejemplo, la norma gallega <span class="art">Decreto 38/2017 art. 9.2</span>. Y siempre se avisa al servicio de emergencias <span class="art">art. 13.1</span>.</p></div>
+    </div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>Minuto a minuto →</button></div>
+  </section>
+
+  <!-- 2 · MINUTO A MINUTO -->
+  <section class="step" data-title="Minuto a minuto" data-desc="Diez decisiones con el reloj en marcha" aria-labelledby="t2">
+    <div class="step-head">
+      <span class="step-num">Paso 2 · Decide</span>
+      <h2 id="t2">Sábado, 2:40 de la madrugada</h2>
+      <p>Trabajas en la barra del Palacio de Noa, una discoteca de A Coruña. Cada decisión gasta segundos y cada error, más. Si fallas, verás qué pasa y podrás volver a elegir.</p>
+    </div>
+    <div class="mm">
+      <aside class="clock" aria-label="Reloj del caso">
+        <div class="face"><span class="lbl">Reloj</span><span class="time" id="clk">00:00</span></div>
+        <ul class="milestones" id="miles"></ul>
+        <p class="errs" id="errs"></p>
+      </aside>
+      <div class="story">
+        <div id="scene"></div>
+        <div id="sfb" role="status"></div>
+        <div class="log" id="slog" aria-label="Lo que ha pasado"></div>
+      </div>
+    </div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>La llamada al 112 →</button></div>
+  </section>
+
+  <!-- 3 · LA LLAMADA -->
+  <section class="step" data-title="La llamada al 112" data-desc="Los datos, en el orden correcto" aria-labelledby="t3">
+    <div class="step-head">
+      <span class="step-num">Paso 3 · ERC 2025</span>
+      <h2 id="t3">Llamas y te contestan</h2>
+      <p>La mayoría de las paradas no las reconoce quien está al lado, sino la persona que atiende la llamada. Te hará preguntas cortas y te guiará. Elige qué le respondes.</p>
+    </div>
+    <div class="call">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <aside class="phone">
+        <div class="num">112</div>
+        <p class="st" id="callSt">Llamada en curso</p>
+        <ul class="tips">
+          <li><b>Altavoz</b>: así tienes las manos libres para la víctima.</li>
+          <li><b>No cuelgues</b>: te acompañan hasta que llega la ambulancia.</li>
+          <li><b>Di lo que ves</b>, no lo que supones.</li>
+          <li><b>Dirección completa</b>: calle, número, ciudad y por dónde se entra.</li>
+        </ul>
+        <button class="btn-ghost" id="callReset" type="button">Repetir la llamada</button>
+      </aside>
+    </div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>El ritmo →</button></div>
+  </section>
+
+  <!-- 4 · EL RITMO -->
+  <section class="step" data-title="El ritmo" data-desc="Metrónomo de compresiones" aria-labelledby="t4">
+    <div class="step-head">
+      <span class="step-num">Paso 4 · ERC 2025</span>
+      <h2 id="t4">Entre 100 y 120 por minuto</h2>
+      <p>Las compresiones se hacen en el <b>centro del pecho</b>, hundiéndolo <b>de 5 a 6 cm</b>, a un ritmo de <b>100 a 120 por minuto</b>, dejando que el pecho vuelva a su sitio y sin pausas innecesarias. Practica el ritmo: pulsa el círculo (o la barra espaciadora) treinta veces seguidas.</p>
+    </div>
+    <div class="metro">
+      <div class="pad">
+        <button class="pump" id="pump" type="button" aria-describedby="pumpHelp">Comprime<small id="pumpN">0 de 30</small></button>
+        <p class="hint" id="pumpHelp">Con el ratón, el dedo o la barra espaciadora.</p>
+        <div class="row">
+          <span class="guide" id="guide" aria-hidden="true"></span>
+          <button class="btn-ghost" id="btnGuide" type="button" aria-pressed="false">Guía de ritmo: apagada</button>
+          <button class="btn-ghost" id="btnMetroReset" type="button">Otra vez</button>
+        </div>
+      </div>
+      <div class="gauge">
+        <span class="k-lab">Tu ritmo</span>
+        <div class="bar" role="img" id="barLbl" aria-label="Todavía sin medir"><span class="zone" id="zone"></span><span class="needle" id="needle" hidden></span></div>
+        <div class="scale"><span>60</span><span>100</span><span>120</span><span>160</span></div>
+        <div class="readout">
+          <div><b id="rate">0</b><span>compresiones por minuto, de media</span></div>
+          <div><b id="inz">0 %</b><span>de compresiones dentro de 100 a 120</span></div>
+        </div>
+        <p class="verdict" id="verdict" role="status">Empieza cuando quieras: la medida sale tras unas pocas compresiones.</p>
+        <p class="hint" id="best"></p>
+        <div class="note"><span class="tag">¿Y las ventilaciones?</span><p>Si sabes darlas y quieres hacerlo: <b>30 compresiones y 2 ventilaciones</b>. Si no, <b>solo compresiones</b>, a 100 por minuto como mínimo: es una forma aceptable de dar a la persona la mejor oportunidad <span class="art">ERC 2025</span>.</p></div>
+      </div>
+    </div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>¿RCP o de lado? →</button></div>
+  </section>
+
+  <!-- 5 · RCP O DE LADO -->
+  <section class="step" data-title="¿RCP o de lado?" data-desc="Seis situaciones para decidir" aria-labelledby="t5">
+    <div class="step-head">
+      <span class="step-num">Paso 5 · ERC 2025</span>
+      <h2 id="t5">No todo es una parada</h2>
+      <p>Si no responde pero <b>respira con normalidad</b> y no hay señales de un golpe, va de lado: en la <b>posición lateral de seguridad</b>, vigilando que siga respirando. Si ha habido un golpe o una caída, <b>no se mueve</b>. Y si no respira con normalidad, <b>RCP</b>. En todos los casos, se llama al 112.</p>
+    </div>
+    <div class="quiz-head" style="margin-bottom:12px"><span></span><span class="score" id="sitSc"></span></div>
+    <div class="sits" id="sits"></div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>Test →</button></div>
+  </section>
+
+  <!-- 6 · TEST -->
+  <section class="step" data-title="Test" data-desc="Ocho preguntas" aria-labelledby="t6">
+    <div class="step-head">
+      <span class="step-num">Paso 6 · Comprueba</span>
+      <h2 id="t6">Ocho preguntas</h2>
+      <p>Cada respuesta trae su explicación. Si fallas, puedes volver a intentarlo.</p>
+    </div>
+    <div class="quiz-head"><span></span><span class="score" id="sc"></span></div>
+    <div class="quiz" id="quiz"></div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><button class="btn-main" data-next>Informe →</button></div>
+  </section>
+
+  <!-- 7 · INFORME -->
+  <section class="step" data-title="Informe" data-desc="Imprime o guarda" aria-labelledby="t7">
+    <div class="step-head">
+      <span class="step-num">Paso 7 · Para entregar</span>
+      <h2 id="t7">Tu actuación, en una hoja</h2>
+      <p>El informe recoge tus tiempos en el caso, la llamada, tu mejor ritmo de compresiones, las seis situaciones y el test.</p>
+    </div>
+    <div class="stack">
+      <div class="field" style="max-width:420px"><label class="flab" for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="given-name"></div>
+      <div class="actions">
+        <button class="btn-main" id="btnPrint" type="button">Imprimir o guardar en PDF</button>
+        <button class="btn-ghost" id="btnExp" type="button">Guardar progreso en archivo</button>
+        <button class="btn-ghost" id="btnImp" type="button">Cargar progreso</button>
+        <input type="file" id="fileImp" accept="application/json,.json" hidden>
+        <span class="saved" id="savedMsg" role="status">✓ Guardado en este navegador</span>
+      </div>
+      <p class="hint">Tus respuestas se guardan solas en este navegador y no se envían a ningún sitio. Para seguir en otro equipo, guarda el progreso en un archivo y cárgalo allí.</p>
+      <p class="hint">El Palacio de Noa y sus trabajadores son un caso inventado para clase. Esta herramienta no sustituye a un curso práctico de soporte vital básico.</p>
+      <div class="panel soft">
+        <span class="k-lab">Fuentes</span>
+        <ul class="src">
+          <li>Consejo Europeo de Resucitación (ERC). <a href="https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english" target="_blank" rel="noopener">Guidelines 2025</a>: soporte vital básico del adulto y primeros auxilios.</li>
+          <li>Ley 31/1995, de Prevención de Riesgos Laborales, <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292#a20" target="_blank" rel="noopener">art. 20, medidas de emergencia</a>.</li>
+          <li>Real Decreto 365/2009, <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2009-5490" target="_blank" rel="noopener">desfibriladores fuera del ámbito sanitario</a>.</li>
+          <li>Decreto 38/2017 de Galicia, <a href="https://www.xunta.gal/dog/Publicados/2017/20170410/AnuncioC3K1-310317-0001_es.html" target="_blank" rel="noopener">instalación y uso de desfibriladores</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nav-bottom"><button class="btn-ghost" data-prev>← Anterior</button><span></span></div>
+  </section>
+</main>
+
+<div id="printSheet"></div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'esplora-rcp-v1', TOOL = 'esplora-rcp';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function mmss(t) { t = Math.max(0, Math.round(t)); return (t < 600 ? '0' : '') + Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  console.assert(mmss(0) === '00:00' && mmss(65) === '01:05' && mmss(178) === '02:58', 'Reloj mal formateado');
+
+  /* ---------- El caso: [id, título, escena, pregunta, opciones[[texto, correcta, segundos, explicación]], marca, segundos después] ---------- */
+  var ST = [
+    ['cae', 'Un cliente se desploma', 'Un hombre de unos cincuenta años se lleva la mano al pecho y cae al suelo junto a la barra. El suelo está mojado de hielo derretido y hay vasos rotos cerca. La música sigue a todo volumen.', '¿Qué haces primero?', [
+      ['Saltas la barra y corres hacia él para levantarle.', false, 20, 'Resbalas en el hielo y te cortas la mano con un vaso: ahora hay dos personas en el suelo. Primero, <b>proteger</b>: que la zona sea segura para ti y para él.'],
+      ['Miras que la zona sea segura, apartas los cristales con el pie y pides a Bruno, el DJ, que baje la música y encienda las luces.', true, 5, 'Bien: <b>proteger</b> es el primer paso de la conducta PAS. Con luz y sin música podrás comprobar cómo está.'],
+      ['Llamas a Uxía, la gerente, y esperas a que ella decida qué hacer.', false, 30, 'Uxía tarda en llegar desde la oficina. Avisar a la empresa está bien, pero no a costa de dejarle solo: cada segundo cuenta.']
+    ]],
+    ['responde', '¿Responde?', 'Te arrodillas a su lado. Tiene los ojos entreabiertos.', '¿Cómo compruebas si responde?', [
+      ['Le echas un vaso de agua fría en la cara.', false, 10, 'No sirve para valorar nada y le mojas la ropa, que luego estorba para el desfibrilador. Háblale fuerte y toca sus hombros.'],
+      ['Le sacudes con suavidad los hombros y le preguntas en voz alta: «¿Me oye? ¿Está bien?».', true, 5, 'Correcto. Tener los ojos abiertos no quiere decir que esté consciente. <b>No responde</b>: grita pidiendo ayuda para que alguien se acerque.'],
+      ['Le buscas el pulso en el cuello.', false, 15, 'No hace falta y te hace perder tiempo. Para reconocer una parada basta con dos signos: <b>no responde y no respira con normalidad</b> <span class="art">ERC 2025</span>.']
+    ]],
+    ['respira', '¿Respira?', 'No responde. Martín, el encargado de barra, llega corriendo al oír tus gritos.', '¿Qué haces ahora?', [
+      ['Le inclinas la cabeza hacia atrás, le levantas la barbilla y miras, escuchas y sientes si respira con normalidad, como mucho 10 segundos.', true, 10, 'Eso es: abres la vía aérea y compruebas la respiración en <b>10 segundos como máximo</b> <span class="art">ERC 2025</span>.'],
+      ['Le pones de lado, en la posición lateral de seguridad.', false, 15, 'Todavía no sabes si respira. La posición lateral es solo para quien no responde pero <b>respira con normalidad</b>.'],
+      ['Esperas un par de minutos por si vuelve en sí.', false, 40, 'Si es una parada, esos minutos son los que más cuentan. Compruébalo ya.']
+    ]],
+    ['agonica', 'Bocanadas', 'Durante esos segundos ves que hace una bocanada, se queda quieto y, al rato, otra, como un ronquido raro.', '¿Cómo lo interpretas?', [
+      ['Respira: lo pones de lado y vigilas.', false, 20, 'Esas bocanadas son <b>respiración agónica</b>, no respiración normal. Es una de las confusiones que más vidas cuesta.'],
+      ['No respira con normalidad: es una parada cardiaca.', true, 3, 'Exacto. Bocanadas, ronquidos o suspiros al inicio de una parada son <b>respiración agónica</b> <span class="art">ERC 2025</span>. Hay que pedir ayuda y empezar la RCP ya.'],
+      ['Le está dando una crisis epiléptica: esperas a que se le pase.', false, 30, 'Al principio puede haber movimientos que parecen una convulsión, pero no respira con normalidad. Es una parada.']
+    ]],
+    ['avisa', 'Avisar', 'Martín está a tu lado. Hay un desfibrilador en la pared, junto al ropero.', '¿Cómo os repartís?', [
+      ['Martín llama al 112 con el altavoz puesto mientras Bruno va a por el desfibrilador.', true, 10, 'Perfecto: <b>avisar</b> sin dejar sola a la víctima, con el <b>altavoz</b> para tener las manos libres, y alguien a por el desfibrilador.'],
+      ['Llamas tú al 112 y, cuando cuelgues, empiezas la RCP.', false, 40, 'No cuelgues: quien atiende la llamada te guía durante toda la reanimación. Pon el altavoz y empieza mientras habláis.'],
+      ['Vas tú a por el desfibrilador y Martín se queda mirando.', false, 50, 'Mientras tanto nadie comprime y nadie ha llamado. Si estás solo, llama al 112 con el altavoz y empieza; si hay más gente, repartid las tareas.']
+    ]],
+    ['comprime', 'Compresiones', 'Martín ya habla con el 112. Está tumbado boca arriba en el suelo, que es firme.', '¿Cómo empiezas la RCP?', [
+      ['Talón de una mano en el centro del pecho, la otra encima, brazos rectos: hundes de 5 a 6 cm, a 100-120 por minuto, dejando que el pecho suba.', true, 5, 'Así se hace <span class="art">ERC 2025</span>. Si sabes y quieres, 30 compresiones y 2 ventilaciones; si no, solo compresiones. Cuenta en voz alta.'],
+      ['Aprietas con suavidad en el lado izquierdo del pecho, donde está el corazón, para no romperle nada.', false, 10, 'Las manos van en el <b>centro del pecho</b> y hay que hundirlo de 5 a 6 cm. Unas compresiones flojas apenas mueven sangre.'],
+      ['Le subes a un sofá del reservado para que esté más cómodo.', false, 25, 'Sobre una superficie blanda la compresión pierde profundidad. Mejor en el suelo, que es firme.']
+    ], 'comp', 100],
+    ['dea', 'Llega el desfibrilador', 'Pasan unos cien segundos de compresiones. Bruno vuelve con el desfibrilador.', '¿Qué hacéis?', [
+      ['Paras la RCP para leer juntos las instrucciones de la tapa.', false, 30, 'Cada pausa hace caer el flujo de sangre al cerebro. No pares de comprimir hasta que el desfibrilador esté conectado y lo indique.'],
+      ['Sigues comprimiendo mientras Bruno lo enciende y sigue las instrucciones de voz.', true, 20, 'Correcto: <b>no pares de comprimir</b> hasta que el aparato esté colocado y lo indique <span class="art">ERC 2025</span>.'],
+      ['Lo dejáis en el suelo: mejor que lo use la ambulancia.', false, 60, 'El desfibrilador está pensado para que lo use cualquiera que esté cerca. Cada minuto sin desfibrilar reduce un 10 % la probabilidad de sobrevivir.']
+    ]],
+    ['parches', 'Los parches', 'Bruno le abre la camisa. El aparato dice: «Coloque los parches sobre el pecho desnudo del paciente».', '¿Dónde van los parches?', [
+      ['Uno bajo la clavícula derecha, junto al esternón, y el otro en el lado izquierdo, por debajo de la axila.', true, 15, 'Exacto. El propio aparato lo dibuja en los parches. En el pecho debe estar desnudo y seco <span class="art">ERC 2025</span>.'],
+      ['Los dos juntos sobre el corazón, a la izquierda.', false, 15, 'Así la corriente no atraviesa bien el corazón. Uno arriba a la derecha y el otro abajo a la izquierda, en diagonal.'],
+      ['Uno en cada brazo.', false, 15, 'Los parches van sobre el pecho desnudo: bajo la clavícula derecha y en el costado izquierdo.']
+    ]],
+    ['descarga', 'Descarga', 'El aparato analiza: «Descarga recomendada. No toque al paciente».', '¿Qué haces?', [
+      ['Sigues comprimiendo mientras se descarga, para no perder tiempo.', false, 10, 'Durante la descarga <b>nadie toca a la víctima</b>: te llevarías tú la corriente y el aparato podría no descargar bien.'],
+      ['Te apartas, compruebas que nadie le toca y pulsas el botón cuando lo indica.', true, 5, 'Bien. El desfibrilador solo descarga si detecta un ritmo que lo necesita: no puedes dar una descarga por error <span class="art">ERC 2025</span>.'],
+      ['Desconectas el aparato: te da miedo hacerle daño.', false, 40, 'Sin la descarga, sus opciones caen. El aparato decide si hace falta: tú solo sigues sus instrucciones.']
+    ], 'shock'],
+    ['despues', 'Después de la descarga', 'Se oye el golpe seco de la descarga. El cliente sigue sin moverse.', '¿Y ahora?', [
+      ['Esperas a ver si se despierta antes de seguir.', false, 20, 'Tras la descarga hay que <b>volver a comprimir enseguida</b>. El aparato te dirá cuándo vuelve a analizar.'],
+      ['Vuelves a comprimir enseguida y sigues las instrucciones del aparato hasta que llegue la ambulancia.', true, 5, 'Correcto <span class="art">ERC 2025</span>. Si estáis cansados, Martín y tú os turnáis sin parar más de lo imprescindible.'],
+      ['Le quitas los parches para ponerle de lado.', false, 30, 'Los parches se quedan puestos: el aparato seguirá analizando. Y no respira con normalidad, así que sigue la RCP.']
+    ]]
+  ];
+  console.assert(ST.length === 10 && ST.every(function (n) { return n[4].length === 3 && n[4].filter(function (o) { return o[1]; }).length === 1; }), 'Caso mal definido: una sola respuesta correcta por decisión');
+  // En el mejor recorrido, la primera compresión llega antes del primer minuto y la descarga antes de los tres
+  (function () { var t = 0, c = null, s = null; ST.forEach(function (n) { var o = n[4].filter(function (x) { return x[1]; })[0]; t += o[2]; if (n[5] === 'comp') c = t; if (n[5] === 'shock') s = t; t += n[6] || 0; }); console.assert(c === 38 && s === 178, 'Tiempos del caso: ' + c + ' y ' + s); })();
+  var MILES = [['respira', 'Comprueba la respiración'], ['avisa', 'Llamada al 112'], ['comp', 'Primera compresión'], ['dea', 'Llega el desfibrilador'], ['shock', 'Descarga']];
+
+  /* ---------- La llamada: [quien habla, pregunta, opciones[[texto, correcta, explicación]]] ---------- */
+  var CALL = [
+    ['Emergencias, 112. ¿Qué ocurre?', [
+      ['¡Necesitamos una ambulancia ya!', false, 'Para mandar el recurso adecuado y guiarte, necesitan saber qué pasa. Di lo que ves.'],
+      ['Un hombre se ha desplomado. No responde y no respira con normalidad.', true],
+      ['No sé, creo que ha bebido demasiado.', false, 'No supongas: di lo que ves. Que no responde y no respira con normalidad es lo que importa.']
+    ]],
+    ['¿Dónde están exactamente?', [
+      ['En el Palacio de Noa, en el centro.', false, 'Falta la dirección: calle, número y ciudad. La ambulancia no conoce el local.'],
+      ['En la pista, al lado de la barra.', false, 'Eso servirá dentro. Primero, la dirección completa del local.'],
+      ['Discoteca Palacio de Noa, calle del Faro 14, A Coruña. Entrada por la puerta principal: alguien saldrá a esperar.', true]
+    ]],
+    ['¿Está consciente?', [
+      ['No: no responde aunque le hablamos fuerte y le tocamos los hombros.', true],
+      ['Sí, tiene los ojos abiertos.', false, 'Puede tener los ojos abiertos y estar en parada. Lo que cuenta es si responde cuando le hablas y le tocas.'],
+      ['No lo sé, no me he acercado.', false, 'Acércate con cuidado: sin comprobarlo no te pueden ayudar.']
+    ]],
+    ['¿Respira con normalidad?', [
+      ['Sí, hace ruido al respirar, como si roncara.', false, 'Esos ronquidos o bocanadas son respiración agónica: no es respirar con normalidad.'],
+      ['No: hace alguna bocanada suelta, como un ronquido raro.', true],
+      ['Creo que sí, pero no me fijo bien con esta luz.', false, 'Pide que enciendan las luces y míralo como mucho 10 segundos.']
+    ]],
+    ['Ponga el teléfono en altavoz. ¿Tienen un desfibrilador cerca?', [
+      ['No lo sé. Ahora cuelgo, lo busco y vuelvo a llamar.', false, 'No cuelgues nunca: te guían durante toda la reanimación.'],
+      ['Sí, junto al ropero. Un compañero ya ha ido a por él.', true],
+      ['Sí, pero mejor esperamos a la ambulancia.', false, 'El desfibrilador se usa en cuanto llega: cada minuto de retraso cuenta.']
+    ]],
+    ['Empiecen las compresiones: centro del pecho, fuerte y rápido. Cuenten en voz alta.', [
+      ['Espere, que antes le pongo de lado.', false, 'No respira con normalidad: necesita RCP, boca arriba sobre el suelo.'],
+      ['De acuerdo, empezamos. Le aviso en cuanto llegue el desfibrilador o si cambia algo.', true],
+      ['Mejor espero a que llegue la ambulancia, no quiero hacerle daño.', false, 'Sin compresiones no le llega sangre al cerebro. Hacer RCP es mucho mejor que no hacer nada.']
+    ]]
+  ];
+  console.assert(CALL.every(function (c) { return c[1].filter(function (o) { return o[1]; }).length === 1; }), 'Llamada mal definida');
+
+  /* ---------- RCP o de lado: [situación, respuesta 0 RCP · 1 de lado · 2 no mover, explicación] ---------- */
+  var OPC = ['RCP', 'Posición lateral', 'No moverle y vigilar'];
+  var SITS = [
+    ['En la cola del ropero, una chica se desmaya sin golpearse. No responde, pero respira con normalidad.', 1, 'No responde y respira con normalidad, sin señales de golpe: posición lateral de seguridad y vigilar que siga respirando.'],
+    ['Un hombre cae al suelo en la pista. No responde y hace bocanadas aisladas.', 0, 'Las bocanadas son respiración agónica: es una parada. 112 y RCP.'],
+    ['Bruno se cae de la escalera de la cabina. Se queja mucho de la espalda, responde y respira.', 2, 'Tras una caída o un golpe no se mueve a la persona: podría tener una lesión en la columna. 112 y vigilarle.'],
+    ['Un cliente tiene unos segundos de movimientos bruscos, como una convulsión. Cuando paran, no responde y no respira con normalidad.', 0, 'Los movimientos parecidos a una convulsión pueden ser el inicio de una parada. Si después no respira con normalidad, RCP.'],
+    ['Al cerrar, Martín encuentra a un cliente dormido en un sofá que no responde a la voz ni al tocarle. Respira con normalidad y no hay señales de golpes.', 1, 'Respira con normalidad y no hay golpe: posición lateral, 112 y vigilar la respiración hasta que llegue la ayuda.'],
+    ['Un repartidor aparece tendido al pie de la escalera del almacén. No responde, pero respira con normalidad.', 2, 'Ha podido caerse por la escalera: con sospecha de golpe no se le pone de lado. Se le deja como está, se llama al 112 y se vigila que siga respirando. Si deja de respirar con normalidad, RCP.']
+  ];
+  console.assert(SITS.length === 6 && SITS.every(function (s) { return s[1] >= 0 && s[1] <= 2; }), 'Situaciones mal definidas');
+
+  /* ---------- Test ---------- */
+  var QZ = [
+    ['q1', '¿Qué dos signos bastan para reconocer una parada cardiaca?', ['No tiene pulso y está pálido', 'No responde y no respira con normalidad', 'Está sudando y le duele el pecho'], 1, 'Son los dos signos que da el ERC. A quien ayuda sin ser sanitario no se le pide buscar el pulso.'],
+    ['q2', 'Tras desplomarse, hace bocanadas aisladas, como ronquidos. ¿Qué es?', ['Respira: posición lateral', 'Respiración agónica: hay que empezar la RCP', 'Está dormido: dejarle descansar'], 1, 'La respiración agónica aparece al inicio de muchas paradas y se confunde con una señal de vida.'],
+    ['q3', '¿A qué ritmo se hacen las compresiones?', ['De 60 a 80 por minuto', 'De 100 a 120 por minuto', 'Lo más rápido posible'], 1, 'ERC 2025: entre 100 y 120 compresiones por minuto.'],
+    ['q4', '¿Cuánto hay que hundir el pecho de un adulto?', ['De 1 a 2 cm', 'De 5 a 6 cm', 'Más de 10 cm'], 1, 'De 5 a 6 cm, dejando que el pecho vuelva a su sitio entre compresión y compresión.'],
+    ['q5', 'No sabes dar ventilaciones o no quieres hacerlo. ¿Qué haces?', ['Esperar a la ambulancia', 'Solo compresiones, sin parar', 'Ponerle de lado'], 1, 'El ERC considera aceptable hacer solo compresiones, a 100 por minuto como mínimo. Si sabes y quieres, 30 compresiones y 2 ventilaciones.'],
+    ['q6', '¿Puede el desfibrilador dar una descarga por error?', ['Sí, por eso solo lo usa personal sanitario', 'No: solo descarga si detecta un ritmo que lo necesita', 'Sí, si los parches están mal'], 1, 'El aparato analiza el ritmo y solo indica la descarga cuando hace falta.'],
+    ['q7', 'Justo después de la descarga, ¿qué se hace?', ['Volver a comprimir enseguida', 'Comprobar el pulso durante un minuto', 'Quitar los parches'], 0, 'Se retoman las compresiones enseguida y se siguen las instrucciones del aparato.'],
+    ['q8', 'En una empresa, ¿quién debe organizar los primeros auxilios?', ['Cada trabajador por su cuenta', 'El empresario, que designa al personal y le da formación y material', 'Solo la mutua'], 1, 'LPRL art. 20: el empresario adopta las medidas de primeros auxilios y designa al personal, con formación, en número suficiente y con material.']
+  ];
+
+  /* ---------- Estado ---------- */
+  function blankStory() { return { i: 0, t: 0, err: 0, wrong: [], ok: false, log: [], comp: null, shock: null, done: false }; }
+  var state = { step: 0, visited: [0], st: blankStory(), call: { i: 0, err: 0, wrong: [] }, metro: null, sit: {}, q: {}, nombre: '' };
+  function num(v, lo, hi) { if (v == null || v === "") return null; v = +v; return v >= lo && v <= hi ? v : null; }
+  function apply(s) {
+    if (!s || typeof s !== 'object') return;
+    if (typeof s.step === 'number') state.step = s.step;
+    if (Array.isArray(s.visited)) state.visited = s.visited.filter(function (x) { return typeof x === 'number'; });
+    if (s.st && typeof s.st === 'object') {
+      var b = blankStory(), x = s.st;
+      b.i = num(x.i, 0, ST.length) || 0; b.t = num(x.t, 0, 36000) || 0; b.err = num(x.err, 0, 999) || 0;
+      b.wrong = Array.isArray(x.wrong) ? x.wrong.filter(function (k) { return k >= 0 && k <= 2; }) : [];
+      b.ok = !!x.ok; b.done = !!x.done; b.comp = num(x.comp, 0, 36000); b.shock = num(x.shock, 0, 36000);
+      b.log = Array.isArray(x.log) ? x.log.filter(function (l) { return Array.isArray(l) && l.length === 3; }).slice(0, 60) : [];
+      state.st = b;
+    }
+    if (s.call && typeof s.call === 'object') state.call = { i: num(s.call.i, 0, CALL.length) || 0, err: num(s.call.err, 0, 999) || 0, wrong: Array.isArray(s.call.wrong) ? s.call.wrong.filter(function (k) { return k >= 0 && k <= 2; }) : [] };
+    if (s.metro && typeof s.metro === 'object' && num(s.metro.rate, 1, 400) !== null) state.metro = { rate: +s.metro.rate, pct: num(s.metro.pct, 0, 100) || 0 };
+    if (s.sit && typeof s.sit === 'object') { state.sit = {}; Object.keys(s.sit).forEach(function (k) { var v = num(s.sit[k], 0, 2); if (v !== null && +k >= 0 && +k < SITS.length) state.sit[k] = v; }); }
+    if (s.q && typeof s.q === 'object') state.q = s.q;
+    if (typeof s.nombre === 'string') state.nombre = s.nombre;
+  }
+  try { apply(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+  var saveTimer;
+  function save(msg) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    if (msg) { var m = $('#savedMsg'); m.classList.add('on'); clearTimeout(saveTimer); saveTimer = setTimeout(function () { m.classList.remove('on'); }, 1600); }
+  }
+
+  /* ---------- Pasos ---------- */
+  var steps = $$('.step');
+  $('#stepper').innerHTML = steps.map(function (s, i) {
+    return '<button class="step-chip" type="button" data-go="' + i + '"><span class="n">' + (i === 0 ? '<svg class="espora" viewBox="28.5 14.5 340.8 372.5" aria-hidden="true"><use href="#espora"/></svg>' : i) + '</span>' + esc(s.dataset.title) + '</button>';
+  }).join('');
+  $('#toc').innerHTML = steps.slice(1, -1).map(function (s, i) {
+    return '<button type="button" data-go="' + (i + 1) + '"><span class="k">Paso ' + (i + 1) + '</span><span class="t">' + esc(s.dataset.title) + '</span><span class="d">' + esc(s.dataset.desc || '') + '</span></button>';
+  }).join('');
+  function show(i, scroll) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    state.step = i;
+    if (state.visited.indexOf(i) < 0) state.visited.push(i);
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    $$('.step-chip').forEach(function (c, k) {
+      c.classList.toggle('on', k === i);
+      c.classList.toggle('done', k !== i && state.visited.indexOf(k) >= 0);
+      if (k === i) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+    });
+    $('#progBar').style.width = (i / (steps.length - 1) * 100) + '%';
+    if (i !== 4) stopGuide();
+    if (scroll !== false) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    save();
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (g) { show(+g.dataset.go); return; }
+    if (e.target.closest('[data-next]')) show(state.step + 1);
+    if (e.target.closest('[data-prev]')) show(state.step - 1);
+  });
+
+  /* ---------- Minuto a minuto ---------- */
+  function renderStory() {
+    var s = state.st;
+    $('#clk').textContent = mmss(s.t);
+    var marks = {};
+    s.log.forEach(function (l) { if (l[2]) marks[l[0]] = l[1]; });
+    $('#miles').innerHTML = MILES.map(function (m) {
+      var t = m[0] === 'comp' ? s.comp : m[0] === 'shock' ? s.shock : (marks[m[0]] != null ? marks[m[0]] : null);
+      return '<li class="' + (t != null ? 'hit' : '') + '"><i></i><span>' + m[1] + '</span><b>' + (t != null ? mmss(t) : '') + '</b></li>';
+    }).join('');
+    $('#errs').textContent = s.err ? 'Decisiones equivocadas: ' + s.err + '. Cada una ha costado segundos.' : 'Sin errores por ahora.';
+    $('#slog').innerHTML = s.log.filter(function (l) { return l[2]; }).map(function (l) { var n = ST.filter(function (x) { return x[0] === l[0]; })[0]; return '<div><b>' + mmss(l[1]) + '</b><span>' + esc(n[1]) + '</span></div>'; }).reverse().join('');
+    if (s.done) {
+      $('#scene').innerHTML = '<div class="end"><span class="k-lab">2:40 de la madrugada, más unos minutos</span><h3>Llega la ambulancia</h3><p class="muted">El equipo sanitario toma el relevo y se lleva al cliente al hospital. Habéis hecho lo que estaba en vuestra mano: <b>reconocer la parada, avisar, comprimir y desfibrilar</b>. Sin eso, sus opciones serían mucho menores.</p>' +
+        '<div class="nums"><div><b>' + mmss(s.comp) + '</b><span>primera compresión</span></div><div><b>' + mmss(s.shock) + '</b><span>primera descarga</span></div><div><b>' + s.err + '</b><span>decisiones equivocadas</span></div></div>' +
+        '<p class="muted">El mejor recorrido posible llega a la primera compresión en 00:38 y a la descarga en 02:58. Cada minuto sin desfibrilar reduce un 10 % la probabilidad de sobrevivir <span class="art">ERC 2025</span>.</p>' +
+        '<div class="actions"><button class="btn-ghost" type="button" id="stAgain">Repetir el caso</button></div></div>';
+      $('#sfb').innerHTML = '';
+      return;
+    }
+    var n = ST[s.i];
+    $('#scene').innerHTML = '<div class="sc"><span class="at"><span>Decisión ' + (s.i + 1) + ' de ' + ST.length + '</span><span>' + esc(n[1]) + '</span></span><p>' + esc(n[2]) + '</p><h3>' + esc(n[3]) + '</h3><div class="choices">' +
+      n[4].map(function (o, k) {
+        var cls = s.wrong.indexOf(k) >= 0 ? 'wrong' : (s.ok && o[1] ? 'right' : '');
+        var dis = s.ok || s.wrong.indexOf(k) >= 0;
+        return '<button type="button" class="choice ' + cls + '" data-ch="' + k + '"' + (dis ? ' disabled' : '') + '><span class="l">' + 'abc'[k] + '</span><span>' + esc(o[0]) + '</span></button>';
+      }).join('') + '</div></div>';
+    var fb = '';
+    if (s.ok) {
+      var good = n[4].filter(function (o) { return o[1]; })[0];
+      fb = '<div class="fbk ok"><h4>Bien hecho</h4><p>' + good[3] + '</p>' + (n[6] ? '<p class="cost">Siguen las compresiones: el reloj avanza ' + n[6] + ' segundos.</p>' : '') + '<div class="actions"><button class="btn-main" type="button" id="stNext">' + (s.i === ST.length - 1 ? 'Ver cómo acaba' : 'Seguir') + '</button></div></div>';
+    } else if (s.wrong.length) {
+      var last = n[4][s.wrong[s.wrong.length - 1]];
+      fb = '<div class="fbk ko"><h4>Eso cuesta tiempo</h4><p>' + last[3] + '</p><p class="cost">+' + last[2] + ' segundos. Vuelve a elegir.</p></div>';
+    }
+    $('#sfb').innerHTML = fb;
+  }
+  $('#scene').addEventListener('click', function (e) {
+    var again = e.target.closest('#stAgain'); if (again) { state.st = blankStory(); save(); renderStory(); return; }
+    var b = e.target.closest('[data-ch]'); if (!b || b.disabled) return;
+    var s = state.st, n = ST[s.i], k = +b.dataset.ch, o = n[4][k];
+    s.t += o[2];
+    if (o[1]) {
+      s.ok = true; s.log.push([n[0], s.t, true]);
+      if (n[5] === 'comp') s.comp = s.t;
+      if (n[5] === 'shock') s.shock = s.t;
+    } else { s.err++; s.wrong.push(k); s.log.push([n[0], s.t, false]); }
+    save(); renderStory();
+    var f = $('#sfb .fbk'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  $('#sfb').addEventListener('click', function (e) {
+    if (!e.target.closest('#stNext')) return;
+    var s = state.st, n = ST[s.i];
+    s.t += n[6] || 0;
+    if (s.i === ST.length - 1) s.done = true; else { s.i++; s.ok = false; s.wrong = []; }
+    save(); renderStory();
+    var c = $('#scene button, #scene .end'); if (c && c.focus) c.focus({ preventScroll: true });
+  });
+
+  /* ---------- La llamada ---------- */
+  function renderCall() {
+    var c = state.call, h = '';
+    for (var i = 0; i <= Math.min(c.i, CALL.length - 1); i++) {
+      h += '<div class="bub op"><span class="who">112</span>' + esc(CALL[i][0]) + '</div>';
+      if (i < c.i) { var ok = CALL[i][1].filter(function (o) { return o[1]; })[0]; h += '<div class="bub me"><span class="who">Tú</span>' + esc(ok[0]) + '</div>'; }
+    }
+    if (c.i < CALL.length) {
+      if (c.wrong.length) { var w = CALL[c.i][1][c.wrong[c.wrong.length - 1]]; h += '<div class="bub fb" role="status"><b>Mejor de otra forma.</b> ' + esc(w[2]) + '</div>'; }
+      h += '<div class="choices">' + CALL[c.i][1].map(function (o, k) { var wr = c.wrong.indexOf(k) >= 0; return '<button type="button" class="choice ' + (wr ? 'wrong' : '') + '" data-call="' + k + '"' + (wr ? ' disabled' : '') + '><span class="l">' + 'abc'[k] + '</span><span>' + esc(o[0]) + '</span></button>'; }).join('') + '</div>';
+      $('#callSt').textContent = 'Llamada en curso · pregunta ' + (c.i + 1) + ' de ' + CALL.length;
+    } else {
+      h += '<div class="bub op"><span class="who">112</span>La ambulancia va de camino. No cuelguen: les acompaño hasta que lleguen.</div>';
+      $('#callSt').textContent = 'Llamada completa · ' + (c.err ? c.err + ' respuesta' + (c.err > 1 ? 's' : '') + ' mejorable' + (c.err > 1 ? 's' : '') : 'sin errores');
+    }
+    $('#chat').innerHTML = h;
+  }
+  $('#chat').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-call]'); if (!b || b.disabled) return;
+    var c = state.call, k = +b.dataset.call;
+    if (CALL[c.i][1][k][1]) { c.i++; c.wrong = []; } else { c.err++; c.wrong.push(k); }
+    save(); renderCall();
+  });
+  $('#callReset').addEventListener('click', function () { state.call = { i: 0, err: 0, wrong: [] }; save(); renderCall(); });
+
+  /* ---------- Metrónomo ---------- */
+  var taps = [], N = 30, LO = 100, HI = 120, SMIN = 60, SMAX = 160;
+  function pos(r) { return Math.max(0, Math.min(100, (r - SMIN) / (SMAX - SMIN) * 100)); }
+  $('#zone').style.left = pos(LO) + '%'; $('#zone').style.width = (pos(HI) - pos(LO)) + '%';
+  function stats(ts) {
+    var iv = []; for (var i = 1; i < ts.length; i++) iv.push(ts[i] - ts[i - 1]);
+    iv = iv.filter(function (d) { return d > 150 && d < 2000; });
+    if (!iv.length) return null;
+    var avg = iv.reduce(function (a, b) { return a + b; }, 0) / iv.length;
+    var inz = iv.filter(function (d) { var r = 60000 / d; return r >= LO && r <= HI; }).length;
+    return { rate: Math.round(60000 / avg), pct: Math.round(inz / iv.length * 100) };
+  }
+  (function () { var t = [], k; for (k = 0; k < 31; k++) t.push(k * 545); var r = stats(t); console.assert(r.rate === 110 && r.pct === 100, 'Metrónomo: 110 por minuto'); t = []; for (k = 0; k < 31; k++) t.push(k * 750); r = stats(t); console.assert(r.rate === 80 && r.pct === 0, 'Metrónomo: 80 por minuto'); })();
+  function renderMetro() {
+    var r = stats(taps);
+    $('#pumpN').textContent = Math.min(taps.length, N) + ' de ' + N;
+    if (r) {
+      $('#rate').textContent = r.rate; $('#inz').textContent = r.pct + ' %';
+      $('#needle').hidden = false; $('#needle').style.left = pos(r.rate) + '%';
+      $('#barLbl').setAttribute('aria-label', 'Ritmo medio: ' + r.rate + ' compresiones por minuto');
+    }
+    var v = $('#verdict');
+    if (!r || taps.length < 6) { v.className = 'verdict'; v.textContent = taps.length ? 'Sigue comprimiendo…' : 'Empieza cuando quieras: la medida sale tras unas pocas compresiones.'; }
+    else if (r.rate < LO) { v.className = 'verdict ko'; v.textContent = 'Demasiado lento: ' + r.rate + ' por minuto. Acelera un poco.'; }
+    else if (r.rate > HI) { v.className = 'verdict ko'; v.textContent = 'Demasiado rápido: ' + r.rate + ' por minuto. Con prisas el pecho no vuelve a su sitio y se pierde profundidad.'; }
+    else { v.className = 'verdict ok'; v.textContent = 'Buen ritmo: ' + r.rate + ' por minuto.' + (r.pct < 70 ? ' Intenta que sea más regular.' : ''); }
+    if (taps.length >= N && r) {
+      var b = state.metro, better = !b || (Math.abs(r.rate - 110) * (100 - r.pct)) < (Math.abs(b.rate - 110) * (100 - b.pct)) || r.pct > b.pct;
+      if (better) { state.metro = { rate: r.rate, pct: r.pct }; save(true); }
+      $('#pump').disabled = true;
+    }
+    $('#best').textContent = state.metro ? 'Tu mejor serie guardada: ' + state.metro.rate + ' por minuto, ' + state.metro.pct + ' % dentro del ritmo.' : '';
+  }
+  function tap() { if (taps.length >= N) return; taps.push(performance.now()); var p = $('#pump'); p.classList.add('hit'); setTimeout(function () { p.classList.remove('hit'); }, 70); renderMetro(); }
+  $('#pump').addEventListener('pointerdown', function (e) { e.preventDefault(); tap(); });
+  $('#pump').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) tap(); } });
+  document.addEventListener('keydown', function (e) { if (state.step === 4 && e.key === ' ' && document.activeElement && document.activeElement.id !== 'pump' && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); if (!e.repeat) tap(); } });
+  $('#btnMetroReset').addEventListener('click', function () { taps = []; $('#pump').disabled = false; $('#rate').textContent = '0'; $('#inz').textContent = '0 %'; $('#needle').hidden = true; renderMetro(); $('#pump').focus(); });
+  var guideTimer = null, actx = null;
+  function beat() {
+    var g = $('#guide'); g.classList.add('beat'); setTimeout(function () { g.classList.remove('beat'); }, 120);
+    try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); var o = actx.createOscillator(), v = actx.createGain(); o.frequency.value = 880; v.gain.value = .08; o.connect(v); v.connect(actx.destination); o.start(); o.stop(actx.currentTime + .05); } catch (e) {}
+  }
+  function stopGuide() { if (guideTimer) { clearInterval(guideTimer); guideTimer = null; } var b = $('#btnGuide'); b.setAttribute('aria-pressed', 'false'); b.textContent = 'Guía de ritmo: apagada'; }
+  $('#btnGuide').addEventListener('click', function () {
+    if (guideTimer) { stopGuide(); return; }
+    beat(); guideTimer = setInterval(beat, 545); // 110 por minuto
+    this.setAttribute('aria-pressed', 'true'); this.textContent = 'Guía de ritmo: 110 por minuto';
+  });
+
+  /* ---------- RCP o de lado ---------- */
+  function renderSits() {
+    $('#sits').innerHTML = SITS.map(function (s, i) {
+      var a = state.sit[i], ans = a != null, ok = ans && a === s[1];
+      return '<div class="sit ' + (ans ? (ok ? 'right' : 'wrong') : '') + '"><p><span class="n">' + (i + 1) + '</span>' + esc(s[0]) + '</p><div class="opts">' +
+        OPC.map(function (o, k) { var c = ans && a === k ? (k === s[1] ? 'sel-right' : 'sel-wrong') : ''; return '<button type="button" class="' + c + '" data-sit="' + i + '" data-k="' + k + '" aria-pressed="' + (ans && a === k) + '">' + o + '</button>'; }).join('') +
+        '</div>' + (ans ? '<p class="fb on ' + (ok ? 'right' : 'wrong') + '">' + (ok ? '✓ ' : '✕ ') + esc(s[2]) + '</p>' : '') + '</div>';
+    }).join('');
+    var n = SITS.filter(function (s, i) { return state.sit[i] === s[1]; }).length;
+    $('#sitSc').textContent = n + ' de ' + SITS.length;
+  }
+  $('#sits').addEventListener('click', function (e) { var b = e.target.closest('[data-sit]'); if (!b) return; state.sit[b.dataset.sit] = +b.dataset.k; save(); renderSits(); });
+
+  /* ---------- Test ---------- */
+  function renderQuiz() {
+    $('#quiz').innerHTML = QZ.map(function (q, i) {
+      var a = state.q[q[0]], ans = a != null;
+      return '<div class="q ' + (ans ? (+a === q[3] ? 'right' : 'wrong') : '') + '"><p class="qs"><span class="qn">' + (i + 1) + '</span>' + esc(q[1]) + '</p><div class="opts-q">' +
+        q[2].map(function (o, k) { var c = ans && +a === k ? (k === q[3] ? 'sel-right' : 'sel-wrong') : ''; return '<button type="button" class="opt ' + c + '" data-q="' + q[0] + '" data-k="' + k + '" aria-pressed="' + (ans && +a === k) + '">' + esc(o) + '</button>'; }).join('') +
+        '</div><div class="fb ' + (ans ? 'on ' + (+a === q[3] ? 'right' : 'wrong') : '') + '">' + (ans ? (+a === q[3] ? '✓ ' : '✕ ') + esc(q[4]) : '') + '</div></div>';
+    }).join('');
+    var ok = QZ.filter(function (q) { return +state.q[q[0]] === q[3]; }).length;
+    $('#sc').textContent = ok + ' de ' + QZ.length;
+  }
+  $('#quiz').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; state.q[b.dataset.q] = +b.dataset.k; save(); renderQuiz(); });
+
+  /* ---------- Informe ---------- */
+  $('#nombre').value = state.nombre;
+  $('#nombre').addEventListener('input', function () { state.nombre = this.value; save(true); });
+  $('#btnPrint').addEventListener('click', function () {
+    var hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    var s = state.st, c = state.call;
+    var h = '<div class="ph"><div><h1>Una parada cardiaca, minuto a minuto</h1><div style="font-size:10.5pt;color:#4A463F">Soporte vital básico · ERC 2025 · LPRL art. 20</div></div><div class="meta">' + esc(state.nombre || 'Sin nombre') + '<br>' + hoy + '</div></div>';
+    h += '<h2>El caso del Palacio de Noa</h2><table><tr><th>Primera compresión</th><th>Primera descarga</th><th>Decisiones equivocadas</th><th>Estado</th></tr><tr><td>' + (s.comp != null ? mmss(s.comp) : 'sin llegar') + '</td><td>' + (s.shock != null ? mmss(s.shock) : 'sin llegar') + '</td><td>' + s.err + '</td><td>' + (s.done ? 'Caso terminado' : 'Decisión ' + (s.i + 1) + ' de ' + ST.length) + '</td></tr></table>';
+    var fallos = s.log.filter(function (l) { return !l[2]; }).map(function (l) { return ST.filter(function (x) { return x[0] === l[0]; })[0][1]; });
+    h += '<p style="font-size:10pt">Mejor recorrido posible: primera compresión en 00:38 y descarga en 02:58.' + (fallos.length ? ' Errores en: ' + esc(fallos.join(', ')) + '.' : '') + '</p>';
+    h += '<h2>La llamada al 112</h2><p style="font-size:10.5pt">' + (c.i >= CALL.length ? 'Completa' : 'Pregunta ' + (c.i + 1) + ' de ' + CALL.length) + ' · respuestas mejorables: ' + c.err + '</p>';
+    h += '<h2>El ritmo de las compresiones</h2><p style="font-size:10.5pt">' + (state.metro ? 'Mejor serie de 30: ' + state.metro.rate + ' compresiones por minuto, ' + state.metro.pct + ' % dentro de 100 a 120.' : 'Sin serie completa.') + '</p>';
+    h += '<h2>¿RCP o de lado?</h2><table><tr><th>Situación</th><th>Mi respuesta</th><th>Correcta</th></tr>' + SITS.map(function (x, i) { var a = state.sit[i]; return '<tr><td>' + esc(x[0]) + '</td><td>' + (a != null ? OPC[a] : 'sin responder') + '</td><td>' + OPC[x[1]] + '</td></tr>'; }).join('') + '</table>';
+    var ok = QZ.filter(function (q) { return +state.q[q[0]] === q[3]; }).length;
+    var sOk = SITS.filter(function (x, i) { return state.sit[i] === x[1]; }).length;
+    h += '<p class="foot">Situaciones: ' + sOk + ' de ' + SITS.length + ' · Test: ' + ok + ' de ' + QZ.length + ' · Caso inventado para clase. No sustituye a un curso práctico de soporte vital básico · Esplora · esplora.es/rcp-minuto-a-minuto.html</p>';
+    $('#printSheet').innerHTML = h;
+    window.print();
+  });
+
+  /* ---------- Guardar y cargar archivo ---------- */
+  $('#btnExp').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(Object.assign({ herramienta: TOOL, v: 1, fecha: new Date().toISOString().slice(0, 10) }, state), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = TOOL + '-progreso.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  $('#btnImp').addEventListener('click', function () { $('#fileImp').click(); });
+  $('#fileImp').addEventListener('change', function () {
+    var file = this.files && this.files[0]; if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var d = JSON.parse(r.result); if (!d || d.herramienta !== TOOL) throw 0; apply(d); save(); $('#nombre').value = state.nombre; renderAll(); alert('Progreso cargado.'); }
+      catch (e) { alert('Ese archivo no es un progreso de esta herramienta.'); }
+    };
+    r.readAsText(file); this.value = '';
+  });
+  $('#btnReset').addEventListener('click', function () {
+    if (!confirm('Se borrarán tus respuestas de esta herramienta en este navegador. ¿Seguro?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  function renderAll() { renderStory(); renderCall(); renderMetro(); renderSits(); renderQuiz(); }
+  renderAll();
+  show(state.step || 0, false);
+})();
+</script>
+</body>
+</html>
