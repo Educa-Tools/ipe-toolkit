@@ -12,6 +12,7 @@
   Qué escribe (todo se puede volver a generar; no edites esos archivos a mano):
     - trabajar/, emprender/        página de cada camino, con sus temas y herramientas
     - criterios/                   las mismas herramientas por criterio de evaluación (materias/ solo lleva a la portada)
+    - novedades/                   novedades normativas aprobadas (data/novedades.json)
     - ipe-1/, ipe-2/…              página de cada materia (misma dirección y anclajes #b1, #ud2…)
     - recursos/<slug>/index.html   ficha de cada herramienta (o guía larga, si hay data/fichas/<slug>.md)
     - index.html                   solo lo que va entre marcas <!-- generado:NOMBRE:inicio --> y :fin
@@ -69,7 +70,7 @@ function ConVersion([string]$texto) {
     $f = $x.Groups[1].Value
     if (-not $versiones.ContainsKey($f)) {
       $p = Join-Path $Root $f
-      $versiones[$f] = if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash.Substring(0, 8).ToLower() } else { '' }
+      $versiones[$f] = if (Test-Path $p) { ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($utf8.GetBytes([IO.File]::ReadAllText($p, $utf8).Replace("`r`n", "`n")))) -replace '-', '').Substring(0, 8).ToLower() } else { '' }
     }
     if ($versiones[$f]) { "$f`?v=$($versiones[$f])""" } else { $x.Value }
   })
@@ -732,6 +733,53 @@ $main = (PanelPagina 'Por criterios de evaluación' 'Herramientas por criterios 
   '<div class="wrap"><p class="nota">«Cobertura parcial»: la herramienta trabaja el criterio sin abarcarlo por completo.</p></div>'
 Escribir 'criterios/index.html' (PaginaNueva @{ titulo = 'Herramientas por criterios de evaluación (RA y CE) · Esplora'; desc = 'Qué herramientas de Esplora trabajan cada resultado de aprendizaje y criterio de evaluación de IPE, con su ficha y si lo cubren entero o en parte.'; ruta = 'criterios/'; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Por criterios de evaluación', "$Sitio/criterios/"))) })
 
+# ---------- Novedades normativas: novedades/ (desde data/novedades.json) ----------
+# Solo entradas aprobadas por el autor. Lo que no existe no se muestra: sin entradas no hay página.
+"Novedades normativas"
+$rutaNov = Join-Path $Root 'data/novedades.json'
+$novedades = @()
+if (Test-Path $rutaNov) {
+  $novedades = @((Get-Content -Raw -Encoding utf8 $rutaNov | ConvertFrom-Json).novedades | Sort-Object -Property @{ Expression = { $_.fecha }; Descending = $true }, id)
+}
+$Meses = @('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')
+function FechaLarga([string]$iso) { $d = [datetime]::ParseExact($iso, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture); "$($d.Day) de $($Meses[$d.Month - 1]) de $($d.Year)" }
+# Dónde encaja cada novedad: materia y unidad, con su enlace (ipe-1/#nomina)
+function NovDonde($n, [string]$base) {
+  $m = $materias | Where-Object id -eq $n.materia | Select-Object -First 1
+  if (-not $m) { return @{ tag = ''; html = '' } }
+  $u = $m.unidades | Where-Object id -eq $n.unidad | Select-Object -First 1
+  $tag = $m.tag
+  $html = if ($u) { "<a href=""$($base)$(CarpetaModulo $m)/#$($u.id)"">$(Esc $tag) · $(Esc $u.titulo)</a>" } else { Esc $tag }
+  @{ tag = $tag; html = $html }
+}
+function NovItem($n, [string]$base, [string]$nivel = 'h3') {
+  $d = NovDonde $n $base
+  $hs = @($n.herramientas | Where-Object { $H[$_] })
+  $herr = if ($hs) { '<p class="nov-herr">Herramienta ya actualizada: ' + (($hs | ForEach-Object { "<a href=""$($base)recursos/$($H[$_].slug)/"">$(Esc $H[$_].titulo)</a>" }) -join ', ') + '</p>' } else { '' }
+  $norma = "<a href=""https://www.boe.es/buscar/doc.php?id=$($n.boe)"" rel=""noopener"">$(Esc $n.norma)</a>$(if ($n.articulo) { ', ' + (Esc $n.articulo) })"
+  @"
+<li class="nov" id="$($n.id)" data-materia="$($n.materia)">
+  <p class="nov-meta"><time datetime="$($n.fecha)">Desde el $(FechaLarga $n.fecha)</time> · $($d.html)</p>
+  <$nivel>$(Esc $n.titulo)</$nivel>
+  <p>$(Esc $n.texto)</p>
+  <p class="nov-norma">Norma: $norma</p>
+  $herr
+</li>
+"@
+}
+if ($novedades.Count) {
+  $matNov = @($materias | Where-Object { $id = $_.id; $novedades | Where-Object materia -eq $id })
+  $filtroNov = if ($matNov.Count -gt 1) {
+    '<div class="tipo selector-materia" id="verNovedades" role="group" aria-label="Novedades que se muestran" hidden>' +
+    '<button type="button" data-m="" aria-pressed="true">Todas</button>' +
+    (($matNov | ForEach-Object { "<button type=""button"" data-m=""$($_.id)"" aria-pressed=""false"">$(Esc $_.tag)</button>" }) -join '') + '</div>'
+  } else { '' }
+  $main = (PanelPagina 'Novedades normativas' 'Novedades normativas' 'Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan a lo que se enseña en IPE 1 e IPE 2, con su norma y su artículo. Las herramientas de Esplora se actualizan a cada cambio.' $filtroNov) +
+    "<div class=""wrap""><ol class=""novs"" reversed>`n$(($novedades | ForEach-Object { NovItem $_ '../' 'h2' }) -join "`n")`n</ol>`n" +
+    '<p class="nota">Fecha: entrada en vigor. Cada novedad enlaza al texto publicado en el BOE.</p></div>'
+  Escribir 'novedades/index.html' (PaginaNueva @{ titulo = 'Novedades normativas para IPE 1 e IPE 2 · Esplora'; desc = 'Cambios en la normativa laboral, de Seguridad Social y de empresa que afectan al temario de IPE 1 e IPE 2 de FP, con su norma, su artículo y las herramientas de Esplora actualizadas.'; ruta = 'novedades/'; base = '../'; main = $main; final = (MigasLd @(@('Inicio', "$Sitio/"), @('Novedades normativas', "$Sitio/novedades/"))) })
+}
+
 # ---------- Fichas: recursos/<slug>/index.html ----------
 # Una ficha por herramienta, sin depender de ninguna materia: arriba, su camino y su tema;
 # en «Camino, materia y criterios», las materias (bloque o unidad) y los criterios de evaluación que trabaja.
@@ -1084,6 +1132,7 @@ foreach ($url in $paraCompartir) {
 $urls = @("$Sitio/")
 foreach ($c in $db.caminos) { if ((TemasVisibles $c).Count) { $urls += "$Sitio/$($c.id)/" } }
 if ($db.curriculo) { $urls += "$Sitio/criterios/" }
+if ($novedades.Count) { $urls += "$Sitio/novedades/" }
 foreach ($m in $materias) { if ($entradas | Where-Object { $_.m -eq $m }) { $urls += "$Sitio/$(CarpetaModulo $m)/" } }
 foreach ($e in $entradas) { $urls += "$Sitio/recursos/$($e.t.slug)/" }
 # Las herramientas no van en el mapa: cada una señala a su ficha como dirección canónica
@@ -1118,6 +1167,7 @@ Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace 
 
 El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» ($Sitio/trabajar/) y «Emprendimiento» ($Sitio/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 e IPE 2 por unidades didácticas ($Sitio/ipe-1/ y $Sitio/ipe-2/), y por criterios de evaluación ($Sitio/criterios/).
 "@
+if ($novedades.Count) { $llms += "`n`nNovedades normativas que afectan al temario de IPE 1 e IPE 2, con su norma y su artículo: $Sitio/novedades/" }
 $llms += "`n`n"
 # Por camino y tema, con la materia y la unidad de cada herramienta entre corchetes
 $dondeMat = @{}

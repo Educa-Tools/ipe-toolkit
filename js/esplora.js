@@ -96,6 +96,19 @@
     addEventListener('hashchange', () => mostrar(location.hash.slice(1), false));
   }
 
+  // ---------- Novedades: filtro por materia (sin JavaScript se ven todas) ----------
+  const verNov = $('#verNovedades');
+  if (verNov) {
+    const bNov = [...verNov.querySelectorAll('button')];
+    const items = [...document.querySelectorAll('.nov[data-materia]')];
+    verNov.hidden = false;
+    verNov.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      bNov.forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(it => { it.hidden = !!b.dataset.m && it.dataset.materia !== b.dataset.m; });
+    });
+  }
+
   // ---------- Buscador de un camino (y filtro de tipo, si hay más de uno) ----------
   const q = $('#q[data-buscar="camino"]');
   if (!q) return;

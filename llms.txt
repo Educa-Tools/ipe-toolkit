@@ -18,6 +18,8 @@ Cada recurso tiene una ficha (enlace principal) y la herramienta en sí (enlace 
 
 El catálogo se organiza en dos caminos, cada uno con sus temas: «Trabajo por cuenta ajena» (https://esplora.es/trabajar/) y «Emprendimiento» (https://esplora.es/emprender/). Las mismas herramientas están también ordenadas por módulo, IPE 1 e IPE 2 por unidades didácticas (https://esplora.es/ipe-1/ y https://esplora.es/ipe-2/), y por criterios de evaluación (https://esplora.es/criterios/).
 
+Novedades normativas que afectan al temario de IPE 1 e IPE 2, con su norma y su artículo: https://esplora.es/novedades/
+
 ## Trabajo por cuenta ajena · 1. Prevención de Riesgos Laborales
 
 - [Diagnóstico de patologías inespecíficas](https://esplora.es/recursos/patologias-inespecificas/): Empareja seis casos con su patología: fatiga, estrés, burnout, mobbing… (IPE 1, unidad didáctica 1: Trabajo y salud, ≈ 15 min) · [abrir](https://esplora.es/patologias.html)

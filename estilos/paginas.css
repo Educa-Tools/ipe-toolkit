@@ -138,3 +138,12 @@
 }
 @media (max-width:560px) and (pointer:coarse){.carr-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.carrusel{scroll-behavior:auto}.carr-btn{transition:none}}
+/* ---------- Novedades normativas: novedades/ ---------- */
+.novs{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:16px}
+.nov{padding:24px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);scroll-margin-top:calc(var(--nav-h) + 16px)}
+.nov[hidden]{display:none}
+.nov-meta{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.nov-meta a{color:inherit}
+.nov h2{margin-top:8px;font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.nov p{margin-top:8px}
+.nov-norma,.nov-herr{font-size:15px;color:var(--ink-soft)}
