@@ -230,18 +230,29 @@
   .tema-auto .hero .logotipo.claro{display:none}
   .tema-auto .hero .logotipo.oscuro{display:block}
 }
-/* ---------- Novedades normativas: las tres últimas (dic-2026) ---------- */
-.novs-portada{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.novs-portada li{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:8px;padding:24px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2)}   /* las tres tarjetas, con las filas alineadas */
-.novs-portada .nov-meta{font-size:14px;font-weight:600;color:var(--ink-soft)}
-.novs-portada h3{font-size:22px;line-height:1.2}
-.novs-portada h3 a{text-decoration:none}
+/* ---------- Novedades normativas: las tres últimas (dic-2026) ----------
+   Banda verde oscura con colores de marca/kit/COLORES.txt:
+   texto-antiguo #2B2D14 (fondo), oliva profundo #4B4F1D (tarjetas), oliva #6B7028 (bordes),
+   lima #C5CD78 (fecha y enlace), crema #FBFCEF y verde-pálido #E8EDC4 (texto).
+   Contrastes: crema/#4B4F1D 8,3:1 · verde-pálido/#4B4F1D 7,1:1 · lima/#2B2D14 8,3:1 · negro/lima 10:1 */
+#novedades{--nv-fondo:#2B2D14;--nv-tarjeta:#4B4F1D;--nv-borde:#6B7028;--nv-lima:#C5CD78;--nv-texto:#FBFCEF;--nv-suave:#E8EDC4}
+.novs-banda{position:relative;overflow:hidden;padding:48px;border-radius:16px;background:var(--nv-fondo);color:var(--nv-texto)}
+.novs-banda .cab-sec h2{color:var(--nv-texto)}
+.novs-banda .cab-sec p{color:var(--nv-suave)}
+.novs-banda .espora-nov{position:absolute;z-index:0;right:-56px;bottom:-72px;width:240px;height:auto;color:var(--nv-tarjeta);pointer-events:none}
+.novs-banda>:not(.espora-nov){position:relative;z-index:1}   /* el símbolo queda detrás del texto */
+.novs-portada{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.novs-portada li{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:12px;padding:24px;border:1px solid var(--nv-borde);border-radius:var(--r-md);background:var(--nv-tarjeta);transition:border-color .2s ease}   /* las tres tarjetas, con las filas alineadas */
+.novs-portada .nov-meta{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--nv-lima);color:#1E1C1A;font-size:14px;font-weight:600}
+.novs-portada h3{font-size:22px;line-height:1.2;color:var(--nv-texto)}
+.novs-portada h3 a{color:inherit;text-decoration:none}
 .novs-portada h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}   /* toda la tarjeta lleva a la novedad */
-.novs-portada li{position:relative;transition:border-color .2s ease}
-.novs-portada li:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .novs-portada h3 a:focus-visible{outline:none}
-.novs-portada .nov-donde{align-self:end;font-size:15px;color:var(--ink-soft)}
-@media (hover:hover) and (pointer:fine){.novs-portada li:hover{border-color:var(--accent)}}
-.ver-novs{margin-top:24px;font-weight:600}
-@media (max-width:860px){.novs-portada{grid-template-columns:1fr}.novs-portada li{grid-row:auto;grid-template-rows:none}}
+.novs-portada li:focus-within{outline:2px solid var(--nv-lima);outline-offset:2px}
+.novs-portada .nov-donde{align-self:end;font-size:15px;color:var(--nv-suave)}
 .novs-portada .nw{white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.novs-portada li:hover{border-color:var(--nv-lima)}}
+.ver-novs{position:relative;margin-top:24px;font-weight:600}
+.ver-novs a{color:var(--nv-lima)}
+@media (max-width:860px){.novs-portada{grid-template-columns:1fr}.novs-portada li{grid-row:auto;grid-template-rows:none}}
+@media (max-width:600px){.novs-banda{padding:32px 16px}.novs-banda .espora-nov{width:150px;right:-40px;bottom:-48px}}

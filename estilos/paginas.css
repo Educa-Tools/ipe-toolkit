@@ -138,13 +138,18 @@
 }
 @media (max-width:560px) and (pointer:coarse){.carr-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.carrusel{scroll-behavior:auto}.carr-btn{transition:none}}
-/* ---------- Novedades normativas: novedades/ ---------- */
-.novs{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:16px}
-.nov{padding:24px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);scroll-margin-top:calc(var(--nav-h) + 16px)}
+/* ---------- Novedades normativas: novedades/ ----------
+   Acento verde oscuro de marca/kit/COLORES.txt: oliva profundo #4B4F1D (barra, fecha y títulos;
+   7,9:1 sobre superficie-2; crema sobre él 8,3:1). En modo oscuro, lima #C5CD78 y oliva-oscuro-modo. */
+.novs{--nv-acento:#4B4F1D;--nv-sobre:#FBFCEF;list-style:none;margin:48px 0 0;padding:0;display:grid;gap:16px}
+.nov{position:relative;padding:24px 24px 24px 32px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);overflow:hidden;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.nov::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--nv-acento)}
 .nov[hidden]{display:none}
-.nov-meta{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.nov-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;font-weight:600;color:var(--ink-soft)}   /* si la unidad no cabe junto a la fecha, baja entera */
+.nov-meta time{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--nv-acento);color:var(--nv-sobre)}
 .nov-meta a{color:inherit}
-.nov h2{margin-top:8px;font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.nov h2{margin-top:12px;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:var(--nv-acento)}
 .nov p{margin-top:8px}
 .nov-norma,.nov-herr{font-size:15px;color:var(--ink-soft)}
 .nov .nw{white-space:nowrap}
+@media (prefers-color-scheme:dark){.tema-auto .novs{--nv-acento:#C5CD78;--nv-sobre:#1E1C1A}}

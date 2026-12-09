@@ -760,7 +760,7 @@ function NovItem($n, [string]$base, [string]$nivel = 'h3') {
   $norma = "<a href=""https://www.boe.es/buscar/doc.php?id=$($n.boe)"" rel=""noopener"" class=""nw"">$(Esc $n.norma)</a>$(if ($n.articulo) { ', ' + (Esc $n.articulo) })"
   @"
 <li class="nov" id="$($n.id)" data-materia="$($n.materia)">
-  <p class="nov-meta"><time datetime="$($n.fecha)">Desde el $(FechaLarga $n.fecha)</time> · $($d.html)</p>
+  <p class="nov-meta"><time datetime="$($n.fecha)">Desde el $(FechaLarga $n.fecha)</time> $($d.html)</p>
   <$nivel>$(Esc $n.titulo)</$nivel>
   <p>$(Esc $n.texto)</p>
   <p class="nov-norma">Norma: $norma</p>
@@ -964,6 +964,8 @@ $novPortada = if ($novedades.Count) {
   @"
 
 <section class="seccion wrap" id="novedades" aria-labelledby="novedades-t">
+ <div class="novs-banda">
+  $($Espora.Replace('<svg ', '<svg class="espora-nov" '))
   <div class="cab-sec">
     <h2 id="novedades-t">La normativa, al día</h2>
     <p>Lo último que ha cambiado en la ley y afecta a lo que se enseña en IPE 1 e IPE 2. Las herramientas se actualizan con cada cambio.</p>
@@ -972,6 +974,7 @@ $novPortada = if ($novedades.Count) {
 $its
   </ol>
   <p class="ver-novs"><a href="novedades/">Todas las novedades normativas <span aria-hidden="true">→</span></a></p>
+ </div>
 </section>
 
 "@
