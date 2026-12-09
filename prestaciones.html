@@ -378,7 +378,7 @@
 <div id="printSheet" aria-hidden="true"></div>
 
 <footer class="wrap">
-  <p><strong>Datos vigentes en 2026.</strong> Fuentes: texto consolidado de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">Ley General de la Seguridad Social</a> (arts. 165-182 y 262-276), <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener">Estatuto de los Trabajadores</a> (art. 48.4), <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2025-15741" target="_blank" rel="noopener">Real Decreto-ley 9/2025</a> e IPREM de 600 € al mes (Ley 31/2022, prorrogada para 2026). Comprobado en el BOE consolidado el 18 de noviembre de 2026.</p>
+  <p><strong>Datos vigentes en 2026.</strong> Fuentes: texto consolidado de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">Ley General de la Seguridad Social</a> (arts. 165-182 y 262-276), <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener">Estatuto de los Trabajadores</a> (art. 48.4), <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2025-15741" target="_blank" rel="noopener">Real Decreto-ley 9/2025</a> <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-21872" target="_blank" rel="noopener">Real Decreto-ley 31/2026</a> (incapacidad temporal, desde el 1 de diciembre de 2026) e IPREM de 600 € al mes (Ley 31/2022, prorrogada para 2026). Comprobado en el BOE consolidado el 9 de diciembre de 2026.</p>
   <p>Herramienta educativa: los cálculos son orientativos y no sustituyen la información de la <a href="https://www.seg-social.es" target="_blank" rel="noopener">Seguridad Social</a> ni del <a href="https://www.sepe.es" target="_blank" rel="noopener">SEPE</a>. Tu progreso se guarda solo en este navegador; desde «Mi resumen» puedes guardarlo en un archivo.</p>
 </footer>
 
@@ -463,12 +463,15 @@ const P = {
         <li>Tener un {{parte-baja|parte de baja}} médica y recibir asistencia sanitaria de la Seguridad Social.${A('arts. 165 y 169 LGSS')}</li>
         <li>{{carencia|Período mínimo de cotización}}:
           <ul><li><strong>Enfermedad común:</strong> 180 días cotizados en los 5 años anteriores a la baja.${A('art. 172.a LGSS')}</li>
-          <li><strong>Accidente</strong> (de trabajo o no) y <strong>enfermedad profesional:</strong> no se exige ninguno.${A('art. 172.b LGSS')}</li></ul></li>
+          <li><strong>Accidente</strong> (de trabajo o no) y <strong>enfermedad profesional:</strong> no se exige ninguno.${A('art. 172.b LGSS')}</li>
+          <li><strong>Situaciones especiales</strong> (menstruación incapacitante, interrupción del embarazo, donación de órganos, trastorno menopáusico y lesiones por violencia de género): no se exige ninguno. En la gestación desde la semana 39, el mismo que para el permiso por nacimiento.${A('arts. 169.1.a y 172.a LGSS')}</li></ul></li>
       </ul>`],
       ['Base reguladora',`<p>La {{base-reguladora|base reguladora}} es la cantidad diaria sobre la que se aplica el porcentaje.${A('art. 171 LGSS')}</p>
-       <ul><li><strong>Contingencias comunes:</strong> {{base-cotizacion|base de cotización}} por contingencias comunes del mes anterior a la baja ÷ 30 (si cobras por meses).</li>
-       <li><strong>Contingencias profesionales:</strong> base de cotización por contingencias profesionales del mes anterior, sin horas extra, ÷ 30, más las horas extra cobradas el año anterior ÷ 365.</li></ul>
-       <p class="ej">Base de cotización de 1.800 € el mes anterior → 1.800 ÷ 30 = <strong>60 € al día</strong>.</p>`],
+       <ul><li><strong>Contingencias comunes:</strong> {{base-cotizacion|base de cotización}} por contingencias comunes del <strong>mes anterior al mes previo</strong> a la baja ÷ 30 (si cobras por meses y estuviste de alta todo ese mes).${A('art. 171.2 LGSS')}</li>
+       <li><strong>Contingencias profesionales:</strong> base de cotización por contingencias profesionales de ese mismo mes, sin horas extra, ÷ 30, más las horas extra del año anterior al mes previo a la baja ÷ 365.${A('art. 171.2 LGSS')}</li>
+       <li><strong>Si acabas de entrar en la empresa:</strong> si entraste el mes anterior a la baja, se toma la base de ese mes; si entraste el mismo mes de la baja, la de los días trabajados hasta la víspera de la baja.${A('art. 171.3 LGSS')}</li></ul>
+       <p class="ej">Baja en marzo con una base de cotización de 1.800 € en enero → 1.800 ÷ 30 = <strong>60 € al día</strong>.</p>
+       <p class="nota">Regla vigente desde el 1 de diciembre de 2026 (RDL 31/2026). Antes se tomaba la base del mes anterior a la baja.</p>`],
       ['Cuantía y quién paga',`<div class="tscroll"><table class="tbl"><caption>Contingencias comunes (enfermedad común o accidente no laboral)</caption>
         <thead><tr><th scope="col">Días de baja</th><th scope="col">Cuánto</th><th scope="col">Quién paga</th></tr></thead>
         <tbody><tr><td>1 a 3</td><td>Nada (salvo mejora del convenio)</td><td>–</td></tr>
@@ -479,6 +482,7 @@ const P = {
         <thead><tr><th scope="col">Días de baja</th><th scope="col">Cuánto</th><th scope="col">Quién paga</th></tr></thead>
         <tbody><tr><td>Día de la baja</td><td>Salario completo</td><td>Empresa</td></tr>
         <tr><td>Desde el día siguiente</td><td>75 % de la base reguladora</td><td>INSS o mutua</td></tr></tbody></table></div>
+       <p>En las <strong>situaciones especiales</strong> (ver «Requisitos»), la empresa paga el salario del día de la baja y, desde el día siguiente, el INSS o la mutua pagan el subsidio de contingencias comunes.${A('art. 173.1 LGSS')}</p>
        <p>En la práctica, la empresa adelanta todo en la nómina ({{pago-delegado|pago delegado}}) y después lo descuenta de sus cotizaciones. Muchos {{convenio|convenios colectivos}} añaden un complemento hasta el 100 % del salario.</p>
        <p class="nota">Días y quién paga: art. 173.1 LGSS. Porcentajes del 60 % y el 75 %: art. 2 del Decreto 3158/1966. Pago delegado: art. 102.1 LGSS.</p>`],
       ['Duración',`<ul><li>Máximo <strong>365 días</strong>.${A('art. 169.1.a LGSS')}</li>
@@ -613,9 +617,9 @@ const C = {
     ['Marcos en el almacén','Marcos tiene 19 años y empezó a trabajar hace 2 meses. Se rompe la muñeca al caerse en el almacén mientras trabaja. ¿Tiene derecho a la incapacidad temporal?',
       ['No, porque no tiene 180 días cotizados.','Sí: es accidente de trabajo y no se exige cotización previa. El día de la baja cobra su salario y desde el día siguiente el 75 %.','Sí, pero solo el 60 % de su base reguladora.','Solo si su convenio colectivo lo prevé.'],1,
       'Es un accidente de trabajo (contingencia profesional): no se exige ningún periodo de cotización. La empresa paga el salario del día de la baja y, desde el día siguiente, el INSS o la mutua pagan el 75 % de la base reguladora.'],
-    ['Calcula la baja de Ana','Ana tiene una base de cotización de 1.800 € el mes anterior y está 30 días de baja por enfermedad común. ¿Cuánto cobra en total por incapacidad temporal?',
+    ['Calcula la baja de Ana','Ana se da de baja en marzo por enfermedad común y está 30 días de baja. Su base de cotización de enero fue de 1.800 €. ¿Cuánto cobra en total por incapacidad temporal?',
       ['1.350 €','972 €','1.062 €','1.800 €'],2,
-      'Base reguladora: 1.800 ÷ 30 = 60 € al día. Días 1 a 3: nada. Días 4 a 20 (17 días) al 60 %: 17 × 36 € = 612 €. Días 21 a 30 (10 días) al 75 %: 10 × 45 € = 450 €. Total: 612 + 450 = 1.062 €.']
+      'Base reguladora: la base de enero, el mes anterior al mes previo a la baja (marzo → enero): 1.800 ÷ 30 = 60 € al día. Días 1 a 3: nada. Días 4 a 20 (17 días) al 60 %: 17 × 36 € = 612 €. Días 21 a 30 (10 días) al 75 %: 10 × 45 € = 450 €. Total: 612 + 450 = 1.062 €.']
   ],
   nac:[
     ['Andrea, 24 años','Andrea tiene 24 años cuando nace su hija. Ha cotizado 120 días en los últimos 7 años. ¿Cumple el periodo mínimo de cotización?',
@@ -944,7 +948,7 @@ function calcHTML(pid){
   const seg = (name,legend,opts,val) => `<fieldset class="field"><legend>${legend}</legend><div class="seg">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o[0]}"${String(val)===String(o[0])?' checked':''}>${o[1]}</label>`).join('')}</div></fieldset>`;
   let form = '';
   if(pid==='it') form = seg('tipo','Origen de la baja',[['cc','Contingencias comunes'],['cp','Contingencias profesionales']],v.tipo||'cc')
-    + num('base','Base de cotización del mes anterior (€)','Aparece en tu nómina. Si cobras por meses, se divide entre 30.',v.base??1800,0,6000,1)
+    + num('base','Base de cotización del mes anterior al mes previo a la baja (€)','Si la baja es en marzo, la de enero. Aparece en tu nómina. Si cobras por meses, se divide entre 30.',v.base??1800,0,6000,1)
     + `<div id="heBox">${num('he','Horas extra cobradas el año anterior (€)','Solo en contingencias profesionales.',v.he??0,0,20000,1)}</div>`
     + num('dias','Días de baja','Entre 1 y 545.',v.dias??30,1,545,1);
   if(pid==='nac') form = seg('fam','Tipo de familia',[['2','Dos progenitores'],['1','Monoparental']],v.fam||'2')
@@ -954,7 +958,7 @@ function calcHTML(pid){
     + seg('hijos','Hijos a cargo',[['0','Ninguno'],['1','1'],['2','2 o más']],v.hijos??'0');
   const tit = {it:'Tu baja, tramo a tramo', nac:'Tu permiso', des:'Tu prestación'}[pid];
   return `<div class="calc"><form id="calcForm" onsubmit="return false">${form}</form><div class="out"><div class="out-h"><span>${tit}</span><span>Cálculo orientativo</span></div><div class="out-b" id="calcOut" aria-live="polite"></div></div></div>
-    <p class="warn">Cálculo orientativo con las reglas generales de 2026. No incluye descuentos (IRPF, cotización del trabajador), mejoras de convenio ni casos especiales. Para un cálculo oficial, consulta la <a href="https://www.seg-social.es" target="_blank" rel="noopener">Seguridad Social</a> o el <a href="https://www.sepe.es" target="_blank" rel="noopener">SEPE</a>.</p>`;
+    <p class="warn">Cálculo orientativo con las reglas generales vigentes en diciembre de 2026. No incluye descuentos (IRPF, cotización del trabajador), mejoras de convenio ni casos especiales. Para un cálculo oficial, consulta la <a href="https://www.seg-social.es" target="_blank" rel="noopener">Seguridad Social</a> o el <a href="https://www.sepe.es" target="_blank" rel="noopener">SEPE</a>.</p>`;
 }
 
 function calcRun(pid){
