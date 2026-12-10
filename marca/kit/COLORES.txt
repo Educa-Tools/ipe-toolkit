@@ -63,6 +63,7 @@ catálogo. Sobre ellos el logo va en crema.
 #8B3A3A  Buscador de enfermedades profesionales
 #8B6430  Selector de forma jurídica
 #946500  Guía de la iluminación
+#A84539  RCP y desfibrilador minuto a minuto (el rojo «Planificar» de la sección 5)
 #B03A78  Buyer Persona
 #B5482F  Ventaja competitiva (la terracota oscura de la identidad anterior)
 

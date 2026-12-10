@@ -29,6 +29,7 @@ Novedades normativas que afectan al temario de IPE 1 e IPE 2, con su norma y su 
 - [Buscador de enfermedades profesionales](https://esplora.es/recursos/enfermedades-profesionales/): Descubre qué enfermedades profesionales del RD 1299/2006 pueden afectar a tu oficio. (IPE 1, unidad didáctica 1: Trabajo y salud, ≈ 10 min) · [abrir](https://esplora.es/enfermedadesprofesionales.html)
 - [Guía del ruido](https://esplora.es/recursos/guia-ruido/): Decibelios, los tres escalones del RD 286/2006, simulador de obligaciones y caso práctico para entregar. (IPE 1, unidad didáctica 2: Riesgos y medidas preventivas, ≈ 40 min, con informe en PDF) · [abrir](https://esplora.es/guia-ruido.html)
 - [Matriz de evaluación de riesgos del INSST](https://esplora.es/recursos/matriz-riesgos/): Probabilidad por severidad: los cinco niveles del método del INSST y doce situaciones de una discoteca para colocar en la matriz y comparar con la técnica. (IPE 1, unidad didáctica 2: Riesgos y medidas preventivas, ≈ 40 min, con informe en PDF) · [abrir](https://esplora.es/matriz-riesgos.html)
+- [RCP y desfibrilador minuto a minuto](https://esplora.es/recursos/rcp-minuto-a-minuto/): Una parada cardiaca en el trabajo, decisión a decisión y con el reloj en marcha: reconocerla, llamar al 112, comprimir al ritmo correcto y usar el desfibrilador. (IPE 1, unidad didáctica 3: Gestión de la prevención y emergencias, ≈ 50 min, con informe en PDF) · [abrir](https://esplora.es/rcp-minuto-a-minuto.html)
 
 ## Trabajo por cuenta ajena · 2. Derecho del trabajo
 
