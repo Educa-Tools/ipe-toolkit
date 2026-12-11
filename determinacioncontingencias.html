@@ -23,157 +23,231 @@
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
 :root {
-  --canvas: #FBFCEF;
+  /* Paleta: marca/kit/COLORES.txt */
+  --bg: #FBFCEF;
   --surface: #FFFFFF;
-  --ink: #1F2417;
-  --ink-soft: #4A4F36;
-  --ink-muted: #8A8B6A;
-  --line: #E5E8C8;
-  --line-soft: #EFF1D9;
+  --surface-alt: #F5F6E4;
+  --ink: #1E1C1A;
+  --ink-soft: #4A463F;
+  --ink-muted: #8B847A;
+  --line: #E8E1D6;
+  --lime-mid: #C5CD78;
 
-  --olive-soft: #D8DCA0;
-  --olive-deep: #6B7028;
-  --lime-soft: #E8EDC4;
+  /* Acento de la herramienta: petróleo #2D6A6A */
+  --acc: #2D6A6A;
+  --acc-soft: #E1EEEF;
 
-  --tool-soft: #DFEEEC;
-  --tool-mid: #6FA39D;
-  --tool-deep: #2D6A6A;
-  --tool-ink: #1C3F3D;
+  --yes: #557A35; --yes-soft: #E5EDDB;
+  --no: #8B3A3A;  --no-soft: #F4E5E5;
 
-  --yes-soft: #E5EDDB; --yes-deep: #557A35;
-  --no-soft: #F4E5E5; --no-deep: #8B3A3A;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
 }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); }
+body { margin: 0; font-family: var(--font-ui); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.12; text-wrap: balance; font-weight: 600; }
+p { margin: 0; }
+b, strong { font-weight: 650; }
+button { font-family: var(--font-ui); font-size: inherit; color: inherit; cursor: pointer; }
+a { color: var(--acc); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ---------- Cabecera común ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn { border: 1px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); line-height: 1.4; }
+.chip-btn:hover { background: var(--surface-alt); }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--canvas);
-  color: var(--ink);
-  min-height: 100vh;
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+/* ---------- Elementos comunes ---------- */
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--acc); }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--acc); background: var(--acc); color: #fff; border-radius: 999px; padding: 12px 24px; font-weight: 650; font-size: 15px; transition: background .2s; }
+.btn-main:hover { background: var(--ink); border-color: var(--ink); }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 15px; }
+.btn-ghost:hover { background: var(--surface-alt); }
 
-.serif { font-family: 'Fraunces', Georgia, serif; }
-.sans { font-family: 'Inter', system-ui, sans-serif; }
+/* ---------- Portada ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding: 32px 0 40px; }
+.hero .kicker { margin-bottom: 16px; }
+h1.title { font-size: clamp(34px, 5.4vw, 54px); font-weight: 700; letter-spacing: -1px; position: relative; z-index: 0; }
+h1.title em { font-style: italic; color: var(--acc); position: relative; white-space: nowrap; }
+h1.title em::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: .08em; height: .32em; background: var(--lime-mid); z-index: -1; }
+.lead { margin-top: 16px; font-size: 18px; color: var(--ink-soft); max-width: 54ch; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; margin-top: 24px; border-top: 1px solid var(--line); }
+.corto { display: none; }
+.facts div { padding: 12px 24px 0; font-size: 14px; color: var(--ink-soft); }
+.facts div:first-child { padding-left: 0; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.1; font-variant-numeric: lining-nums; }
 
-.container { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
+/* Esquema del procedimiento (portada) */
+.fases { background: var(--surface); border: 1px solid var(--ink); border-radius: 16px; padding: 24px; }
+.fases h2 { font-size: 20px; margin-bottom: 16px; }
+.fases ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.fases li { display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; position: relative; padding-bottom: 16px; }
+.fases li:last-child { padding-bottom: 0; }
+.fases li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--acc-soft); }
+.fases .n { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--acc); color: var(--acc); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 15px; background: var(--surface); }
+.fases li:last-child .n { background: var(--acc); color: #fff; }
+.fases .t { font-weight: 650; font-size: 15.5px; padding-top: 4px; }
+.fases .d { font-size: 14px; color: var(--ink-soft); }
 
-h1.display {
-  font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 1.1; font-weight: 400;
-  letter-spacing: -0.015em; font-variation-settings: "opsz" 72;
-}
-h1.display em { font-style: italic; font-weight: 300; color: var(--tool-deep); }
+/* Definición */
+.def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.def > div { padding: 24px 24px 24px 0; }
+.def > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.def h2 { font-size: 24px; margin: 8px 0 12px; }
+.def p { color: var(--ink-soft); }
+.def p + p { margin-top: 12px; }
+.def ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.def li { font-size: 15px; padding-top: 8px; border-top: 1px solid var(--line); }
+.def li b { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--acc); }
 
-.eyebrow { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 2px; }
-.eyebrow-line { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-.eyebrow-line::before { content: ''; width: 40px; height: 1px; background: var(--tool-deep); }
+/* Casos */
+.casos-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 40px 0 16px; }
+.casos-head h2 { font-size: 28px; }
+.casos-head p { color: var(--ink-soft); font-size: 15px; }
+.casos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.caso { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; transition: border-color .2s, transform .2s var(--ease); }
+.caso:hover { border-color: var(--acc); transform: translateY(-2px); }
+.caso .who { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--acc); }
+.caso .txt { font-family: var(--font-display); font-size: 18px; line-height: 1.4; font-weight: 450; }
+.caso .go { font-size: 14px; font-weight: 650; color: var(--acc); padding-top: 8px; border-top: 1px solid var(--line); margin-top: 8px; }
+.general { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 24px; border: 1px dashed var(--ink-muted); border-radius: 16px; }
+.general p { color: var(--ink-soft); font-size: 15px; }
+.aviso { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 16px 24px; background: var(--surface-alt); border-radius: 16px; font-size: 15px; color: var(--ink-soft); }
+.aviso .label { padding-top: 2px; color: var(--acc); }
 
-.prose-italic { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; line-height: 1.6; color: var(--ink-soft); }
-.prose { font-family: 'Fraunces', Georgia, serif; font-size: 16px; line-height: 1.7; font-weight: 350; color: var(--ink); }
+/* ---------- Recorrido ---------- */
+.rail-wrap { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rail-wrap .wrap { padding-top: 12px; padding-bottom: 12px; }
+.rail-now { font-size: 14px; color: var(--ink-soft); margin-bottom: 8px; }
+.rail-now b { color: var(--ink); }
+.rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rail li { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-muted); padding-top: 8px; border-top: 3px solid var(--line); min-width: 0; }
+.rail li span.n { flex: none; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.rail li span.l { white-space: nowrap; }
+.rail li.done { color: var(--ink-soft); border-top-color: var(--lime-mid); }
+.rail li.on { color: var(--acc); border-top-color: var(--acc); }
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.card-interactive { cursor: pointer; transition: all 0.2s ease; }
-.card-interactive:hover { border-color: var(--ink-muted); transform: translateY(-2px); box-shadow: 0 10px 26px -14px rgba(31,36,23,0.16); }
+.wiz { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; padding: 32px 0 56px; }
+.node-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.node-head .tipo { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+.node-head .tipo.dec { color: var(--acc); }
+.node { background: var(--surface); border: 1px solid var(--ink); border-radius: 16px; overflow: hidden; }
+.node-bd { padding: 24px; }
+.node h2 { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 12px; }
+.node .texto { font-size: 17px; line-height: 1.65; }
+.node-meta { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.node-meta > div { padding: 16px 24px; }
+.node-meta > div + div { border-left: 1px solid var(--line); }
+.node-meta .label { margin-bottom: 4px; }
+.node-meta p { font-size: 15px; color: var(--ink-soft); }
+.node-meta .full { grid-column: 1 / -1; }
+.terms { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface-alt); align-items: center; }
+.terms .label { margin-right: 4px; }
+.term { border: 1px solid var(--acc); background: var(--surface); color: var(--acc); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.term:hover { background: var(--acc); color: #fff; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px 24px; border-radius: 999px; font-family: 'Inter', sans-serif;
-  font-size: 14.5px; font-weight: 500; cursor: pointer; border: none; outline: none;
-  transition: all 0.2s ease;
-}
-.btn-primary { background: var(--ink); color: var(--canvas); }
-.btn-primary:hover { background: #2D3220; }
-.btn-ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
-.btn-ghost:hover { background: var(--surface); border-color: var(--ink-muted); }
-.btn-back { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; font-size: 13px; color: var(--ink-muted); cursor: pointer; padding: 0; font-family: 'Inter', sans-serif; margin-bottom: 20px; }
-.btn-back:hover { color: var(--ink); }
+.actions { margin-top: 16px; }
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.yn button { display: grid; grid-template-rows: auto 1fr; gap: 4px; text-align: left; padding: 16px 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); transition: border-color .2s, background .2s; }
+.yn .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.yn .v { font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 1.3; }
+.yn .si .k { color: var(--yes); }
+.yn .no .k { color: var(--no); }
+.yn .si:hover { border-color: var(--yes); background: var(--yes-soft); }
+.yn .no:hover { border-color: var(--no); background: var(--no-soft); }
+.nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-.btn-yes, .btn-no {
-  flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-  padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface);
-  cursor: pointer; text-align: left; transition: all 0.18s ease;
-}
-.btn-yes:hover { border-color: var(--yes-deep); background: var(--yes-soft); }
-.btn-no:hover { border-color: var(--no-deep); background: var(--no-soft); }
-.btn-yn-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-.btn-yes .btn-yn-label { color: var(--yes-deep); }
-.btn-no .btn-yn-label { color: var(--no-deep); }
-.btn-yn-text { font-family: 'Fraunces', Georgia, serif; font-size: 15px; color: var(--ink); }
+.aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 96px; }
+.caso-card { border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; background: var(--surface); }
+.caso-card .label { color: var(--acc); margin-bottom: 4px; }
+.caso-card .nombre { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+.caso-card p { font-size: 14.5px; color: var(--ink-soft); margin-top: 4px; }
+.camino { border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; background: var(--surface); }
+.camino .label { margin-bottom: 8px; }
+.camino ol { margin: 0; padding: 0 0 0 20px; font-size: 14px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+.camino li::marker { color: var(--acc); font-weight: 700; }
+.camino .vacio { font-size: 14px; color: var(--ink-soft); }
+.camino .r-si { color: var(--yes); font-weight: 600; }
+.camino .r-no { color: var(--no); font-weight: 600; }
 
-.caso-banner {
-  display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border-radius: 12px;
-  background: var(--tool-soft); border: 1px solid var(--tool-mid); margin-bottom: 24px;
-}
-.caso-banner .icon { flex-shrink: 0; color: var(--tool-deep); margin-top: 2px; }
-.caso-banner-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700; color: var(--tool-ink); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 3px; }
-.caso-banner-text { font-family: 'Fraunces', Georgia, serif; font-size: 14px; line-height: 1.5; color: var(--tool-ink); }
+/* ---------- Resultado ---------- */
+.res-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: 32px 0 24px; border-bottom: 1px solid var(--ink); }
+.res-head h2 { font-size: clamp(30px, 4.6vw, 44px); margin-top: 8px; }
+.res-head p.txt { margin-top: 12px; font-size: 18px; color: var(--ink-soft); max-width: 62ch; }
+.res-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; padding: 32px 0 56px; align-items: start; }
+.res-grid h3 { font-size: 22px; margin-bottom: 16px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 24px 1fr; column-gap: 16px; position: relative; padding-bottom: 16px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
+.timeline .dot { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--acc); background: var(--surface); grid-row: span 2; }
+.timeline .dec .dot { background: var(--acc-soft); }
+.timeline .fin .dot { background: var(--acc); }
+.timeline .t { font-size: 15.5px; font-weight: 600; padding-top: 1px; }
+.timeline .c { font-size: 14px; font-weight: 600; }
+.timeline .c.si { color: var(--yes); }
+.timeline .c.no { color: var(--no); }
+.stack { display: flex; flex-direction: column; gap: 32px; }
 
-.step-eyebrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.step-count { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-muted); font-feature-settings: "tnum"; }
-.step-type-pill { display: inline-flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; text-transform: uppercase; letter-spacing: 1px; }
+/* Glosario y preguntas (acordeón) */
+.acc-list details { border-top: 1px solid var(--line); }
+.acc-list details:last-child { border-bottom: 1px solid var(--line); }
+.acc-list summary { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 12px 0; font-weight: 600; font-size: 15.5px; cursor: pointer; }
+.acc-list summary::-webkit-details-marker { display: none; }
+.acc-list summary::after { content: "+"; font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--acc); width: 16px; text-align: center; }
+.acc-list details[open] summary::after { content: "−"; }
+.acc-list details p { padding: 0 32px 16px 0; color: var(--ink-soft); font-size: 15px; }
+.acc-list details.marcado summary { color: var(--acc); }
 
-.who-block { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--canvas); border-radius: 10px; margin-top: 16px; }
-.who-block svg { color: var(--tool-deep); flex-shrink: 0; }
-.who-text { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--ink-soft); }
-.who-text strong { color: var(--ink); font-weight: 600; }
-
-.node-title { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.2; margin-bottom: 14px; }
-
-/* ── Timeline resumen ── */
-.timeline { position: relative; padding-left: 30px; margin: 24px 0 32px; }
-.timeline::before { content: ''; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-.timeline-item { position: relative; padding-bottom: 22px; }
-.timeline-item:last-child { padding-bottom: 0; }
-.timeline-dot { position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--tool-deep); display: flex; align-items: center; justify-content: center; }
-.timeline-dot.decision { background: var(--tool-deep); }
-.timeline-title { font-family: 'Fraunces', Georgia, serif; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
-.timeline-choice { display: inline-flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
-
-.glossary-item { border-bottom: 1px solid var(--line-soft); padding: 14px 0; }
-.glossary-item:last-child { border-bottom: none; }
-.glossary-term { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); }
-.glossary-def { font-family: 'Fraunces', Georgia, serif; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); margin-top: 8px; display: none; }
-.glossary-item.open .glossary-def { display: block; }
-.glossary-item.open .chevron { transform: rotate(180deg); }
-.chevron { transition: transform 0.2s ease; color: var(--ink-muted); flex-shrink: 0; }
-
-.reassure-card { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 14px; background: var(--lime-soft); border: 1px solid var(--olive-soft); margin-bottom: 28px; }
-.reassure-card svg { flex-shrink: 0; color: var(--olive-deep); margin-top: 2px; }
-.reassure-card p { font-family: 'Fraunces', Georgia, serif; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
-
-.en-plata { margin-top: 16px; padding: 12px 16px; background: var(--lime-soft); border-radius: 10px; border-left: 3px solid var(--olive-deep); }
-.en-plata-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700; color: var(--olive-deep); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-.en-plata-text { font-family: 'Fraunces', Georgia, serif; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
-
-.term-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.term-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 999px; background: var(--tool-soft); color: var(--tool-ink); font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--tool-mid); transition: all 0.15s ease; }
-.term-chip:hover { background: var(--tool-mid); color: #fff; }
-.term-chip svg { flex-shrink: 0; }
-
-.wizard-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.glossary-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--tool-soft); border: 1px solid var(--tool-mid); color: var(--tool-ink); border-radius: 999px; padding: 8px 15px; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-bottom: 20px; transition: all 0.15s ease; }
-.glossary-btn:hover { background: var(--tool-mid); color: #fff; }
-
-.modal-backdrop { position: fixed; inset: 0; background: rgba(31,36,23,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
-.modal-backdrop.open { display: flex; }
-@media (min-width: 640px) { .modal-backdrop { align-items: center; } }
-.modal-panel { background: var(--surface); width: 100%; max-width: 560px; max-height: 82vh; border-radius: 20px 20px 0 0; overflow-y: auto; padding: 26px 26px 34px; box-shadow: 0 -10px 40px rgba(0,0,0,0.2); }
-@media (min-width: 640px) { .modal-panel { border-radius: 20px; } }
-.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.modal-close { background: none; border: none; cursor: pointer; color: var(--ink-muted); padding: 4px; }
-.modal-close:hover { color: var(--ink); }
-.glossary-item.highlight { background: var(--tool-soft); border-radius: 10px; padding-left: 10px; padding-right: 10px; margin: 0 -10px; }
+/* Ventanas (glosario y preguntas) */
+dialog.ventana { border: 1px solid var(--ink); border-radius: 16px; padding: 0; width: min(600px, calc(100% - 32px)); max-height: min(82vh, 760px); background: var(--surface); color: var(--ink); }
+dialog.ventana::backdrop { background: rgba(30,28,26,.45); }
+.ventana-hd { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ventana-hd h2 { font-size: 22px; }
+.ventana-bd { padding: 8px 24px 24px; }
+.ventana-bd > p { font-size: 14.5px; color: var(--ink-soft); padding: 8px 0 12px; }
 
 .screen { display: none; }
 .screen.active { display: block; }
 
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.fade { animation: fadeUp 0.4s cubic-bezier(0.4,0,0.2,1); }
-
-@media (max-width: 540px) { h1.display { font-size: 32px; } .container { padding: 36px 18px 60px; } }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .wiz { grid-template-columns: 1fr; }
+  .aside { position: static; }
+  .res-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .def { grid-template-columns: 1fr; }
+  .def > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .casos { grid-template-columns: 1fr; }
+  .yn { grid-template-columns: 1fr; }
+  .node-meta { grid-template-columns: 1fr; }
+  .node-meta > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .node-bd, .node-meta > div, .terms { padding-left: 16px; padding-right: 16px; }
+  .rail li span.l { display: none; }
+  .res-head { grid-template-columns: 1fr; }
+  .largo { display: none; } .corto { display: inline; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div { padding: 12px 16px; }
+  .facts div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .aviso { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 </style>
 <!-- analitica:inicio -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4109dc30140499a83917434e31db4ca"}'></script><!-- End Cloudflare Web Analytics -->
@@ -181,152 +255,160 @@ h1.display em { font-style: italic; font-weight: 300; color: var(--tool-deep); }
 </head>
 <body>
 
-<!-- ═══════════ INTRO ═══════════ -->
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Esplora, volver al catálogo">
+      <img src="marca/logo-horizontal-oliva.svg" alt="" width="114" height="28">
+    </a>
+    <div class="top-actions">
+      <a class="chip-btn" href="index.html">← <span class="largo">Todas las </span><span class="corto">H</span><span class="largo">h</span>erramientas</a>
+      <button class="chip-btn" type="button" onclick="openGlossaryModal()">Glosario</button>
+      <button class="chip-btn" type="button" onclick="openFAQModal()">Preguntas<span class="largo"> frecuentes</span></button>
+    </div>
+  </header>
+</div>
+
+<!-- ═══════════ PORTADA ═══════════ -->
 <div id="screen-intro" class="screen active">
-  <div class="container">
-    <div class="eyebrow-line"><span class="eyebrow">IPE 1 · Seguridad Social</span></div>
-    <h1 class="display fade" style="margin-bottom: 16px;">¿Qué pasa si no estás de acuerdo con tu <em>contingencia</em>?</h1>
-    <p class="prose-italic fade" style="font-size: 17px; margin-bottom: 28px;">
-      Recorre paso a paso el procedimiento de determinación de contingencias: desde que te dan la baja hasta que, si hace falta, lo resuelve un juzgado.
-    </p>
-
-    <div class="card fade" style="padding: 22px 24px; margin-bottom: 32px;">
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;">¿Qué es la determinación de contingencias?</p>
-      <p class="prose" style="font-size: 15px;">
-        Es el procedimiento por el que el INSS decide si una baja se debe realmente a una <span style="font-weight:500;">enfermedad común</span>, un <span style="font-weight:500;">accidente no laboral</span>, un <span style="font-weight:500;">accidente de trabajo</span> o una <span style="font-weight:500;">enfermedad profesional</span>, cuando el trabajador, la empresa o la mutua no están de acuerdo con la calificación inicial.
-      </p>
-    </div>
-
-    <div class="reassure-card fade">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1 9l11 6 9-4.91V17"/><path d="M5 10.5V16c0 1.5 3 3 7 3s7-1.5 7-3v-5.5"/></svg>
-      <p>Antes de empezar: te vas a encontrar términos como <strong>INSS</strong>, <strong>EVI</strong> o <strong>base reguladora</strong> que ahora mismo pueden sonarte a chino. Es totalmente normal: los iremos viendo uno a uno, con calma, a lo largo del curso. De momento no hace falta que te los aprendas: quédate con la <em>lógica del proceso</em>, y usa el glosario (aquí abajo y durante el recorrido) cada vez que te encalles con una palabra.</p>
-    </div>
-
-    <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;">Elige cómo empezar</p>
-    <div id="casos-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;"></div>
-
-    <div class="card fade" style="padding: 20px 22px;">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 14px;">
-        <button class="glossary-btn" style="margin-bottom: 0;" onclick="openGlossaryModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-          Ver glosario completo
-        </button>
-        <button class="glossary-btn" style="margin-bottom: 0;" onclick="openFAQModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-          Preguntas frecuentes
-        </button>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="t-intro">
+      <div>
+        <p class="kicker">IPE 1 · Seguridad Social</p>
+        <h1 class="title" id="t-intro">¿Qué pasa si no estás de acuerdo con tu <em>contingencia</em>?</h1>
+        <p class="lead">Recorre paso a paso el procedimiento de determinación de contingencias: desde que te dan la baja hasta que, si hace falta, lo resuelve un juzgado.</p>
+        <div class="facts" id="facts"></div>
       </div>
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;">Un adelanto</p>
-      <p class="prose" style="font-size: 14px;">La palabra más importante de toda esta herramienta es <strong>contingencia</strong>: la "etiqueta" que se le pone a tu baja para saber su origen. Todo el proceso gira en torno a esa etiqueta.</p>
-    </div>
-  </div>
+      <aside class="fases" aria-labelledby="t-fases">
+        <h2 id="t-fases">El procedimiento en cuatro fases</h2>
+        <ol id="fases-lista"></ol>
+      </aside>
+    </section>
+
+    <section class="def" aria-labelledby="t-def">
+      <div>
+        <p class="kicker">Antes de empezar</p>
+        <h2 id="t-def">¿Qué es la determinación de contingencias?</h2>
+        <p>Es el procedimiento por el que el INSS decide si una baja se debe realmente a una enfermedad común, un accidente no laboral, un accidente de trabajo o una enfermedad profesional, cuando el trabajador, la empresa o la mutua no están de acuerdo con la calificación inicial.</p>
+      </div>
+      <div>
+        <p class="kicker">La palabra clave</p>
+        <h2>Contingencia</h2>
+        <p>Es la calificación que recibe tu baja según su origen. Todo el proceso gira en torno a ella, porque de ella dependen el importe, la fecha desde la que cobras y los trámites.</p>
+        <ul aria-label="Los cuatro tipos de contingencia">
+          <li><b>Común</b>Enfermedad común</li>
+          <li><b>Común</b>Accidente no laboral</li>
+          <li><b>Profesional</b>Accidente de trabajo</li>
+          <li><b>Profesional</b>Enfermedad profesional</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-casos">
+      <div class="casos-head">
+        <h2 id="t-casos">Elige cómo empezar</h2>
+        <p>Sigue un caso o recorre el proceso general.</p>
+      </div>
+      <div class="casos" id="casos-list"></div>
+      <div class="general">
+        <p>Sin caso concreto: recorre el proceso general, con todas sus decisiones.</p>
+        <button class="btn-ghost" type="button" onclick="startWizard('ninguno')">Recorrer el proceso general</button>
+      </div>
+      <div class="aviso">
+        <span class="label">Vocabulario</span>
+        <p>Te vas a encontrar términos como <b>INSS</b>, <b>EVI</b> o <b>base reguladora</b>. No hace falta aprenderlos ahora: quédate con la lógica del proceso y abre el glosario cada vez que una palabra te frene. Se trabajan uno a uno a lo largo del curso.</p>
+      </div>
+    </section>
+  </main>
 </div>
 
-<!-- ═══════════ MODAL GLOSARIO (accesible durante todo el recorrido) ═══════════ -->
-<div id="glossary-modal" class="modal-backdrop" onclick="if(event.target===this) closeGlossaryModal()">
-  <div class="modal-panel">
-    <div class="modal-header">
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px;">Glosario</p>
-      <button class="modal-close" onclick="closeGlossaryModal()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-    <p class="prose-italic" style="font-size: 13.5px; margin-bottom: 14px;">Consulta cualquier término en el momento en que lo necesites, sin perder tu sitio en el recorrido.</p>
-    <div id="glossary-modal-list"></div>
-  </div>
-</div>
-
-<!-- ═══════════ MODAL FAQ (accesible desde el principio, sin terminar el recorrido) ═══════════ -->
-<div id="faq-modal" class="modal-backdrop" onclick="if(event.target===this) closeFAQModal()">
-  <div class="modal-panel">
-    <div class="modal-header">
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px;">Preguntas frecuentes</p>
-      <button class="modal-close" onclick="closeFAQModal()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-    <p class="prose-italic" style="font-size: 13.5px; margin-bottom: 14px;">Dudas que suelen surgir sobre este procedimiento, en corto.</p>
-    <div id="faq-modal-list"></div>
-  </div>
-</div>
-
-<!-- ═══════════ WIZARD ═══════════ -->
+<!-- ═══════════ RECORRIDO ═══════════ -->
 <div id="screen-wizard" class="screen">
-  <div class="container">
-    <div class="wizard-topbar">
-      <button class="btn-back" style="margin-bottom: 0;" onclick="go('intro')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        Empezar de nuevo
-      </button>
-      <div style="display:flex; gap:8px;">
-        <button class="glossary-btn" style="margin-bottom: 0;" onclick="openGlossaryModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-          Glosario
-        </button>
-        <button class="glossary-btn" style="margin-bottom: 0;" onclick="openFAQModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-          FAQ
-        </button>
-      </div>
+  <nav class="rail-wrap" aria-label="Fase del procedimiento">
+    <div class="wrap">
+      <p class="rail-now" id="rail-now"></p>
+      <ol class="rail" id="rail"></ol>
     </div>
-    <div style="height:20px;"></div>
-
-    <div id="caso-banner"></div>
-
-    <div class="step-eyebrow">
-      <span class="eyebrow" id="step-count-label">Paso 1</span>
-      <span id="step-type-pill"></span>
+  </nav>
+  <main class="wrap">
+    <div class="wiz">
+      <section aria-live="polite">
+        <article class="node" id="node-card">
+          <div class="node-bd">
+            <div class="node-head">
+              <span class="kicker" id="step-count-label">Paso 1</span>
+              <span class="tipo" id="step-type"></span>
+            </div>
+            <h2 id="node-title" tabindex="-1"></h2>
+            <p class="texto" id="node-text"></p>
+          </div>
+          <div class="node-meta" id="node-meta"></div>
+          <div class="terms" id="term-chips"></div>
+        </article>
+        <div class="actions" id="node-actions"></div>
+      </section>
+      <aside class="aside">
+        <div id="caso-banner"></div>
+        <div class="camino">
+          <p class="label">Tu camino hasta aquí</p>
+          <div id="camino"></div>
+        </div>
+        <button class="btn-ghost" type="button" onclick="go('intro')">Volver al inicio</button>
+      </aside>
     </div>
-
-    <div class="card fade" id="node-card" style="padding: 26px 26px 24px; margin-bottom: 22px;">
-      <h2 class="node-title" id="node-title"></h2>
-      <p class="prose" id="node-text"></p>
-      <div id="who-block" class="who-block" style="display:none;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
-        <span class="who-text" id="who-text"></span>
-      </div>
-      <div id="en-plata-block" class="en-plata" style="display:none;">
-        <div class="en-plata-label">En plata</div>
-        <div class="en-plata-text" id="en-plata-text"></div>
-      </div>
-      <div id="term-chips" class="term-chips"></div>
-    </div>
-
-    <div id="node-actions"></div>
-  </div>
+  </main>
 </div>
 
-<!-- ═══════════ RESUMEN ═══════════ -->
+<!-- ═══════════ RESULTADO ═══════════ -->
 <div id="screen-resumen" class="screen">
-  <div class="container">
-    <button class="btn-back" onclick="go('intro')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      Volver al inicio
-    </button>
-
-    <div class="eyebrow-line"><span class="eyebrow">Resultado</span></div>
-    <h2 class="node-title fade" id="resumen-title" style="font-size: 30px; margin-bottom: 8px;"></h2>
-    <p class="prose fade" id="resumen-text" style="margin-bottom: 30px;"></p>
-
-    <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;">Tu camino</p>
-    <div id="timeline" class="timeline fade"></div>
-
-    <div class="card fade" style="padding: 22px 24px; margin-bottom: 20px;">
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">Glosario</p>
-      <div id="glossary"></div>
+  <main class="wrap">
+    <section class="res-head" aria-labelledby="resumen-title">
+      <div>
+        <p class="kicker">Resultado</p>
+        <h2 id="resumen-title" tabindex="-1"></h2>
+        <p class="txt" id="resumen-text"></p>
+      </div>
+      <button class="btn-main" type="button" onclick="go('intro')">Probar otro camino →</button>
+    </section>
+    <div class="res-grid">
+      <section aria-labelledby="t-camino">
+        <h3 id="t-camino">Tu camino</h3>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+      <div class="stack">
+        <section aria-labelledby="t-glos">
+          <h3 id="t-glos">Glosario</h3>
+          <div id="glossary" class="acc-list"></div>
+        </section>
+        <section aria-labelledby="t-faq">
+          <h3 id="t-faq">Preguntas frecuentes</h3>
+          <div id="faq" class="acc-list"></div>
+        </section>
+      </div>
     </div>
-
-    <div class="card fade" style="padding: 22px 24px; margin-bottom: 20px;">
-      <p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">Preguntas frecuentes</p>
-      <div id="faq"></div>
-    </div>
-
-    <button class="btn btn-primary fade" style="width: 100%; padding: 16px;" onclick="go('intro')">
-      <span>Probar otro camino</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </button>
-  </div>
+  </main>
 </div>
+
+<!-- ═══════════ VENTANAS ═══════════ -->
+<dialog id="glossary-modal" class="ventana" aria-labelledby="t-vglos">
+  <div class="ventana-hd">
+    <h2 id="t-vglos">Glosario</h2>
+    <button class="chip-btn" type="button" onclick="closeGlossaryModal()">Cerrar</button>
+  </div>
+  <div class="ventana-bd">
+    <p>Consulta cualquier término sin perder tu sitio en el recorrido.</p>
+    <div id="glossary-modal-list" class="acc-list"></div>
+  </div>
+</dialog>
+<dialog id="faq-modal" class="ventana" aria-labelledby="t-vfaq">
+  <div class="ventana-hd">
+    <h2 id="t-vfaq">Preguntas frecuentes</h2>
+    <button class="chip-btn" type="button" onclick="closeFAQModal()">Cerrar</button>
+  </div>
+  <div class="ventana-bd">
+    <p>Dudas que suelen surgir sobre este procedimiento, en corto.</p>
+    <div id="faq-modal-list" class="acc-list"></div>
+  </div>
+</dialog>
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -335,7 +417,15 @@ h1.display em { font-style: italic; font-weight: 300; color: var(--tool-deep); }
 const CASOS = [
   { id: "tendinitis", nombre: "Marta, administrativa", texto: "Tras meses de dolor en la muñeca por el uso del teclado, la mutua calificó su baja como enfermedad común." },
   { id: "panadero", nombre: "Antonio, panadero", texto: "Se lesionó la espalda levantando un saco de harina en el obrador. El médico del Servicio Público de Salud calificó la baja como enfermedad común." },
-  { id: "ninguno", nombre: "Sin caso concreto: quiero explorar el proceso general", texto: "" },
+  { id: "ninguno", nombre: "Proceso general", texto: "" },
+];
+
+// Fases del procedimiento: agrupan los pasos para el mapa superior
+const FASES = [
+  { t: "Calificación inicial", c: "Calificación", d: "El SPS o la mutua califican la baja.", nodos: ["n1", "n2"] },
+  { t: "Procedimiento ante el INSS", c: "Ante el INSS", d: "Expediente, propuesta del EVI y resolución.", nodos: ["n3", "n4", "n5", "n6", "n7"] },
+  { t: "Reclamación previa", c: "Reclamación", d: "Ante el propio INSS, en 30 días.", nodos: ["n8", "n9"] },
+  { t: "Vía judicial", c: "Vía judicial", d: "Demanda ante el Juzgado de lo Social.", nodos: ["n10"] },
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -345,7 +435,7 @@ const NODES = {
   n1: {
     type: "info", title: "Calificación inicial de la baja",
     text: "Cuando te dan la baja médica, el médico del Servicio Público de Salud (SPS) o el médico de la mutua colaboradora la califica como una contingencia: enfermedad común, accidente no laboral, accidente de trabajo o enfermedad profesional, según el cuadro del RD 1299/2006.",
-    enPlata: "En cuanto te dan la baja, alguien le pone una primera etiqueta (de qué tipo es) basándose en lo que cuentas y en los informes médicos.",
+    enPlata: "En cuanto te dan la baja, alguien le pone una primera calificación (de qué tipo es) basándose en lo que cuentas y en los informes médicos.",
     who: "Interviene: SPS o mutua colaboradora", next: "n2",
     relacionados: ["contingencia", "sps", "mutua"],
   },
@@ -359,14 +449,14 @@ const NODES = {
   n3: {
     type: "info", title: "Inicio del procedimiento de determinación de contingencias",
     text: "Puede instarlo el propio trabajador o trabajadora, la empresa, la mutua, o iniciarlo de oficio el INSS (a propuesta de la Inspección de Trabajo o del Servicio Público de Salud). Se presenta ante el INSS, aportando informes médicos, partes de baja, informe de empresa sobre el puesto y las tareas, y los datos de cotización.",
-    enPlata: "Como no estás de acuerdo, alguien (tú, la empresa, la mutua o el propio INSS) tiene que pedir formalmente que se revise esa etiqueta.",
+    enPlata: "Como no estás de acuerdo, alguien (tú, la empresa, la mutua o el propio INSS) tiene que pedir formalmente que se revise esa calificación.",
     who: "Puede pedirlo: trabajador/a, empresa, mutua o el propio INSS de oficio", next: "n4",
     relacionados: ["inss", "expediente"],
   },
   n4: {
     type: "info", title: "Instrucción del expediente",
     text: "El INSS comunica el inicio del procedimiento a las partes implicadas (mutua, empresa, Servicio Público de Salud), que disponen de 4 días hábiles para aportar los antecedentes que tengan. Al trabajador o trabajadora se le conceden 10 días hábiles para presentar alegaciones y documentación adicional.",
-    enPlata: "Antes de decidir nada, el INSS reúne toda la documentación de todas las partes implicadas: como armar un puzle con la pieza de cada uno.",
+    enPlata: "Antes de decidir nada, el INSS reúne la documentación de todas las partes implicadas: como armar un puzle con la pieza de cada uno.",
     who: "Interviene: INSS, mutua, empresa, SPS", next: "n5",
     relacionados: ["expediente", "alegaciones", "dias_habiles"],
   },
@@ -394,7 +484,7 @@ const NODES = {
   n8: {
     type: "info", title: "Reclamación previa",
     text: "Antes de poder acudir a los tribunales es obligatorio presentar una reclamación previa ante el propio INSS, en el plazo de 30 días desde que se notifica la resolución.",
-    enPlata: "Es un paso obligatorio antes de poder ir a juicio: como pedirle al INSS, por escrito y con plazo, que reconsidere su propia decisión.",
+    enPlata: "Es un paso obligatorio antes de poder ir a juicio: pedirle al INSS, por escrito y con plazo, que reconsidere su propia decisión.",
     who: "Se presenta ante: el INSS · Plazo: 30 días", next: "n9",
     relacionados: ["reclamacion_previa", "dias_habiles"],
   },
@@ -419,16 +509,16 @@ const NODES = {
 };
 
 const GLOSARIO = [
-  { key: "contingencia", term: "Contingencia", def: "La 'etiqueta' que se le pone a una baja médica para saber su origen: enfermedad común, accidente no laboral, accidente de trabajo o enfermedad profesional. De ella depende cuánto cobras, desde cuándo y qué trámites te tocan. Es la palabra clave de todo este procedimiento." },
+  { key: "contingencia", term: "Contingencia", def: "La calificación que recibe una baja médica según su origen: enfermedad común, accidente no laboral, accidente de trabajo o enfermedad profesional. De ella depende cuánto cobras, desde cuándo y qué trámites te tocan. Es la palabra clave de todo este procedimiento." },
   { key: "inss", term: "INSS", def: "Instituto Nacional de la Seguridad Social. Entidad gestora pública que reconoce las prestaciones y resuelve la contingencia en caso de disconformidad." },
   { key: "mutua", term: "Mutua colaboradora", def: "Entidad privada, sin ánimo de lucro, que colabora con la Seguridad Social gestionando las contingencias profesionales (accidentes de trabajo y enfermedades profesionales) de las empresas asociadas." },
   { key: "sps", term: "Servicio Público de Salud (SPS)", def: "Sistema sanitario público autonómico. Sus médicos de atención primaria emiten y califican inicialmente la baja cuando la contingencia parece común." },
   { key: "evi", term: "EVI", def: "Equipo de Valoración de Incapacidades. Órgano técnico del INSS que estudia el expediente médico y laboral y propone la resolución sobre el origen de la contingencia o el grado de incapacidad." },
   { key: "expediente", term: "Expediente", def: "El conjunto de documentos (informes médicos, partes de baja, informe de la empresa, datos de cotización) que se reúne para poder resolver el caso. Piensa en él como la carpeta con todas las pruebas." },
   { key: "alegaciones", term: "Alegaciones", def: "Los argumentos y documentos que una persona puede aportar para defender su versión durante un procedimiento, antes de que se resuelva." },
-  { key: "dias_habiles", term: "Días hábiles", def: "Los días que cuentan para los plazos administrativos, sin contar domingos ni festivos (y, según el trámite, tampoco los sábados). No es lo mismo que 'días naturales'." },
+  { key: "dias_habiles", term: "Días hábiles", def: "Los días que cuentan para los plazos administrativos, sin contar domingos ni festivos (y, según el trámite, tampoco los sábados). No es lo mismo que «días naturales»." },
   { key: "base_reguladora", term: "Base reguladora", def: "La cantidad, calculada a partir de tu salario, sobre la que se calcula el importe de tu prestación económica. A más base reguladora, más se cobra." },
-  { key: "incapacidad_temporal", term: "Incapacidad temporal (IT)", def: "La prestación económica que sustituye tu salario mientras estás de baja médica y no puedes trabajar. Es lo que coloquialmente se llama 'estar de baja'." },
+  { key: "incapacidad_temporal", term: "Incapacidad temporal (IT)", def: "La prestación económica que sustituye tu salario mientras estás de baja médica y no puedes trabajar. Es lo que coloquialmente se llama «estar de baja»." },
   { key: "efecto_retroactivo", term: "Efecto retroactivo", def: "Cuando un cambio se aplica también hacia atrás en el tiempo: si la contingencia cambia, te pagan la diferencia desde el principio de la baja, no solo desde el momento en que se resuelve." },
   { key: "reclamacion_previa", term: "Reclamación previa", def: "Trámite administrativo obligatorio ante el propio INSS antes de poder demandar. Es un requisito previo para acceder a la vía judicial en materia de Seguridad Social." },
   { key: "via_judicial", term: "Vía judicial social", def: "Demanda ante los Juzgados de lo Social, competentes en materia laboral y de Seguridad Social, una vez agotada la vía administrativa." },
@@ -447,33 +537,40 @@ const FAQ = [
 ];
 
 // ═══════════════════════════════════════════════════════════════
-// STATE
+// ESTADO
 // ═══════════════════════════════════════════════════════════════
 const state = { caso: null, currentNode: "n1", path: [], stepNum: 1 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function go(screen) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  document.getElementById("screen-" + screen).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  $("screen-" + screen).classList.add("active");
+  window.scrollTo({ top: 0 });
 }
 
 // ═══════════════════════════════════════════════════════════════
-// INTRO
+// PORTADA
 // ═══════════════════════════════════════════════════════════════
-function renderCasos() {
-  const list = document.getElementById("casos-list");
-  list.innerHTML = "";
-  CASOS.forEach(c => {
-    const card = document.createElement("div");
-    card.className = "card card-interactive";
-    card.style.padding = "18px 20px";
-    card.innerHTML = c.texto
-      ? `<p class="sans" style="font-size: 12px; font-weight: 700; color: var(--tool-deep); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">${c.nombre}</p>
-         <p class="prose" style="font-size: 14.5px;">${c.texto}</p>`
-      : `<p class="prose" style="font-size: 15px;">${c.nombre}</p>`;
-    card.onclick = () => startWizard(c.id);
-    list.appendChild(card);
-  });
+function renderPortada() {
+  const ids = Object.keys(NODES);
+  const pasos = ids.filter(k => NODES[k].type !== "end").length;
+  const decisiones = ids.filter(k => NODES[k].type === "decision").length;
+  const finales = ids.filter(k => NODES[k].type === "end").length;
+  $("facts").innerHTML = [
+    [pasos, "pasos"], [decisiones, "decisiones"], [finales, "finales posibles"], [GLOSARIO.length, "términos"]
+  ].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("");
+
+  $("fases-lista").innerHTML = FASES.map((f, i) =>
+    `<li><span class="n" aria-hidden="true">${i + 1}</span><span class="t">${f.t}</span><span class="d">${f.d}</span></li>`).join("");
+
+  $("casos-list").innerHTML = CASOS.filter(c => c.texto).map(c => `
+    <button class="caso" type="button" data-caso="${c.id}">
+      <span class="who">${esc(c.nombre)}</span>
+      <span class="txt">${esc(c.texto)}</span>
+      <span class="go">Recorrer el caso de ${esc(c.nombre.split(",")[0])} →</span>
+    </button>`).join("");
+  $("casos-list").querySelectorAll("[data-caso]").forEach(b => b.onclick = () => startWizard(b.dataset.caso));
 }
 
 function startWizard(casoId) {
@@ -487,213 +584,153 @@ function startWizard(casoId) {
 }
 
 function renderCasoBanner() {
-  const el = document.getElementById("caso-banner");
-  if (!state.caso || !state.caso.texto) { el.innerHTML = ""; return; }
+  const el = $("caso-banner");
+  if (!state.caso || !state.caso.texto) {
+    el.innerHTML = `<div class="caso-card"><p class="label">Modo</p><p class="nombre">Proceso general</p><p>Sin caso concreto: decides tú en cada bifurcación.</p></div>`;
+    return;
+  }
   el.innerHTML = `
-    <div class="caso-banner">
-      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-      <div>
-        <p class="caso-banner-label">${state.caso.nombre}</p>
-        <p class="caso-banner-text">${state.caso.texto}</p>
-      </div>
+    <div class="caso-card">
+      <p class="label">Caso</p>
+      <p class="nombre">${esc(state.caso.nombre)}</p>
+      <p>${esc(state.caso.texto)}</p>
     </div>`;
 }
 
 // ═══════════════════════════════════════════════════════════════
-// WIZARD
+// RECORRIDO
 // ═══════════════════════════════════════════════════════════════
+function faseDe(nodeId) { return FASES.findIndex(f => f.nodos.includes(nodeId)); }
+
+function renderRail() {
+  const actual = faseDe(state.currentNode);
+  $("rail-now").innerHTML = `Fase ${actual + 1} de ${FASES.length} · <b>${FASES[actual].t}</b>`;
+  $("rail").innerHTML = FASES.map((f, i) => {
+    const cls = i < actual ? "done" : i === actual ? "on" : "";
+    return `<li class="${cls}"${i === actual ? ' aria-current="step"' : ""}><span class="n">${i + 1}</span><span class="l">${f.c}</span></li>`;
+  }).join("");
+}
+
+function renderCamino() {
+  const el = $("camino");
+  if (!state.path.length) { el.innerHTML = `<p class="vacio">Aún no has avanzado.</p>`; return; }
+  el.innerHTML = "<ol>" + state.path.map(p => {
+    const r = p.type === "decision" ? ` <span class="${p.choice === "yes" ? "r-si" : "r-no"}">(${p.choice === "yes" ? "sí" : "no"})</span>` : "";
+    return `<li>${esc(p.title)}${r}</li>`;
+  }).join("") + "</ol>";
+}
+
 function renderNode() {
   const node = NODES[state.currentNode];
+  renderRail();
+  renderCamino();
 
-  document.getElementById("step-count-label").textContent = "Paso " + state.stepNum;
-  const pill = document.getElementById("step-type-pill");
-  if (node.type === "decision") {
-    pill.style.display = "inline-flex";
-    pill.style.background = "var(--tool-soft)"; pill.style.color = "var(--tool-deep)";
-    pill.textContent = "Decisión";
-  } else {
-    pill.style.display = "none";
-  }
+  $("step-count-label").textContent = "Paso " + state.stepNum;
+  const tipo = $("step-type");
+  tipo.textContent = node.type === "decision" ? "Decisión" : "Trámite";
+  tipo.className = "tipo" + (node.type === "decision" ? " dec" : "");
 
-  document.getElementById("node-title").textContent = node.title;
-  document.getElementById("node-text").textContent = node.text;
+  $("node-title").textContent = node.title;
+  $("node-text").textContent = node.text;
 
-  const whoBlock = document.getElementById("who-block");
+  const meta = [];
   if (node.who) {
-    whoBlock.style.display = "flex";
-    document.getElementById("who-text").innerHTML = node.who.replace(/^([^:]+:)/, "<strong>$1</strong>");
-  } else {
-    whoBlock.style.display = "none";
+    const m = node.who.match(/^([^:]+):\s*(.*)$/);
+    meta.push(`<div><p class="label">${esc(m ? m[1] : "Quién")}</p><p>${esc(m ? m[2] : node.who)}</p></div>`);
   }
+  if (node.enPlata) meta.push(`<div><p class="label">En pocas palabras</p><p>${esc(node.enPlata)}</p></div>`);
+  if (meta.length === 1) meta[0] = meta[0].replace("<div>", '<div class="full">');
+  $("node-meta").innerHTML = meta.join("");
+  $("node-meta").hidden = !meta.length;
 
-  const enPlataBlock = document.getElementById("en-plata-block");
-  if (node.enPlata) {
-    enPlataBlock.style.display = "block";
-    document.getElementById("en-plata-text").textContent = node.enPlata;
-  } else {
-    enPlataBlock.style.display = "none";
-  }
+  const terms = (node.relacionados || []).map(k => GLOSARIO.find(x => x.key === k)).filter(Boolean);
+  $("term-chips").innerHTML = terms.length
+    ? `<span class="label">Términos</span>` + terms.map(g => `<button class="term" type="button" data-k="${g.key}">${esc(g.term)}</button>`).join("")
+    : "";
+  $("term-chips").hidden = !terms.length;
+  $("term-chips").querySelectorAll("[data-k]").forEach(b => b.onclick = () => openGlossaryModal(b.dataset.k));
 
-  const chipsWrap = document.getElementById("term-chips");
-  chipsWrap.innerHTML = "";
-  (node.relacionados || []).forEach(key => {
-    const g = GLOSARIO.find(x => x.key === key);
-    if (!g) return;
-    const chip = document.createElement("span");
-    chip.className = "term-chip";
-    chip.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>${g.term}`;
-    chip.onclick = () => openGlossaryModal(key);
-    chipsWrap.appendChild(chip);
-  });
-
-  const actions = document.getElementById("node-actions");
-  actions.innerHTML = "";
-
+  const actions = $("node-actions");
   if (node.type === "decision") {
-    const wrap = document.createElement("div");
-    wrap.style.display = "flex";
-    wrap.style.gap = "12px";
-    wrap.innerHTML = `
-      <button class="btn-yes" id="btn-yes">
-        <span class="btn-yn-label">Sí</span>
-        <span class="btn-yn-text">${node.yes.label}</span>
-      </button>
-      <button class="btn-no" id="btn-no">
-        <span class="btn-yn-label">No</span>
-        <span class="btn-yn-text">${node.no.label}</span>
-      </button>`;
-    actions.appendChild(wrap);
-    document.getElementById("btn-yes").onclick = () => advance(node, "yes");
-    document.getElementById("btn-no").onclick = () => advance(node, "no");
+    actions.innerHTML = `
+      <div class="yn">
+        <button class="si" type="button" id="btn-yes"><span class="k">Sí</span><span class="v">${esc(node.yes.label)}</span></button>
+        <button class="no" type="button" id="btn-no"><span class="k">No</span><span class="v">${esc(node.no.label)}</span></button>
+      </div>`;
+    $("btn-yes").onclick = () => advance(node, "yes");
+    $("btn-no").onclick = () => advance(node, "no");
   } else {
-    const btn = document.createElement("button");
-    btn.className = "btn btn-primary";
-    btn.style.width = "100%";
-    btn.style.padding = "16px";
-    btn.innerHTML = `<span>Continuar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
-    btn.onclick = () => advance(node, null);
-    actions.appendChild(btn);
+    actions.innerHTML = `<div class="nav-row"><span></span><button class="btn-main" type="button" id="btn-next">Siguiente paso →</button></div>`;
+    $("btn-next").onclick = () => advance(node, null);
   }
 }
 
 function advance(node, choice) {
   state.path.push({ title: node.title, type: node.type, choice: choice, choiceLabel: choice ? node[choice].label : null });
-
-  let nextId;
-  if (node.type === "decision") { nextId = node[choice].next; }
-  else { nextId = node.next; }
-
+  const nextId = node.type === "decision" ? node[choice].next : node.next;
   const nextNode = NODES[nextId];
   if (nextNode.type === "end") {
     state.path.push({ title: nextNode.title, type: "end", text: nextNode.text });
     renderResumen(nextNode);
     go("resumen");
+    $("resumen-title").focus({ preventScroll: true });
     return;
   }
-
   state.currentNode = nextId;
   state.stepNum++;
   renderNode();
+  window.scrollTo({ top: 0 });
+  $("node-title").focus({ preventScroll: true });
 }
 
 // ═══════════════════════════════════════════════════════════════
-// RESUMEN
+// RESULTADO
 // ═══════════════════════════════════════════════════════════════
 function renderResumen(endNode) {
-  document.getElementById("resumen-title").textContent = endNode.title;
-  document.getElementById("resumen-text").textContent = endNode.text;
-
-  const tl = document.getElementById("timeline");
-  tl.innerHTML = "";
-  state.path.forEach(p => {
-    const item = document.createElement("div");
-    item.className = "timeline-item";
-    const isDecision = p.type === "decision";
-    const isEnd = p.type === "end";
-    item.innerHTML = `
-      <div class="timeline-dot ${isDecision ? "decision" : ""}"></div>
-      <div class="timeline-title">${p.title}</div>
-      ${isDecision ? `<span class="timeline-choice" style="background:${p.choice === "yes" ? "var(--yes-soft)" : "var(--no-soft)"}; color:${p.choice === "yes" ? "var(--yes-deep)" : "var(--no-deep)"};">${p.choiceLabel}</span>` : ""}
-    `;
-    tl.appendChild(item);
-  });
-
-  renderGlossaryInto(document.getElementById("glossary"));
-  renderFAQ();
+  $("resumen-title").textContent = endNode.title;
+  $("resumen-text").textContent = endNode.text;
+  $("timeline").innerHTML = state.path.map(p => {
+    const cls = p.type === "decision" ? "dec" : p.type === "end" ? "fin" : "";
+    const c = p.type === "decision" ? `<span class="c ${p.choice === "yes" ? "si" : "no"}">${esc(p.choiceLabel)}</span>` : "";
+    return `<li class="${cls}"><span class="dot" aria-hidden="true"></span><span class="t">${esc(p.title)}</span>${c}</li>`;
+  }).join("");
+  renderGlossaryInto($("glossary"));
+  renderFAQInto($("faq"));
 }
 
-function renderFAQ() {
-  renderFAQInto(document.getElementById("faq"));
-}
-
+// ═══════════════════════════════════════════════════════════════
+// GLOSARIO Y PREGUNTAS
+// ═══════════════════════════════════════════════════════════════
 function renderFAQInto(container) {
-  container.innerHTML = "";
-  FAQ.forEach(f => {
-    const item = document.createElement("div");
-    item.className = "glossary-item";
-    item.innerHTML = `
-      <div class="glossary-term">
-        <span>${f.q}</span>
-        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      </div>
-      <p class="glossary-def">${f.a}</p>`;
-    item.querySelector(".glossary-term").onclick = () => item.classList.toggle("open");
-    container.appendChild(item);
-  });
+  container.innerHTML = FAQ.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 }
-
-function openFAQModal() {
-  renderFAQInto(document.getElementById("faq-modal-list"));
-  document.getElementById("faq-modal").classList.add("open");
-}
-
-function closeFAQModal() {
-  document.getElementById("faq-modal").classList.remove("open");
-}
-
-// ═══════════════════════════════════════════════════════════════
-// GLOSARIO — render reutilizable + modal accesible en cualquier paso
-// ═══════════════════════════════════════════════════════════════
 function renderGlossaryInto(container, highlightKey) {
-  container.innerHTML = "";
-  GLOSARIO.forEach(g => {
-    const item = document.createElement("div");
-    item.className = "glossary-item";
-    item.dataset.key = g.key;
-    item.innerHTML = `
-      <div class="glossary-term">
-        <span>${g.term}</span>
-        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      </div>
-      <p class="glossary-def">${g.def}</p>`;
-    item.querySelector(".glossary-term").onclick = () => item.classList.toggle("open");
-    if (highlightKey && g.key === highlightKey) {
-      item.classList.add("open", "highlight");
-    }
-    container.appendChild(item);
-  });
+  container.innerHTML = GLOSARIO.map(g => {
+    const on = highlightKey && g.key === highlightKey;
+    return `<details data-key="${g.key}"${on ? ' open class="marcado"' : ""}><summary>${esc(g.term)}</summary><p>${esc(g.def)}</p></details>`;
+  }).join("");
 }
-
+function openFAQModal() {
+  renderFAQInto($("faq-modal-list"));
+  $("faq-modal").showModal();
+}
+function closeFAQModal() { $("faq-modal").close(); }
 function openGlossaryModal(highlightKey) {
-  const modal = document.getElementById("glossary-modal");
-  renderGlossaryInto(document.getElementById("glossary-modal-list"), highlightKey);
-  modal.classList.add("open");
+  const modal = $("glossary-modal");
+  renderGlossaryInto($("glossary-modal-list"), highlightKey);
+  modal.showModal();
   if (highlightKey) {
-    requestAnimationFrame(() => {
-      const el = modal.querySelector(`.glossary-item[data-key="${highlightKey}"]`);
-      if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
-    });
+    const el = modal.querySelector(`details[data-key="${highlightKey}"]`);
+    if (el) { el.scrollIntoView({ block: "center" }); el.querySelector("summary").focus(); }
   }
 }
-
-function closeGlossaryModal() {
-  document.getElementById("glossary-modal").classList.remove("open");
-}
+function closeGlossaryModal() { $("glossary-modal").close(); }
+document.querySelectorAll("dialog.ventana").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
 // ═══════════════════════════════════════════════════════════════
-// INIT
+// INICIO
 // ═══════════════════════════════════════════════════════════════
-renderCasos();
+renderPortada();
 </script>
 
 <!-- pie-legal:inicio (scripts/generar.ps1) -->

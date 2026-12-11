@@ -48,6 +48,7 @@ catálogo. Sobre ellos el logo va en crema.
 #2B2E4A  Simulador de expedientes PRL
 #2C6E5A  Plan de inversión y financiación
 #2D6A6A  Wizard de determinación de contingencias
+         (fondo suave #E1EEEF, el mismo de Organización de la prevención)
 #2E4B8B  Diagnóstico de patologías inespecíficas
 #2F6670  Análisis PORTER · Organización de la prevención en la empresa · Marketing operativo
 #3E5778  Análisis PESTEL · Prestaciones de la Seguridad Social · Umbral de rentabilidad
