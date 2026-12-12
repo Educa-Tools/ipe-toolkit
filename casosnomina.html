@@ -369,7 +369,7 @@ const pc=x=>fmt(x,2)+' %';
 /* referencia normativa al final de cada explicación (comprobada en el BOE consolidado, 18-11-2026) */
 const A=t=>` <span class="art">${t}</span>`;
 
-/* ---------- Caso 1 · Lucía ---------- */
+/* ---------- Caso 1 · Silvia ---------- */
 const LU={dias:2,dieta:30};
 const LU_ROWS=[ // [concepto, importe, tipo S/E, cotiza: 0 Sí · 1 No · 2 Solo el exceso]
   ['Salario base',1150,'S',0],
@@ -436,8 +436,8 @@ const ICO={
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 
 const CASES=[
- {id:'lucia',per:'Lucía · dependienta · indefinida',ico:'shop',titulo:'Las percepciones de Lucía',sub:'Clasificar y decidir qué cotiza',
-  quien:'Lucía es <b>dependienta</b> en una tienda de moda de un centro comercial, con contrato indefinido. Este mes ha ido dos días a otra ciudad para hacer inventario en otra tienda de la cadena, sin dormir fuera.',
+ {id:'lucia',per:'Silvia · dependienta · indefinida',ico:'shop',titulo:'Las percepciones de Silvia',sub:'Clasificar y decidir qué cotiza',
+  quien:'Silvia es <b>dependienta</b> en una tienda de moda de un centro comercial, con contrato indefinido. Este mes ha ido dos días a otra ciudad para hacer inventario en otra tienda de la cadena, sin dormir fuera.',
   datos:LU_ROWS.map(r=>[r[0],r[1]]),
   steps:[
    {type:'classify',col:'Tipo',q:'Clasifica cada percepción: ¿salarial o extrasalarial?',opts:['Salarial','Extrasalarial'],rows:LU_ROWS.map(r=>r[0]),ans:LU_ROWS.map(r=>r[2]==='S'?0:1),
@@ -449,7 +449,7 @@ const CASES=[
    {type:'num',lbl:'Dietas que cotizan',q:'¿Qué parte de las dietas cotiza este mes?',ans:LU_EXC,
     hint:`El límite sin pernocta en España es de ${eur(DIETA.sin)} al día. Calcula el exceso de un día y multiplícalo por ${LU.dias}.`,
     expl:`(${LU.dieta} − ${fmt(DIETA.sin)}) × ${LU.dias} = ${eur(LU_EXC)}.${A('art. 147.2.b LGSS; art. 9 RIRPF')}`},
-   {type:'num',lbl:'Total devengado',q:'¿Cuál es el total devengado de Lucía?',ans:LU_DEV,
+   {type:'num',lbl:'Total devengado',q:'¿Cuál es el total devengado de Silvia?',ans:LU_DEV,
     hint:'El total devengado suma todo lo que cobra en bruto, salarial y extrasalarial.',
     expl:`${LU_ROWS.map(r=>fmt(r[1],0)).join(' + ')} = ${eur(LU_DEV)}. El devengado suma lo salarial y lo extrasalarial.${A('art. 26 ET')}`}]},
 
@@ -586,7 +586,7 @@ const RECIBO_SVG=`<svg viewBox="0 0 320 300" aria-hidden="true" font-family="Int
   <rect x="52" y="26" width="228" height="258" rx="12" fill="#F5F6E4" stroke="#1E1C1A" stroke-width="1.2" transform="rotate(4 166 155)"/>
   <g transform="rotate(-2 154 150)">
     <rect x="36" y="18" width="236" height="264" rx="12" fill="#fff" stroke="#1E1C1A" stroke-width="1.4"/>
-    <g class="r" style="animation-delay:.1s"><text x="56" y="48" font-size="10" font-weight="700" letter-spacing="1.4" fill="#1E1C1A">RECIBO DE SALARIOS</text><text x="56" y="63" font-size="9.5" fill="#4A463F">Lucía · dependienta · 30 días</text><path d="M56 74h196" stroke="#1E1C1A"/></g>
+    <g class="r" style="animation-delay:.1s"><text x="56" y="48" font-size="10" font-weight="700" letter-spacing="1.4" fill="#1E1C1A">RECIBO DE SALARIOS</text><text x="56" y="63" font-size="9.5" fill="#4A463F">Silvia · dependienta · 30 días</text><path d="M56 74h196" stroke="#1E1C1A"/></g>
     <g class="r" style="animation-delay:.3s"><text x="56" y="94" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#557A35">I. DEVENGOS</text></g>
     <g font-size="10" fill="#1E1C1A">
       <g class="r" style="animation-delay:.45s"><text x="56" y="113">Salario base</text><text x="252" y="113" text-anchor="end" font-weight="600">1.150,00</text></g>

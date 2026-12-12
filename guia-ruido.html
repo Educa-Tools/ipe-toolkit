@@ -553,13 +553,13 @@
   <section class="step" data-title="Caso práctico" data-desc="Para entregar">
     <div class="step-head">
       <span class="step-num">Paso 7 · Para entregar</span>
-      <h2>Caso práctico: el Palacio de Liah</h2>
+      <h2>Caso práctico: el Palacio de Noa</h2>
     </div>
     <div class="stack">
       <div class="grid2" style="align-items:start">
         <div class="panel enun">
-          <p>Liah y Berta, tras ser expulsadas del CS de Comercio Internacional por acumular un número exagerado de faltas a lo largo del curso, deciden escapar de sus responsabilidades como estudiantes y abrir una discoteca en A Coruña.</p>
-          <p><b>Palacio de Liah</b> es un pub sofisticado con una ambientación que imita a una <i>escape room</i>. Sin embargo, también es bastante ruidoso…</p>
+          <p>Noa y Clara, compañeras de clase, tras ser expulsadas del CS de Comercio Internacional por acumular un número exagerado de faltas a lo largo del curso, deciden escapar de sus responsabilidades como estudiantes y abrir una discoteca en A Coruña.</p>
+          <p><b>Palacio de Noa</b> es un pub sofisticado con una ambientación que imita a una <i>escape room</i>. Sin embargo, también es bastante ruidoso…</p>
         </div>
         <div class="panel">
           <table class="tbl">
@@ -574,7 +574,7 @@
         <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
           <li>Identifica el nivel de ruido de cada día.</li>
           <li>Indica las medidas de referencia que marca el RD 286/2006 para cada día.</li>
-          <li>Propón alguna medida de prevención concreta para el Palacio de Liah.</li>
+          <li>Propón alguna medida de prevención concreta para el Palacio de Noa.</li>
         </ol>
       </div>
 
@@ -586,7 +586,7 @@
       <div class="stack" id="casoDias" style="gap:12px"></div>
 
       <div class="field">
-        <label class="flab" for="cProp">3 · Tu propuesta de prevención para el Palacio de Liah</label>
+        <label class="flab" for="cProp">3 · Tu propuesta de prevención para el Palacio de Noa</label>
         <textarea id="cProp" rows="5" placeholder="Piensa en el orden: primero en la fuente, luego en el medio y, por último, en la persona."></textarea>
       </div>
 
@@ -881,7 +881,7 @@
 
   $('#btnPrint').addEventListener('click', function () {
     var cs = caso(), hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-    var h = '<h1>Caso práctico: el Palacio de Liah</h1><p class="meta">Guía del ruido · RD 286/2006 · ' + esc(cs.nombre || 'Sin nombre') + ' · ' + hoy + '</p>';
+    var h = '<h1>Caso práctico: el Palacio de Noa</h1><p class="meta">Guía del ruido · RD 286/2006 · ' + esc(cs.nombre || 'Sin nombre') + ' · ' + hoy + '</p>';
     h += '<table><tr><th>Día</th><th>Continuo</th><th>Picos</th></tr>' + DIAS.map(function (d) { return '<tr><td>' + esc(d[0]) + '</td><td>' + d[1] + ' dB(A)</td><td>' + (d[2] ? d[2] + ' dB(C)' : '—') + '</td></tr>'; }).join('') + '</table>';
     h += '<h2>1 y 2 · Nivel de ruido y medidas de cada día</h2>';
     h += DIAS.map(function (d, i) { var r = cs.dias[i] || {}; return '<div class="pday"><b>' + esc(d[0]) + ': ' + (r.lvl != null ? esc(r.lvl === 0 ? LV[0] : LV[r.lvl] + ' superado') : '(sin responder)') + '</b><div class="ans">' + esc(r.med || '(sin responder)') + '</div></div>'; }).join('');
