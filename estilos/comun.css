@@ -127,33 +127,33 @@ body.sin-scroll{overflow:hidden}
 /* ---------- Ventanita de herramienta (la de la portada anterior) ---------- */
 .tool-card{transition-property:box-shadow,translate,rotate,scale;transition-duration:.18s;transition-timing-function:var(--ease-out)}
   @keyframes rise{from{opacity:0;translate:0 6px;}}
-  .tool-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:22px;}
+  .tool-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:24px;}
   .tool-grid li{display:flex;}
   .tool-card{flex:1;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg);border:var(--frame);border-radius:12px;box-shadow:3px 3px 0 var(--ink);}
   .tool-card:focus-visible{translate:0 -5px;box-shadow:6px 6px 0 var(--c);}
   /* Barra superior, como la de cada herramienta */
-  .clip-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--c);color:var(--surface);font-size:.62rem;font-weight:700;padding:6px 10px;border-bottom:var(--frame);white-space:nowrap;}
-  .clip-bar svg{width:9px;height:9px;margin-right:4px;vertical-align:-1px;}
+  .clip-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--c);color:var(--surface);font-size:12px;line-height:1.3;font-weight:600;padding:8px 12px;border-bottom:var(--frame);white-space:nowrap;}
+  .clip-bar svg{width:12px;height:12px;margin-right:4px;vertical-align:-2px;}
   .clip-bar > span:last-child{overflow:hidden;text-overflow:ellipsis;}
-  .clip-body{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 14px;}
-  .clip-kick{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);}
-  .clip-h{font-family:var(--font-display);font-weight:600;font-size:1.06rem;line-height:1.12;letter-spacing:-.3px;}
+  .clip-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px;}
+  .clip-kick{font-size:13px;font-weight:500;line-height:1.3;color:var(--ink-soft);}
+  .clip-h{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.2;}
   .clip-h em{font-style:italic;color:var(--c);}
   .clip-art{display:block;width:100%;max-width:200px;height:auto;margin-top:4px;}
-  .win-desc{font-size:.84rem;line-height:1.45;color:var(--ink-soft);}
-  .clip-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:4px;font-size:.74rem;font-weight:700;}
-  .clip-go svg{width:13px;height:13px;color:var(--c);transition:translate .18s var(--ease-out);}
+  .win-desc{font-size:14px;line-height:1.5;color:var(--ink-soft);}
+  .clip-go{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;}
+  .clip-go svg{width:14px;height:14px;color:var(--c);transition:translate .18s var(--ease-out);}
   /* Etiquetas pequeñas de cada tarjeta: tiempo, si guarda y si saca informe */
-  .tool-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;}
-  .tool-meta span{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .tool-meta svg{width:11px;height:11px;color:var(--c);}
+  .tool-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+  .tool-meta span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .tool-meta svg{width:12px;height:12px;color:var(--c);}
   .tool-meta .on{background:var(--lime-soft);border-color:var(--lime-mid);color:var(--ink);}
   /* En el móvil, dos tarjetas por fila y solo lo esencial: la descripción se lee al abrir */
   @media (max-width:560px){
-    .tool-grid{grid-template-columns:1fr 1fr;gap:14px;}
+    .tool-grid{grid-template-columns:1fr 1fr;gap:16px;}
     .clip-bar > span:last-child{display:none;}
-    .clip-body{padding:10px 11px;gap:5px;}
-    .clip-h{font-size:.98rem;}
+    .clip-body{padding:12px;gap:8px;}
+    .clip-h{font-size:16px;}
     .win-desc{display:none;}
     .tool-meta span:not(.on){display:none;}
   }

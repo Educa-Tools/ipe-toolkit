@@ -125,7 +125,7 @@
 .carr-btn svg{width:18px;height:18px}
 .carr-btn:disabled{opacity:0;pointer-events:none}
 .carr-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.carrusel{--cols:4;--gap:22px;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--cols) - 1)*var(--gap))/var(--cols));gap:var(--gap)!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px 8px 12px;margin:-8px -8px -12px}
+.carrusel{--cols:4;--gap:24px;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--cols) - 1)*var(--gap))/var(--cols));gap:var(--gap)!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px 8px 12px;margin:-8px -8px -12px}
 .carrusel::-webkit-scrollbar{display:none}
 .carrusel>li{scroll-snap-align:start}
 @media (max-width:980px){.carrusel{--cols:3}}
@@ -133,7 +133,7 @@
 /* En el móvil: una tarjeta y media a la vista, de borde a borde, y se pasa con el dedo */
 @media (max-width:560px){
   .carrusel{--cols:1.55;--gap:12px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
-  .carrusel .clip-body{padding:12px 14px;gap:6px}
+  .carrusel .clip-body{padding:16px;gap:8px}
   .carrusel .win-desc{display:block}
 }
 @media (max-width:560px) and (pointer:coarse){.carr-btn{display:none}}
