@@ -1003,9 +1003,13 @@ Rellenar 'menu' ("$nlI" + (Menu './') + "$nlI")
 # Novedades normativas (dic-2026): las tres más recientes, entre «Cómo se usa» y «Proyecto».
 # Sin novedades no sale nada (ni el título).
 $novPortada = if ($novedades.Count) {
+  # La primera (la más reciente) sale en grande y con su texto; las otras dos, solo con el título
+  $iNov = 0
   $its = ($novedades | Select-Object -First 3 | ForEach-Object {
     $d = NovDonde $_ ''
-    "    <li><p class=""nov-meta""><time datetime=""$($_.fecha)"">Desde el $(FechaLarga $_.fecha)</time></p><h3><a href=""novedades/#$($_.id)"">$(Esc $_.titulo)</a></h3><p class=""nov-donde"">$(Esc $d.tag)$(if ($d.unidad) { ' · ' + (Esc $d.unidad) }) · <span class=""nw"">$(Esc $_.norma)</span></p></li>"
+    $txt = if ($iNov -eq 0 -and $_.texto) { "<p class=""nov-txt"">$((Esc $_.texto) -replace ' (%|€)', '&nbsp;$1')</p>" } else { '' }
+    $iNov++
+    "    <li><p class=""nov-meta""><time datetime=""$($_.fecha)"">Desde el $(FechaLarga $_.fecha)</time></p><h3><a href=""novedades/#$($_.id)"">$(Esc $_.titulo)</a></h3>$txt<p class=""nov-donde"">$(Esc $d.tag)$(if ($d.unidad) { ' · ' + (Esc $d.unidad) }) · <span class=""nw"">$(Esc $_.norma)</span></p></li>"
   }) -join "`n"
   @"
 
