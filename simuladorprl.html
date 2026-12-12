@@ -22,439 +22,395 @@
 <!-- compartir:fin -->
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
-  :root{
-    --canvas:#FBFCEF;
-    --surface:#FFFFFF;
-    --surface-alt:#F5F6E4;
-    --ink:#1E1C1A;
-    --ink-soft:#4A463F;
-    --ink-muted:#8B847A;
-    --line:#E8E1D6;
-    --line-soft:#EEEFD8;
-    --olive-deep:#6B7028;
-    --olive-mid:#A8AD5C;
-    --lime-soft:#E8EDC4;
-    --lime-mid:#C5CD78;
+:root {
+  /* Paleta: marca/kit/COLORES.txt */
+  --bg: #FBFCEF;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F6E4;
+  --ink: #1E1C1A;
+  --ink-soft: #4A463F;
+  --ink-muted: #8B847A;
+  --line: #E8E1D6;
+  --lime-soft: #E8EDC4;
+  --lime-mid: #C5CD78;
 
-    --accent:#2B2E4A;
-    --accent-soft:#E4E5EC;
-    --accent-mid:#6D7098;
-    --accent-ink:#171929;
+  /* Acento de la herramienta: índigo #2B2E4A */
+  --acc: #2B2E4A;
+  --acc-soft: #E4E8F0;
 
-    --ok:#3D6B5C;
-    --ok-soft:#E5EFEC;
-    --bad:#8B3A3A;
-    --bad-soft:#F4E5E5;
+  --ok: #557A35;  --ok-soft: #E5EDDB;
+  --bad: #8B3A3A; --bad-soft: #F4E5E5;
 
-    --belt-white:#F7F5EE;
-    --belt-white-ink:#B9B2A0;
-    --belt-blue:#2D5C8B;
-    --belt-purple:#5D3D66;
-    --belt-brown:#5C4033;
-    --belt-black:#1E1C1A;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); }
+body { margin: 0; font-family: var(--font-ui); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.12; text-wrap: balance; font-weight: 600; }
+p { margin: 0; }
+b, strong { font-weight: 650; }
+button { font-family: var(--font-ui); font-size: inherit; color: inherit; cursor: pointer; }
+a { color: var(--acc); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
-    --radius:16px;
-    --radius-sm:10px;
-    --shadow:0 1px 2px rgba(30,28,26,0.06), 0 8px 24px -12px rgba(30,28,26,0.18);
-    color-scheme: light;
-  }
+/* ---------- Cabecera común ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn { border: 1px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); line-height: 1.4; }
+.chip-btn:hover { background: var(--surface-alt); }
+.corto { display: none; }
 
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --canvas:#15160F;
-      --surface:#1D1E15;
-      --surface-alt:#20211A;
-      --ink:#F3F1E7;
-      --ink-soft:#D6D2C2;
-      --ink-muted:#9A9484;
-      --line:#33342A;
-      --line-soft:#282A20;
-      --olive-deep:#B7BE6C;
-      --olive-mid:#8B9152;
-      --lime-soft:#2A2E1C;
-      --lime-mid:#4A5230;
-      --accent:#8C90BC;
-      --accent-soft:#282A3C;
-      --accent-mid:#6D7098;
-      --accent-ink:#E6E7F2;
-      --ok:#7FAA9D;
-      --ok-soft:#1E2B27;
-      --bad:#C58A8A;
-      --bad-soft:#2E2020;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"]{
-    --canvas:#15160F;
-    --surface:#1D1E15;
-    --surface-alt:#20211A;
-    --ink:#F3F1E7;
-    --ink-soft:#D6D2C2;
-    --ink-muted:#9A9484;
-    --line:#33342A;
-    --line-soft:#282A20;
-    --olive-deep:#B7BE6C;
-    --olive-mid:#8B9152;
-    --lime-soft:#2A2E1C;
-    --lime-mid:#4A5230;
-    --accent:#8C90BC;
-    --accent-soft:#282A3C;
-    --accent-mid:#6D7098;
-    --accent-ink:#E6E7F2;
-    --ok:#7FAA9D;
-    --ok-soft:#1E2B27;
-    --bad:#C58A8A;
-    --bad-soft:#2E2020;
-    color-scheme: dark;
-  }
+/* ---------- Comunes ---------- */
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--acc); }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+.btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--acc); background: var(--acc); color: #fff; border-radius: 999px; padding: 12px 24px; font-weight: 650; font-size: 15px; transition: background .2s; }
+.btn-main:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+.btn-main:disabled { background: var(--line); border-color: var(--line); color: var(--ink-soft); cursor: not-allowed; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); }
+.btn-ghost:hover { background: var(--surface-alt); }
+.back { background: none; border: 0; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--canvas);
-    color:var(--ink);
-    font-family:'Inter',system-ui,sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{font-family:'Fraunces',serif;}
-  .wrap{max-width:840px;margin:0 auto;padding:24px 16px 64px;}
+/* ---------- Portada ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding: 32px 0 40px; }
+.hero .kicker { margin-bottom: 16px; }
+h1.title { font-size: clamp(34px, 5.4vw, 54px); font-weight: 700; letter-spacing: -1px; position: relative; z-index: 0; }
+h1.title em { font-style: italic; color: var(--acc); position: relative; white-space: nowrap; }
+h1.title em::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: .08em; height: .32em; background: var(--lime-mid); z-index: -1; }
+.lead { margin-top: 16px; font-size: 18px; color: var(--ink-soft); max-width: 54ch; }
+.norm { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; max-width: 540px; }
+.norm .ley { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--acc); white-space: nowrap; }
+.norm p { font-size: 14px; color: var(--ink-soft); }
 
-  /* ---------- Header ---------- */
-  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
-  .brand-mark{display:flex;align-items:center;gap:4px;flex-shrink:0;}
-  .star{width:14px;height:14px;}
-  .brand-text{display:flex;flex-direction:column;line-height:1.15;}
-  .brand-edu{font-family:'Fraunces',serif;font-weight:700;color:var(--olive-mid);font-size:15px;}
-  .brand-tools{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);font-size:15px;}
-  .brand-tag{font-size:9px;letter-spacing:.14em;color:var(--ink-muted);text-transform:uppercase;margin-top:1px;}
+/* Panel de progreso */
+.prog { background: var(--surface); border: 1px solid var(--ink); border-radius: 16px; padding: 24px; }
+.prog .big { font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1; margin-top: 8px; font-variant-numeric: lining-nums; }
+.prog .big small { font-family: var(--font-ui); font-size: 16px; font-weight: 500; color: var(--ink-soft); margin-left: 8px; }
+.segs { display: grid; gap: 4px; margin: 16px 0; }
+.segs span { height: 6px; border-radius: 3px; background: var(--line); }
+.segs span.on { background: var(--acc); }
+.prog dl { margin: 0; display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--line); }
+.prog dt, .prog dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.prog dt { color: var(--ink-soft); }
+.prog dd { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.prog dd.ok { color: var(--ok); }
 
-  .hero{margin-bottom:26px;}
-  .hero-eyebrow{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--accent);background:var(--accent-soft);
-    padding:5px 12px;border-radius:999px;margin-bottom:12px;
-  }
-  .hero h1{font-size:clamp(26px,5vw,36px);font-weight:700;margin:0 0 10px;color:var(--ink);}
-  .hero p{color:var(--ink-soft);font-size:15.5px;max-width:60ch;margin:0;}
+/* Lista de expedientes */
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.sec-head h2 { font-size: 28px; }
+.sec-head p { color: var(--ink-soft); font-size: 15px; }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.case { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 8px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; transition: border-color .2s, transform .2s var(--ease); }
+.case:hover { border-color: var(--acc); transform: translateY(-2px); }
+.case .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.case .num { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--acc); }
+.case .st { font-size: 13px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.case .st.done { color: var(--ok); }
+.case .tit { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; }
+.case .emp { font-size: 13.5px; color: var(--ink-soft); }
+.case .res { font-size: 15px; color: var(--ink-soft); }
+.case .go { font-size: 14px; font-weight: 650; color: var(--acc); padding-top: 12px; border-top: 1px solid var(--line); }
 
-  /* ---------- Belt / progress widget ---------- */
-  .progress-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 20px;margin:22px 0 28px;box-shadow:var(--shadow);
-    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-  }
-  .belt-visual{flex-shrink:0;}
-  .belt-info{flex:1;min-width:180px;}
-  .belt-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:700;margin-bottom:3px;}
-  .belt-name{font-family:'Fraunces',serif;font-weight:700;font-size:19px;margin:0 0 6px;}
-  .belt-dots{display:flex;gap:6px;align-items:center;}
-  .belt-dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s;}
-  .belt-dot.on{background:var(--current-belt-color, var(--accent));}
-  .belt-count{font-size:13px;color:var(--ink-muted);margin-left:4px;}
+.repaso { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--acc); color: #fff; border-radius: 16px; padding: 24px; }
+.repaso .kicker { color: var(--lime-mid); }
+.repaso h3 { font-size: 24px; margin: 8px 0 4px; }
+.repaso p { color: #E4E8F0; font-size: 15px; }
+.repaso .btn-ghost { border-color: #fff; }
 
-  /* ---------- Case grid ---------- */
-  .section-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-muted);margin:0 0 14px;}
-  .case-grid{display:grid;gap:14px;}
-  .case-card{
-    position:relative;overflow:hidden;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;
-    transition:transform .12s ease, border-color .12s ease;
-    text-align:left;width:100%;font-family:inherit;color:inherit;
-  }
-  .case-card:hover{transform:translateY(-2px);border-color:var(--accent-mid);}
-  .case-card:active{transform:translateY(0);}
-  .case-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-  .case-num{
-    font-family:'Fraunces',serif;font-weight:700;font-size:13px;color:var(--accent);
-    background:var(--accent-soft);padding:3px 9px;border-radius:6px;letter-spacing:.04em;flex-shrink:0;
-  }
-  .case-status{font-size:11.5px;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:5px;flex-shrink:0;}
-  .case-status.done{color:var(--ok);}
-  .case-status.pending{color:var(--ink-muted);}
-  .case-title{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:10px 0 4px;}
-  .case-empresa{font-size:12.5px;color:var(--ink-muted);margin-bottom:8px;}
-  .case-resumen{font-size:14px;color:var(--ink-soft);margin:0;}
-  .stamp{
-    position:absolute;top:16px;right:16px;transform:rotate(10deg);
-    border:2px solid var(--ok);color:var(--ok);
-    font-family:'Fraunces',serif;font-weight:700;font-size:10.5px;letter-spacing:.06em;
-    padding:3px 10px;border-radius:4px;opacity:.85;text-transform:uppercase;white-space:nowrap;
-  }
+/* ---------- Expediente ---------- */
+.rail-wrap { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rail-wrap .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+.rail-now { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+.rail-now b { color: var(--ink); }
+.rail { display: grid; gap: 4px; }
+.rail span { height: 6px; border-radius: 3px; background: var(--line); }
+.rail span.done { background: var(--lime-mid); }
+.rail span.on { background: var(--acc); }
 
-  /* ---------- Case view ---------- */
-  #case-view{display:none;}
-  .back-btn{
-    display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-muted);
-    font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;margin-bottom:14px;
-  }
-  .back-btn:hover{color:var(--ink);}
+.exp { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 32px; align-items: start; padding: 32px 0 56px; }
+.file { position: sticky; top: 80px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.file-hd { padding: 24px; border-bottom: 1px solid var(--line); background: var(--surface-alt); }
+.file-hd h2 { font-size: 26px; margin: 8px 0 4px; }
+.file-hd p { font-size: 14px; color: var(--ink-soft); }
+.file-bd { padding: 24px; font-size: 16px; line-height: 1.7; white-space: pre-line; }
 
-  .file-header{
-    background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;
-    padding:16px 20px;border-bottom:none;
-  }
-  .file-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-  .file-title{font-family:'Fraunces',serif;font-weight:700;font-size:22px;margin:6px 0 2px;}
-  .file-empresa{font-size:13px;color:var(--ink-muted);}
+.q { background: var(--surface); border: 1px solid var(--ink); border-radius: 16px; padding: 24px; }
+.q h3 { font-size: clamp(21px, 2.6vw, 25px); line-height: 1.25; margin: 8px 0 24px; }
+.q .paso { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.q .paso .n { font-family: var(--font-display); font-weight: 700; color: var(--acc); }
+.q .bloque + .bloque { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.yn button, .arts button, .ms button { border: 1px solid var(--ink-muted); background: var(--surface); border-radius: 12px; font-weight: 650; transition: border-color .15s, background .15s; }
+.yn button { padding: 12px; font-size: 16px; }
+.yn button:hover:not(:disabled), .arts button:hover:not(:disabled), .ms button:hover:not(:disabled) { border-color: var(--acc); }
+.yn button[aria-pressed="true"], .arts button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.arts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.arts button { padding: 8px 4px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.arts button.correct, .yn button.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+.arts button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+button:disabled { cursor: default; }
+.ms { display: flex; flex-direction: column; gap: 8px; }
+.ms button { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; text-align: left; padding: 12px 16px; font-weight: 500; font-size: 15px; }
+.ms .box { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--ink-muted); margin-top: 2px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: transparent; }
+.ms button[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-soft); }
+.ms button[aria-pressed="true"] .box { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ms button.correct { border-color: var(--ok); background: var(--ok-soft); }
+.ms button.correct .box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ms button.missed { border-color: var(--bad); }
+.ms button.extra { border-color: var(--bad); background: var(--bad-soft); }
+.ms-hint { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; }
+.ms button.missed { background: var(--surface); }
+.ms button.missed .box { background: var(--surface); color: var(--ok); }
+.ms .nota { display: block; font-size: 13px; font-weight: 650; margin-top: 2px; }
+.ms .nota.ok { color: var(--ink-soft); }
+.ms .nota.ko { color: var(--bad); }
+.confirm-row { margin-top: 24px; display: flex; justify-content: flex-end; }
 
-  .enunciado{
-    background:var(--surface);border:1px solid var(--line);border-top:none;
-    padding:20px;font-size:15px;color:var(--ink-soft);white-space:pre-line;
-  }
+.reveal { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.verdict { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.verdict.ok { color: var(--ok); }
+.verdict.mixed { color: var(--bad); }
+.verdict-sub { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.reasoning { margin-top: 16px; background: var(--surface-alt); border-radius: 12px; padding: 16px 24px; font-size: 15.5px; line-height: 1.65; }
+.reasoning strong { color: var(--acc); }
+.reveal .confirm-row { margin-top: 16px; }
 
-  .qwrap{
-    background:var(--surface);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--radius) var(--radius);
-    padding:20px;box-shadow:var(--shadow);
-  }
-  .qmeta{font-size:12px;color:var(--ink-muted);font-weight:600;margin-bottom:8px;letter-spacing:.03em;}
-  .qtext{font-size:17px;font-weight:600;margin:0 0 16px;line-height:1.4;}
+/* Resumen del expediente */
+.sum { max-width: 760px; margin: 0 auto; padding: 40px 0 56px; }
+.sum h2 { font-size: clamp(30px, 4.6vw, 42px); margin-top: 8px; }
+.sum .score { display: flex; align-items: baseline; gap: 12px; margin: 24px 0 16px; padding-top: 16px; border-top: 1px solid var(--ink); }
+.sum .score b { font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1; }
+.sum .score span { color: var(--ink-soft); }
+.sum ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.sum li { counter-increment: p; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.sum li::before { content: counter(p); font-family: var(--font-display); font-weight: 700; color: var(--acc); }
+.sum li .r { font-weight: 650; white-space: nowrap; }
+.sum li .r.ok { color: var(--ok); }
+.sum li .r.ko { color: var(--bad); }
+.sum .acc { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.sum .nota { margin-top: 16px; color: var(--ink-soft); }
 
-  .choice-row{display:flex;gap:10px;margin-bottom:16px;}
-  .choice-btn{
-    flex:1;padding:12px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
-    background:var(--surface);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
-    color:var(--ink-soft);transition:all .12s ease;
-  }
-  .choice-btn:hover{border-color:var(--accent-mid);}
-  .choice-btn.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
-  .choice-btn:disabled{cursor:default;}
+/* Repaso de artículos */
+.fin { padding: 32px 0 56px; }
+.fin-hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 24px; }
+.fin-hd h2 { font-size: clamp(28px, 4.2vw, 40px); margin-top: 8px; }
+.fin-hd p { color: var(--ink-soft); margin-top: 8px; }
+.fin-stats { display: grid; grid-template-columns: auto auto; }
+.fin-stats div { padding: 0 24px; font-size: 14px; color: var(--ink-soft); }
+.fin-stats div + div { border-left: 1px solid var(--line); padding-right: 0; }
+.fin-stats b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--ink); line-height: 1.1; font-variant-numeric: lining-nums; }
+.match { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 16px; }
+.match-col { display: grid; gap: 8px; }
+.match-col .label { margin-bottom: 0; }
+.chip { border: 1px solid var(--ink-muted); background: var(--surface); border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600; text-align: left; min-height: 50px; transition: border-color .15s, background .15s; }
+.chip:hover:not(:disabled) { border-color: var(--acc); }
+.chip[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.chip.matched { background: var(--ok-soft); border-color: var(--ok); color: var(--ink); }
+.chip.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.fin-done { margin-top: 24px; padding: 16px 24px; background: var(--ok-soft); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fin-done p { font-weight: 600; color: var(--ink); }
 
-  .art-label{font-size:12.5px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;}
-  .art-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
-  .art-chip{
-    padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);
-    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink-soft);
-    transition:all .12s ease;
-  }
-  .art-chip:hover{border-color:var(--accent-mid);}
-  .art-chip.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
-  .art-chip:disabled{cursor:default;}
-  .art-chip.correct-mark{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);}
-  .art-chip.wrong-mark{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through;}
+.view { display: none; }
+.view.active { display: block; }
 
-  .ms-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px;}
-  .ms-option{
-    display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;
-    padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
-    background:var(--surface);font-family:inherit;font-size:14.5px;color:var(--ink-soft);
-    cursor:pointer;transition:all .12s ease;
-  }
-  .ms-option:hover{border-color:var(--accent-mid);}
-  .ms-option.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
-  .ms-box{
-    flex-shrink:0;width:19px;height:19px;border-radius:5px;border:1.5px solid var(--line-soft);
-    background:var(--surface);margin-top:1px;display:flex;align-items:center;justify-content:center;
-    font-size:12px;font-weight:900;color:transparent;
-  }
-  .ms-option.selected .ms-box{background:var(--accent);border-color:var(--accent);color:var(--surface);}
-  .ms-option:disabled{cursor:default;}
-  .ms-option.correct-mark{border-color:var(--ok);background:var(--ok-soft);}
-  .ms-option.correct-mark .ms-box{background:var(--ok);border-color:var(--ok);color:var(--surface);}
-  .ms-option.missed-mark{border-color:var(--bad);background:var(--bad-soft);}
-  .ms-option.extra-mark{border-color:var(--bad);opacity:.7;}
-  .ms-hint{font-size:12px;color:var(--ink-muted);margin:-6px 0 12px;}
-
-  .final-card{
-    position:relative;background:var(--accent);border:1px solid var(--accent-ink);border-radius:var(--radius);
-    padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;width:100%;text-align:left;
-    font-family:inherit;color:var(--surface);margin-top:8px;transition:transform .12s ease;
-  }
-  .final-card:hover{transform:translateY(-2px);}
-  .final-card .case-num{background:rgba(255,255,255,.16);color:var(--surface);}
-  .final-card .case-title{color:var(--surface);}
-  .final-card .case-resumen{color:rgba(255,255,255,.78);}
-  .final-card .case-status{color:rgba(255,255,255,.85);}
-
-  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
-  .match-col{display:flex;flex-direction:column;gap:8px;}
-  .match-chip{
-    padding:12px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
-    background:var(--surface);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
-    text-align:center;color:var(--ink-soft);transition:all .12s ease;line-height:1.3;
-  }
-  .match-chip:hover{border-color:var(--accent-mid);}
-  .match-chip.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
-  .match-chip.matched{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);cursor:default;opacity:.8;}
-  .match-chip.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
-  .final-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--ink-muted);}
-  #final-done{display:none;text-align:center;padding:20px;background:var(--ok-soft);border-radius:var(--radius);margin-top:6px;}
-  #final-done h3{margin:0 0 6px;color:var(--ok);font-size:18px;}
-  #final-done p{margin:0;color:var(--ink-soft);font-size:14px;}
-
-  .confirm-btn{
-    width:100%;padding:14px;border-radius:var(--radius-sm);border:none;background:var(--accent);
-    color:var(--surface);font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
-  }
-  .confirm-btn:disabled{background:var(--line);color:var(--ink-muted);cursor:not-allowed;}
-  .confirm-btn:not(:disabled):hover{background:var(--accent-ink);}
-
-  .reveal{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);display:none;}
-  .verdict{
-    display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;
-    padding:5px 12px;border-radius:999px;margin-bottom:12px;
-  }
-  .verdict.ok{background:var(--ok-soft);color:var(--ok);}
-  .verdict.mixed{background:var(--bad-soft);color:var(--bad);}
-  .reasoning{
-    background:var(--surface-alt);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
-    padding:14px 16px;font-size:14.5px;color:var(--ink-soft);
-  }
-  .reasoning strong{color:var(--accent-ink);background:var(--accent-soft);padding:0 3px;border-radius:3px;}
-  .next-btn{
-    width:100%;padding:13px;border-radius:var(--radius-sm);border:1.5px solid var(--accent);background:none;
-    color:var(--accent);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px;
-  }
-  .next-btn:hover{background:var(--accent-soft);}
-
-  /* ---------- Case summary ---------- */
-  #case-summary{display:none;text-align:center;padding:32px 20px;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
-  .summary-icon{font-size:38px;margin-bottom:10px;}
-  #case-summary h2{margin:0 0 8px;font-size:24px;}
-  #case-summary p{color:var(--ink-soft);margin:0 0 20px;font-size:15px;}
-  .score-pill{
-    display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;
-    padding:8px 18px;border-radius:999px;font-size:14px;margin-bottom:22px;
-  }
-
-  footer{margin-top:40px;text-align:center;font-size:12.5px;color:var(--ink-muted);}
-
-  @media (max-width:480px){
-    .choice-row{flex-direction:column;}
-    .hero h1{font-size:24px;}
-  }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .exp { grid-template-columns: 1fr; }
+  .file { position: static; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .largo { display: none; } .corto { display: inline; }
+  .cases { grid-template-columns: 1fr; }
+  .repaso { grid-template-columns: 1fr; }
+  .arts { grid-template-columns: repeat(4, 1fr); }
+  .rail-wrap .wrap { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .rail { grid-column: 1 / -1; grid-row: 2; }
+  .file-hd, .file-bd, .q, .case { padding: 16px; }
+  .fin-hd { grid-template-columns: 1fr; }
+  .fin-stats div:first-child { padding-left: 0; }
+  .match { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 8px; }
+  .chip { padding: 8px 12px; font-size: 14px; }
+  .sum li { grid-template-columns: 24px minmax(0, 1fr); }
+  .sum li .r { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 </style>
 <!-- analitica:inicio -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4109dc30140499a83917434e31db4ca"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- analitica:fin -->
 </head>
 <body>
+
 <div class="wrap">
-
-  <div class="brand">
-    <img src="marca/logo-horizontal-oliva.svg" alt="Esplora" width="114" height="28">
-    <span class="brand-tag" style="margin-left:auto;">Herramientas didácticas</span>
-  </div>
-
-  <div class="hero">
-    <span class="hero-eyebrow">IPE 1 · Prevención de Riesgos Laborales</span>
-    <h1>Simulador de Expedientes PRL</h1>
-    <p>Cada expediente es un caso real "para entregar". Léelo, responde sí/no a cada pregunta, elige el artículo de la LPRL que respalda tu respuesta y confirma para ver el razonamiento completo.</p>
-  </div>
-
-  <div class="progress-card" id="progress-card">
-    <div class="belt-visual">
-      <svg width="72" height="44" viewBox="0 0 72 44" id="belt-svg">
-        <rect x="0" y="16" width="72" height="12" rx="3" fill="var(--belt-white)" stroke="var(--belt-white-ink)" stroke-width="1.5" id="belt-band"/>
-        <rect x="46" y="10" width="22" height="24" rx="3" fill="var(--belt-black)" id="belt-tip"/>
-        <rect x="46" y="10" width="22" height="24" rx="3" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-        <g id="belt-stripes"></g>
-      </svg>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Esplora, volver al catálogo">
+      <img src="marca/logo-horizontal-oliva.svg" alt="" width="114" height="28">
+    </a>
+    <div class="top-actions">
+      <a class="chip-btn" href="index.html" aria-label="Todas las herramientas">← <span class="largo">Todas las </span><span class="corto">H</span><span class="largo">h</span>erramientas</a>
+      <button class="chip-btn" type="button" id="btnReset">Empezar de cero</button>
     </div>
-    <div class="belt-info">
-      <div class="belt-label">Tu progreso</div>
-      <div class="belt-name" id="belt-name">Cinturón Blanco</div>
-      <div class="belt-dots" id="belt-dots"></div>
+  </header>
+</div>
+
+<!-- ═══════════ LISTA ═══════════ -->
+<div id="list-view" class="view active">
+  <main class="wrap">
+    <section class="hero" aria-labelledby="t-hero">
+      <div>
+        <p class="kicker">IPE 1 · Prevención de Riesgos Laborales</p>
+        <h1 class="title" id="t-hero">Simulador de <em>expedientes</em> de PRL</h1>
+        <p class="lead">Cada expediente es un caso «para entregar». Léelo, responde a cada pregunta, elige el artículo de la LPRL que respalda tu respuesta y confirma para ver el razonamiento completo.</p>
+        <div class="norm">
+          <span class="ley">Ley 31/1995</span>
+          <p>De Prevención de Riesgos Laborales (LPRL). Los expedientes trabajan los artículos 14 a 29: derechos y obligaciones en materia preventiva.</p>
+        </div>
+      </div>
+      <aside class="prog" aria-labelledby="t-prog">
+        <p class="label" id="t-prog">Tu progreso</p>
+        <p class="big"><span id="p-resueltos">0</span><small>de <span id="p-total">4</span> expedientes resueltos</small></p>
+        <div class="segs" id="p-segs" aria-hidden="true"></div>
+        <dl>
+          <dt>Respuestas correctas a la primera</dt><dd id="p-aciertos">Sin datos</dd>
+          <dt>Repaso de artículos</dt><dd id="p-repaso">Pendiente</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section aria-labelledby="t-exp">
+      <div class="sec-head">
+        <h2 id="t-exp">Expedientes</h2>
+        <p>Resuélvelos en el orden que quieras. El progreso se guarda en este navegador.</p>
+      </div>
+      <div class="cases" id="case-grid"></div>
+      <div class="repaso">
+        <div>
+          <p class="kicker">Repaso de artículos</p>
+          <h3>Une cada artículo con su título</h3>
+          <p id="final-status">Repasa de un vistazo qué regula cada artículo de la LPRL que aparece en los expedientes.</p>
+        </div>
+        <button class="btn-ghost" type="button" onclick="openFinal()">Abrir el repaso →</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═══════════ EXPEDIENTE ═══════════ -->
+<div id="case-view" class="view">
+  <nav class="rail-wrap" aria-label="Progreso del expediente">
+    <div class="wrap">
+      <p class="rail-now" id="rail-now"></p>
+      <div class="rail" id="rail" aria-hidden="true"></div>
+      <button class="back" type="button" onclick="backToList()">← Expedientes</button>
     </div>
-  </div>
+  </nav>
+  <main class="wrap">
+    <div class="exp">
+      <article class="file" aria-labelledby="cv-titulo">
+        <div class="file-hd">
+          <p class="kicker" id="cv-numero">Expediente</p>
+          <h2 id="cv-titulo"></h2>
+          <p id="cv-empresa"></p>
+        </div>
+        <div class="file-bd" id="cv-enunciado"></div>
+      </article>
 
-  <!-- LIST VIEW -->
-  <div id="list-view">
-    <div class="section-label">Expedientes (<span id="resolved-count">0</span>/<span id="total-count">3</span> resueltos)</div>
-    <div class="case-grid" id="case-grid"></div>
+      <section class="q" aria-labelledby="cv-qtext">
+        <p class="kicker" id="cv-qmeta">Pregunta 1 de 1</p>
+        <h3 id="cv-qtext" tabindex="-1"></h3>
 
-    <div class="section-label" style="margin-top:26px;">Ronda final</div>
-    <button class="final-card" id="final-card" onclick="openFinal()">
-      <div class="case-top">
-        <span class="case-num">Ronda final</span>
-        <span class="case-status" id="final-status">○ Pendiente</span>
-      </div>
-      <div class="case-title">Une cada artículo con su título</div>
-      <p class="case-resumen">Repasa de un vistazo qué regula cada artículo de la LPRL que has visto en los expedientes.</p>
-    </button>
-  </div>
+        <div class="bloque">
+          <p class="paso"><span class="n">1</span><span class="label">Tu respuesta</span></p>
+          <div class="yn" id="cv-choice-row">
+            <button type="button" data-val="si" aria-pressed="false" onclick="selectAnswer('si')">Sí</button>
+            <button type="button" data-val="no" aria-pressed="false" onclick="selectAnswer('no')">No</button>
+          </div>
+          <p class="ms-hint" id="cv-ms-hint" hidden>Marca todas las que consideres correctas: puede haber más de una.</p>
+          <div class="ms" id="cv-ms-list" hidden></div>
+        </div>
 
-  <!-- CASE VIEW -->
-  <div id="case-view">
-    <button class="back-btn" onclick="backToList()">← Volver a expedientes</button>
+        <div class="bloque">
+          <p class="paso"><span class="n">2</span><span class="label">Artículo de la LPRL que la respalda</span></p>
+          <div class="arts" id="cv-art-row"></div>
+        </div>
 
-    <div class="file-header">
-      <div class="file-label" id="cv-numero">Expediente</div>
-      <h2 class="file-title" id="cv-titulo"></h2>
-      <div class="file-empresa" id="cv-empresa"></div>
+        <div class="confirm-row" id="confirm-row">
+          <button class="btn-main" id="confirm-btn" type="button" disabled onclick="confirmAnswer()">Confirmar respuesta</button>
+        </div>
+
+        <div class="reveal" id="cv-reveal" hidden aria-live="polite">
+          <p class="verdict" id="cv-verdict"></p>
+          <p class="verdict-sub" id="cv-verdict-sub"></p>
+          <div class="reasoning" id="cv-reasoning"></div>
+          <div class="confirm-row">
+            <button class="btn-main" id="next-btn" type="button" onclick="nextQuestion()">Siguiente pregunta →</button>
+          </div>
+        </div>
+      </section>
     </div>
-    <div class="enunciado" id="cv-enunciado"></div>
+  </main>
+</div>
 
-    <div class="qwrap">
-      <div class="qmeta" id="cv-qmeta">Pregunta 1/1</div>
-      <p class="qtext" id="cv-qtext"></p>
-
-      <div class="choice-row" id="cv-choice-row">
-        <button class="choice-btn" data-val="si" onclick="selectAnswer('si')">SÍ</button>
-        <button class="choice-btn" data-val="no" onclick="selectAnswer('no')">NO</button>
+<!-- ═══════════ RESUMEN DEL EXPEDIENTE ═══════════ -->
+<div id="case-summary" class="view">
+  <main class="wrap">
+    <section class="sum" aria-labelledby="sum-title">
+      <p class="kicker" id="sum-num">Expediente resuelto</p>
+      <h2 id="sum-title" tabindex="-1"></h2>
+      <div class="score"><b id="sum-score"></b><span id="sum-score-txt"></span></div>
+      <ol id="sum-list"></ol>
+      <p class="nota" id="summary-text"></p>
+      <div class="acc">
+        <button class="btn-main" type="button" id="sum-next" hidden>Siguiente expediente →</button>
+        <button class="btn-ghost" type="button" onclick="backToList()">Volver a los expedientes</button>
       </div>
+    </section>
+  </main>
+</div>
 
-      <div class="ms-list" id="cv-ms-list" style="display:none;"></div>
-      <p class="ms-hint" id="cv-ms-hint" style="display:none;">Marca todas las que consideres correctas: puede haber más de una.</p>
-
-      <p class="art-label">¿Qué artículo de la LPRL respalda tu respuesta?</p>
-      <div class="art-row" id="cv-art-row"></div>
-
-      <button class="confirm-btn" id="confirm-btn" disabled onclick="confirmAnswer()">Confirmar respuesta</button>
-
-      <div class="reveal" id="cv-reveal">
-        <div class="verdict" id="cv-verdict"></div>
-        <div class="reasoning" id="cv-reasoning"></div>
-        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Siguiente pregunta →</button>
+<!-- ═══════════ REPASO DE ARTÍCULOS ═══════════ -->
+<div id="final-view" class="view">
+  <main class="wrap">
+    <section class="fin" aria-labelledby="fin-title">
+      <button class="back" type="button" onclick="backToListFromFinal()">← Expedientes</button>
+      <div class="fin-hd">
+        <div>
+          <p class="kicker" style="margin-top:16px">Repaso de artículos</p>
+          <h2 id="fin-title" tabindex="-1">Une cada artículo con su título</h2>
+          <p>Elige un artículo y después su título. Si no coinciden, vuelven a quedar libres.</p>
+        </div>
+        <div class="fin-stats" aria-live="polite">
+          <div><b><span id="final-matched-count">0</span>/<span id="final-total-count">10</span></b>parejas</div>
+          <div><b id="final-attempts">0</b>intentos</div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- FINAL ROUND: match article number to title -->
-  <div id="final-view" style="display:none;">
-    <button class="back-btn" onclick="backToListFromFinal()">← Volver a expedientes</button>
-    <div class="file-header">
-      <div class="file-label">Ronda final</div>
-      <h2 class="file-title">Une cada artículo con su título</h2>
-      <div class="file-empresa">Toca un número y después su título. Si no coinciden, vuelven a quedar libres.</div>
-    </div>
-    <div class="qwrap" style="border-radius:0 0 var(--radius) var(--radius);">
-      <div class="final-meta">
-        <span>Parejas: <strong id="final-matched-count">0</strong>/<span id="final-total-count">10</span></span>
-        <span>Intentos: <strong id="final-attempts">0</strong></span>
+      <div class="match">
+        <div class="match-col" id="final-left" role="group" aria-label="Artículos"></div>
+        <div class="match-col" id="final-right" role="group" aria-label="Títulos"></div>
       </div>
-      <div class="match-grid">
-        <div class="match-col" id="final-left"></div>
-        <div class="match-col" id="final-right"></div>
+      <div class="fin-done" id="final-done" hidden>
+        <p>Repaso completado: <span id="final-total-done">10</span> parejas en <span id="final-done-attempts"></span> intentos.</p>
+        <button class="btn-ghost" type="button" onclick="renderFinal()">Repetir el repaso</button>
       </div>
-      <div id="final-done">
-        <h3>¡Ronda final superada!</h3>
-        <p>Has emparejado los 10 artículos en <span id="final-done-attempts"></span> intentos.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- CASE SUMMARY -->
-  <div id="case-summary">
-    <div class="summary-icon">📁</div>
-    <h2>Expediente resuelto</h2>
-    <p id="summary-text"></p>
-    <div class="score-pill" id="summary-score"></div>
-    <br>
-    <button class="confirm-btn" style="width:auto;padding:12px 28px;" onclick="backToList()">Volver a expedientes</button>
-  </div>
-
-  <footer>Esplora · Itinerario Personal para la Empleabilidad</footer>
+    </section>
+  </main>
 </div>
 
 <script>
 const CASES = [
   {
     id:'felipe',
-    numero:'Expediente Nº 01',
+    numero:'Expediente 01',
     titulo:'Felipe y el arnés mal puesto',
     empresa:'Derribos SA · Peón de construcción',
     resumen:'Un peón sin información ni formación previas sufre una caída de 5 metros.',
@@ -478,7 +434,7 @@ A los tres días, Felipe sufre un grave accidente al caer de una altura de 5 met
   },
   {
     id:'matilda',
-    numero:'Expediente Nº 02',
+    numero:'Expediente 02',
     titulo:'Matilda y el arnés prestado',
     empresa:'Instalación de tejas · Vivienda de 3 plantas',
     resumen:'Un supervisor pide el EPI de una trabajadora para prestárselo a otro compañero.',
@@ -496,16 +452,16 @@ Matilda le dice que sin el arnés no seguirá realizando el trabajo y abandona s
         texto:'¿Consideras que la empresa puede sancionarla por su decisión?',
         respuesta:'no',
         articulo:'21',
-        razonamiento:'En el mismo <strong>artículo 21</strong> encontramos lo siguiente: "Los trabajadores o sus representantes no podrán sufrir perjuicio alguno derivado de la adopción de las medidas a que se refieren los apartados anteriores, a menos que hubieran obrado de mala fe o cometido negligencia grave". En este caso, entendemos que Matilda actúa correctamente, dado que incluso avisa a su supervisor antes de abandonar el puesto de trabajo.'
+        razonamiento:'En el mismo <strong>artículo 21</strong> encontramos lo siguiente: «Los trabajadores o sus representantes no podrán sufrir perjuicio alguno derivado de la adopción de las medidas a que se refieren los apartados anteriores, a menos que hubieran obrado de mala fe o cometido negligencia grave». En este caso, entendemos que Matilda actúa correctamente, dado que incluso avisa a su supervisor antes de abandonar el puesto de trabajo.'
       }
     ]
   },
   {
     id:'diego',
-    numero:'Expediente Nº 03',
+    numero:'Expediente 03',
     titulo:'Diego y el reconocimiento médico',
     empresa:'Empresa del sector químico · Auxiliar administrativo',
-    resumen:'Un reconocimiento médico "obligatorio", de pago y supervisado por el gerente.',
+    resumen:'Un reconocimiento médico «obligatorio», de pago y supervisado por el gerente.',
     enunciado:`Diego acaba de ser contratado como auxiliar administrativo en una empresa del sector químico. Antes de comenzar a trabajar, la empresa cita obligatoriamente a Diego para la realización de un reconocimiento médico. Además, se le ha indicado que el coste de dicho reconocimiento es de 200 euros, que debe abonar a la finalización del mismo.
 
 Al llegar a la clínica se encuentra con el gerente de la empresa que, junto con el personal médico encargado de realizar el reconocimiento, va a supervisar todo el proceso, incluyendo las exploraciones físicas.
@@ -536,7 +492,7 @@ Una vez concluido, el gerente le informa que le enviarán a su domicilio un info
   },
   {
     id:'sabela',
-    numero:'Expediente Nº 04',
+    numero:'Expediente 04',
     titulo:'Sabela y el turno de noche',
     empresa:'Almacén de logística · Manipulación de cargas',
     resumen:'Una trabajadora embarazada sigue en el mismo puesto sin ninguna adaptación.',
@@ -578,19 +534,14 @@ const ARTICLE_TITLES = {
   '26':'Protección de la maternidad',
   '27':'Protección de menores'
 };
-const BELTS = [
-  {name:'Cinturón Blanco', color:'var(--belt-white)', tip:'var(--belt-white)'},
-  {name:'Cinturón Azul',   color:'var(--belt-blue)',  tip:'var(--belt-blue)'},
-  {name:'Cinturón Púrpura',color:'var(--belt-purple)',tip:'var(--belt-purple)'},
-  {name:'Cinturón Marrón', color:'var(--belt-brown)', tip:'var(--belt-brown)'},
-  {name:'Cinturón Negro',  color:'var(--belt-black)', tip:'var(--belt-black)'}
-];
 
+// La clave de guardado se mantiene para no perder el progreso ya hecho
+const CLAVE = 'ipe-expedientes-prl-v1';
 let progress = {};
-try{
-  const saved = localStorage.getItem('ipe-expedientes-prl-v1');
-  if(saved) progress = JSON.parse(saved);
-}catch(e){ progress = {}; }
+try {
+  const saved = localStorage.getItem(CLAVE);
+  if (saved) progress = JSON.parse(saved);
+} catch (e) { progress = {}; }
 
 let currentCaseIdx = null;
 let currentQIdx = 0;
@@ -599,371 +550,341 @@ let currentArticulo = null;
 let currentMulti = new Set();
 let caseResults = [];
 
-function saveProgress(){
-  try{ localStorage.setItem('ipe-expedientes-prl-v1', JSON.stringify(progress)); }catch(e){}
+const $ = id => document.getElementById(id);
+function saveProgress() { try { localStorage.setItem(CLAVE, JSON.stringify(progress)); } catch (e) {} }
+function resolvedCount() { return CASES.filter(c => progress[c.id] && progress[c.id].done).length; }
+
+function show(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  $(view).classList.add('active');
+  window.scrollTo({ top: 0 });
 }
 
-function resolvedCount(){
-  return CASES.filter(c => progress[c.id] && progress[c.id].done).length;
-}
-
-function renderBelt(){
+// ---------- Portada ----------
+function renderProgress() {
   const n = resolvedCount();
-  const belt = BELTS[Math.min(n, BELTS.length-1)];
-  document.getElementById('belt-name').textContent = belt.name;
-  document.getElementById('belt-band').setAttribute('fill', belt.color);
-  document.getElementById('belt-tip').setAttribute('fill', belt.tip);
-  const dotsWrap = document.getElementById('belt-dots');
-  dotsWrap.innerHTML = '';
-  CASES.forEach((c,i) => {
-    const dot = document.createElement('span');
-    const done = progress[c.id] && progress[c.id].done;
-    dot.className = 'belt-dot' + (done ? ' on' : '');
-    if(done) dot.style.background = belt.tip;
-    dotsWrap.appendChild(dot);
-  });
-  const countSpan = document.createElement('span');
-  countSpan.className = 'belt-count';
-  countSpan.textContent = n + '/' + CASES.length + ' expedientes';
-  dotsWrap.appendChild(countSpan);
+  $('p-resueltos').textContent = n;
+  $('p-total').textContent = CASES.length;
+  const segs = $('p-segs');
+  segs.style.gridTemplateColumns = `repeat(${CASES.length}, 1fr)`;
+  segs.innerHTML = CASES.map(c => `<span class="${progress[c.id] && progress[c.id].done ? 'on' : ''}"></span>`).join('');
+  let ok = 0, tot = 0;
+  CASES.forEach(c => { const p = progress[c.id]; if (p && p.done) { ok += p.correct || 0; tot += p.total || 0; } });
+  $('p-aciertos').textContent = tot ? `${ok} de ${tot}` : 'Sin datos';
+  const fin = progress.final && progress.final.done;
+  $('p-repaso').textContent = fin ? 'Completado' : 'Pendiente';
+  $('p-repaso').className = fin ? 'ok' : '';
 }
 
-function renderList(){
-  document.getElementById('resolved-count').textContent = resolvedCount();
-  document.getElementById('total-count').textContent = CASES.length;
-  const grid = document.getElementById('case-grid');
-  grid.innerHTML = '';
-  CASES.forEach((c, idx) => {
-    const done = progress[c.id] && progress[c.id].done;
-    const card = document.createElement('button');
-    card.className = 'case-card';
-    card.onclick = () => openCase(idx);
-    card.innerHTML = `
-      ${done ? '<span class="stamp">Resuelto</span>' : ''}
-      <div class="case-top">
-        <span class="case-num">${c.numero}</span>
-        ${done ? '' : '<span class="case-status pending">○ Pendiente</span>'}
-      </div>
-      <div class="case-title">${c.titulo}</div>
-      <div class="case-empresa">${c.empresa}</div>
-      <p class="case-resumen">${c.resumen}</p>
-    `;
-    grid.appendChild(card);
-  });
+function renderList() {
+  const grid = $('case-grid');
+  grid.innerHTML = CASES.map((c, idx) => {
+    const p = progress[c.id];
+    const st = p && p.done
+      ? `<span class="st done">Resuelto · ${p.correct}/${p.total} a la primera</span>`
+      : `<span class="st">Pendiente</span>`;
+    return `<button class="case" type="button" data-i="${idx}">
+      <span class="row1"><span class="num">${c.numero}</span>${st}</span>
+      <span class="tit">${c.titulo}</span>
+      <span class="emp">${c.empresa}</span>
+      <span class="res">${c.resumen}</span>
+      <span class="go">${p && p.done ? 'Repasar el expediente' : 'Abrir el expediente'} →</span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('[data-i]').forEach(b => b.onclick = () => openCase(+b.dataset.i));
 
-  const finalDone = progress.final && progress.final.done;
-  document.getElementById('final-status').textContent = finalDone ? '✓ Superada' : '○ Pendiente';
-
-  renderBelt();
+  const fin = progress.final && progress.final.done;
+  $('final-status').textContent = fin
+    ? `Completado en ${progress.final.attempts} intentos. Puedes repetirlo cuando quieras.`
+    : 'Repasa de un vistazo qué regula cada artículo de la LPRL que aparece en los expedientes.';
+  renderProgress();
 }
 
-/* ---------- Ronda final: emparejar artículo con título ---------- */
+$('btnReset').onclick = () => {
+  if (!confirm('Se borrará el progreso guardado en este navegador: expedientes resueltos y repaso de artículos. ¿Seguir?')) return;
+  progress = {};
+  try { localStorage.removeItem(CLAVE); } catch (e) {}
+  backToList();
+};
+
+// ---------- Repaso de artículos ----------
 let finalSelectedLeft = null;
 let finalSelectedRight = null;
 let finalMatched = new Set();
 let finalAttempts = 0;
 
-function shuffleArr(arr){
-  return arr.map(v => [Math.random(), v]).sort((a,b) => a[0]-b[0]).map(v => v[1]);
-}
+function shuffleArr(arr) { return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); }
 
-function openFinal(){
-  document.getElementById('list-view').style.display = 'none';
-  document.getElementById('case-view').style.display = 'none';
-  document.getElementById('case-summary').style.display = 'none';
-  document.getElementById('final-view').style.display = 'block';
-  window.scrollTo({top:0, behavior:'smooth'});
+function openFinal() {
+  show('final-view');
   renderFinal();
+  $('fin-title').focus({ preventScroll: true });
 }
+function backToListFromFinal() { backToList(); }
 
-function backToListFromFinal(){
-  document.getElementById('final-view').style.display = 'none';
-  document.getElementById('list-view').style.display = 'block';
-  renderList();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function renderFinal(){
+function renderFinal() {
   finalSelectedLeft = null;
   finalSelectedRight = null;
   finalMatched = new Set();
   finalAttempts = 0;
-
   const ids = Object.keys(ARTICLE_TITLES);
-  document.getElementById('final-total-count').textContent = ids.length;
-  document.getElementById('final-matched-count').textContent = '0';
-  document.getElementById('final-attempts').textContent = '0';
-  document.getElementById('final-done').style.display = 'none';
+  $('final-total-count').textContent = ids.length;
+  $('final-total-done').textContent = ids.length;
+  $('final-matched-count').textContent = '0';
+  $('final-attempts').textContent = '0';
+  $('final-done').hidden = true;
 
-  const leftCol = document.getElementById('final-left');
-  const rightCol = document.getElementById('final-right');
-  leftCol.innerHTML = '';
-  rightCol.innerHTML = '';
-
-  shuffleArr(ids.slice()).forEach(id => {
+  const mk = (side, id, txt) => {
     const b = document.createElement('button');
-    b.className = 'match-chip';
+    b.className = 'chip';
     b.type = 'button';
-    b.textContent = 'Art. ' + id;
+    b.textContent = txt;
     b.dataset.id = id;
-    b.onclick = () => selectFinal('left', id, b);
-    leftCol.appendChild(b);
-  });
-
-  shuffleArr(ids.slice()).forEach(id => {
-    const b = document.createElement('button');
-    b.className = 'match-chip';
-    b.type = 'button';
-    b.textContent = ARTICLE_TITLES[id];
-    b.dataset.id = id;
-    b.onclick = () => selectFinal('right', id, b);
-    rightCol.appendChild(b);
-  });
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => selectFinal(side, id, b);
+    return b;
+  };
+  const L = $('final-left'), R = $('final-right');
+  L.innerHTML = '<p class="label">Artículo</p>';
+  R.innerHTML = '<p class="label">Título</p>';
+  shuffleArr(ids.slice()).forEach(id => L.appendChild(mk('left', id, 'Art. ' + id)));
+  shuffleArr(ids.slice()).forEach(id => R.appendChild(mk('right', id, ARTICLE_TITLES[id])));
 }
 
-function selectFinal(side, id, el){
-  if(el.classList.contains('matched')) return;
-  if(side === 'left'){
-    document.querySelectorAll('#final-left .match-chip').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    finalSelectedLeft = {id, el};
-  } else {
-    document.querySelectorAll('#final-right .match-chip').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    finalSelectedRight = {id, el};
-  }
-  if(finalSelectedLeft && finalSelectedRight){
-    attemptFinalMatch();
-  }
+function selectFinal(side, id, el) {
+  if (el.classList.contains('matched')) return;
+  const col = side === 'left' ? '#final-left' : '#final-right';
+  document.querySelectorAll(col + ' .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  el.setAttribute('aria-pressed', 'true');
+  if (side === 'left') finalSelectedLeft = { id, el }; else finalSelectedRight = { id, el };
+  if (finalSelectedLeft && finalSelectedRight) attemptFinalMatch();
 }
 
-function attemptFinalMatch(){
+function attemptFinalMatch() {
   finalAttempts++;
-  document.getElementById('final-attempts').textContent = finalAttempts;
-  const L = finalSelectedLeft;
-  const R = finalSelectedRight;
-
-  if(L.id === R.id){
-    L.el.classList.remove('selected');
-    R.el.classList.remove('selected');
-    L.el.classList.add('matched');
-    R.el.classList.add('matched');
+  $('final-attempts').textContent = finalAttempts;
+  const L = finalSelectedLeft, R = finalSelectedRight;
+  finalSelectedLeft = null;
+  finalSelectedRight = null;
+  if (L.id === R.id) {
+    [L.el, R.el].forEach(e => { e.setAttribute('aria-pressed', 'false'); e.classList.add('matched'); e.disabled = true; });
     finalMatched.add(L.id);
-    finalSelectedLeft = null;
-    finalSelectedRight = null;
-    document.getElementById('final-matched-count').textContent = finalMatched.size;
-    if(finalMatched.size === Object.keys(ARTICLE_TITLES).length){
-      finishFinal();
-    }
+    $('final-matched-count').textContent = finalMatched.size;
+    if (finalMatched.size === Object.keys(ARTICLE_TITLES).length) finishFinal();
   } else {
-    L.el.classList.add('wrong');
-    R.el.classList.add('wrong');
-    setTimeout(() => {
-      L.el.classList.remove('selected','wrong');
-      R.el.classList.remove('selected','wrong');
-    }, 450);
-    finalSelectedLeft = null;
-    finalSelectedRight = null;
+    [L.el, R.el].forEach(e => e.classList.add('wrong'));
+    setTimeout(() => [L.el, R.el].forEach(e => { e.classList.remove('wrong'); e.setAttribute('aria-pressed', 'false'); }), 450);
   }
 }
 
-function finishFinal(){
-  progress.final = { done:true, attempts: finalAttempts };
+function finishFinal() {
+  progress.final = { done: true, attempts: finalAttempts };
   saveProgress();
-  document.getElementById('final-done-attempts').textContent = finalAttempts;
-  document.getElementById('final-done').style.display = 'block';
+  $('final-done-attempts').textContent = finalAttempts;
+  $('final-done').hidden = false;
 }
 
-function openCase(idx){
+// ---------- Expediente ----------
+function openCase(idx) {
   currentCaseIdx = idx;
   currentQIdx = 0;
   caseResults = [];
-  document.getElementById('list-view').style.display = 'none';
-  document.getElementById('case-summary').style.display = 'none';
-  document.getElementById('case-view').style.display = 'block';
-  window.scrollTo({top:0, behavior:'smooth'});
+  show('case-view');
   renderQuestion();
 }
 
-function backToList(){
-  document.getElementById('case-view').style.display = 'none';
-  document.getElementById('case-summary').style.display = 'none';
-  document.getElementById('list-view').style.display = 'block';
+function backToList() {
+  show('list-view');
   renderList();
-  window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function renderQuestion(){
+function renderRail() {
+  const c = CASES[currentCaseIdx];
+  $('rail-now').innerHTML = `${c.numero} · <b>Pregunta ${currentQIdx + 1} de ${c.preguntas.length}</b>`;
+  const rail = $('rail');
+  rail.style.gridTemplateColumns = `repeat(${c.preguntas.length}, 1fr)`;
+  rail.innerHTML = c.preguntas.map((_, i) => `<span class="${i < currentQIdx ? 'done' : i === currentQIdx ? 'on' : ''}"></span>`).join('');
+}
+
+function renderQuestion() {
   const c = CASES[currentCaseIdx];
   const q = c.preguntas[currentQIdx];
   const isMulti = q.type === 'multiselect';
   currentAnswer = null;
   currentArticulo = null;
   currentMulti = new Set();
+  renderRail();
 
-  document.getElementById('cv-numero').textContent = c.numero;
-  document.getElementById('cv-titulo').textContent = c.titulo;
-  document.getElementById('cv-empresa').textContent = c.empresa;
-  document.getElementById('cv-enunciado').textContent = c.enunciado;
-  document.getElementById('cv-qmeta').textContent = `Pregunta ${currentQIdx+1}/${c.preguntas.length}`;
-  document.getElementById('cv-qtext').textContent = q.texto;
+  $('cv-numero').textContent = c.numero;
+  $('cv-titulo').textContent = c.titulo;
+  $('cv-empresa').textContent = c.empresa;
+  $('cv-enunciado').textContent = c.enunciado;
+  $('cv-qmeta').textContent = `Pregunta ${currentQIdx + 1} de ${c.preguntas.length}`;
+  $('cv-qtext').textContent = q.texto;
 
-  document.getElementById('cv-choice-row').style.display = isMulti ? 'none' : 'flex';
-  document.getElementById('cv-ms-list').style.display = isMulti ? 'flex' : 'none';
-  document.getElementById('cv-ms-hint').style.display = isMulti ? 'block' : 'none';
+  $('cv-choice-row').hidden = isMulti;
+  $('cv-ms-list').hidden = !isMulti;
+  $('cv-ms-hint').hidden = !isMulti;
 
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.classList.remove('selected');
+  document.querySelectorAll('#cv-choice-row button').forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    b.classList.remove('correct');
     b.disabled = false;
   });
 
-  const msList = document.getElementById('cv-ms-list');
+  const msList = $('cv-ms-list');
   msList.innerHTML = '';
-  if(isMulti){
+  if (isMulti) {
     q.opciones.forEach(op => {
       const row = document.createElement('button');
-      row.className = 'ms-option';
       row.type = 'button';
-      row.innerHTML = `<span class="ms-box">✓</span><span>${op.texto}</span>`;
+      row.setAttribute('aria-pressed', 'false');
+      row.innerHTML = `<span class="box" aria-hidden="true">✓</span><span>${op.texto}</span>`;
       row.onclick = () => toggleMulti(op.id, row);
       row.dataset.optId = op.id;
       msList.appendChild(row);
     });
   }
 
-  const artRow = document.getElementById('cv-art-row');
+  const artRow = $('cv-art-row');
   artRow.innerHTML = '';
   ARTICULOS.forEach(a => {
     const chip = document.createElement('button');
-    chip.className = 'art-chip';
+    chip.type = 'button';
     chip.textContent = 'Art. ' + a;
-    chip.disabled = false;
+    chip.dataset.art = a;
+    chip.setAttribute('aria-pressed', 'false');
     chip.onclick = () => selectArticulo(a, chip);
     artRow.appendChild(chip);
   });
 
-  document.getElementById('confirm-btn').disabled = true;
-  document.getElementById('confirm-btn').style.display = 'block';
-  document.getElementById('cv-reveal').style.display = 'none';
+  $('confirm-btn').disabled = true;
+  $('confirm-row').hidden = false;
+  $('cv-reveal').hidden = true;
 }
 
-function selectAnswer(val){
+function selectAnswer(val) {
   currentAnswer = val;
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.classList.toggle('selected', b.dataset.val === val);
-  });
+  document.querySelectorAll('#cv-choice-row button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
   updateConfirmState();
 }
 
-function toggleMulti(id, rowEl){
-  if(currentMulti.has(id)) currentMulti.delete(id);
-  else currentMulti.add(id);
-  rowEl.classList.toggle('selected', currentMulti.has(id));
+function toggleMulti(id, rowEl) {
+  if (currentMulti.has(id)) currentMulti.delete(id); else currentMulti.add(id);
+  rowEl.setAttribute('aria-pressed', String(currentMulti.has(id)));
   updateConfirmState();
 }
 
-function selectArticulo(a, chipEl){
+function selectArticulo(a, chipEl) {
   currentArticulo = a;
-  document.querySelectorAll('.art-chip').forEach(c => c.classList.remove('selected'));
-  chipEl.classList.add('selected');
+  document.querySelectorAll('#cv-art-row button').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  chipEl.setAttribute('aria-pressed', 'true');
   updateConfirmState();
 }
 
-function updateConfirmState(){
-  const c = CASES[currentCaseIdx];
-  const q = c.preguntas[currentQIdx];
-  const isMulti = q.type === 'multiselect';
-  const answerReady = isMulti ? currentMulti.size > 0 : !!currentAnswer;
-  document.getElementById('confirm-btn').disabled = !(answerReady && currentArticulo);
+function updateConfirmState() {
+  const q = CASES[currentCaseIdx].preguntas[currentQIdx];
+  const answerReady = q.type === 'multiselect' ? currentMulti.size > 0 : !!currentAnswer;
+  $('confirm-btn').disabled = !(answerReady && currentArticulo);
 }
 
-function confirmAnswer(){
+function confirmAnswer() {
   const c = CASES[currentCaseIdx];
   const q = c.preguntas[currentQIdx];
   const isMulti = q.type === 'multiselect';
   const articuloOk = currentArticulo === q.articulo;
   let answerOk;
 
-  if(isMulti){
+  if (isMulti) {
     const selected = Array.from(currentMulti).sort();
     const correct = [...q.correctas].sort();
-    answerOk = selected.length === correct.length && selected.every((v,i) => v === correct[i]);
-
-    document.querySelectorAll('.ms-option').forEach(row => {
+    answerOk = selected.length === correct.length && selected.every((v, i) => v === correct[i]);
+    document.querySelectorAll('#cv-ms-list button').forEach(row => {
       row.disabled = true;
       const id = row.dataset.optId;
       const wasSelected = currentMulti.has(id);
       const isCorrect = q.correctas.includes(id);
-      if(isCorrect) row.classList.add('correct-mark');
-      else if(wasSelected) row.classList.add('extra-mark');
-      if(isCorrect && !wasSelected) row.classList.add('missed-mark');
+      row.setAttribute('aria-pressed', 'false');
+      let nota = '';
+      if (isCorrect && wasSelected) { row.classList.add('correct'); nota = '<span class="nota ok">Incumplimiento: bien marcado</span>'; }
+      if (isCorrect && !wasSelected) { row.classList.add('correct', 'missed'); nota = '<span class="nota ko">Incumplimiento: faltó marcarlo</span>'; }
+      if (!isCorrect && wasSelected) { row.classList.add('extra'); nota = '<span class="nota ko">No es un incumplimiento</span>'; }
+      if (!isCorrect && !wasSelected) nota = '<span class="nota ok">No es un incumplimiento: bien sin marcar</span>';
+      row.lastElementChild.insertAdjacentHTML('beforeend', nota);
     });
   } else {
     answerOk = currentAnswer === q.respuesta;
-    document.querySelectorAll('.choice-btn').forEach(b => {
+    document.querySelectorAll('#cv-choice-row button').forEach(b => {
       b.disabled = true;
-      if(b.dataset.val === q.respuesta) b.classList.add('selected');
-      else b.classList.remove('selected');
+      b.setAttribute('aria-pressed', 'false');
+      if (b.dataset.val === q.respuesta) b.classList.add('correct');
     });
   }
 
   const allOk = answerOk && articuloOk;
   caseResults.push(allOk);
 
-  document.querySelectorAll('.art-chip').forEach(chip => {
+  document.querySelectorAll('#cv-art-row button').forEach(chip => {
     chip.disabled = true;
-    const label = chip.textContent.replace('Art. ','');
-    if(label === q.articulo) chip.classList.add('correct-mark');
-    else if(label === currentArticulo) chip.classList.add('wrong-mark');
+    chip.setAttribute('aria-pressed', 'false');
+    if (chip.dataset.art === q.articulo) chip.classList.add('correct');
+    else if (chip.dataset.art === currentArticulo) chip.classList.add('wrong');
   });
 
-  const verdict = document.getElementById('cv-verdict');
-  if(allOk){
-    verdict.className = 'verdict ok';
-    verdict.textContent = '✓ Correcto';
-  } else {
-    verdict.className = 'verdict mixed';
-    verdict.textContent = '✎ Revisa el razonamiento';
-  }
+  const verdict = $('cv-verdict');
+  verdict.className = 'verdict ' + (allOk ? 'ok' : 'mixed');
+  verdict.textContent = allOk ? 'Correcto' : 'Revisa el razonamiento';
+  const partes = [];
+  partes.push(answerOk ? 'Respuesta correcta' : 'Respuesta incorrecta');
+  partes.push(articuloOk ? 'artículo correcto' : `el artículo era el ${q.articulo}`);
+  $('cv-verdict-sub').textContent = partes.join(' · ') + '.';
 
-  document.getElementById('cv-reasoning').innerHTML = q.razonamiento;
-  document.getElementById('cv-reveal').style.display = 'block';
-  document.getElementById('confirm-btn').style.display = 'none';
+  $('cv-reasoning').innerHTML = q.razonamiento;
+  $('cv-reveal').hidden = false;
+  $('confirm-row').hidden = true;
 
   const isLast = currentQIdx === c.preguntas.length - 1;
-  document.getElementById('next-btn').textContent = isLast ? 'Ver resumen del expediente →' : 'Siguiente pregunta →';
+  $('next-btn').textContent = isLast ? 'Cerrar el expediente →' : 'Siguiente pregunta →';
+  $('cv-reveal').scrollIntoView({ block: 'nearest' });
 }
 
-function nextQuestion(){
+function nextQuestion() {
   const c = CASES[currentCaseIdx];
-  if(currentQIdx < c.preguntas.length - 1){
+  if (currentQIdx < c.preguntas.length - 1) {
     currentQIdx++;
     renderQuestion();
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({ top: 0 });
+    $('cv-qtext').focus({ preventScroll: true });
   } else {
     finishCase();
   }
 }
 
-function finishCase(){
+function finishCase() {
   const c = CASES[currentCaseIdx];
   const correct = caseResults.filter(Boolean).length;
   const total = caseResults.length;
-
-  progress[c.id] = { done:true, correct, total };
+  progress[c.id] = { done: true, correct, total };
   saveProgress();
-  renderBelt();
 
-  document.getElementById('case-view').style.display = 'none';
-  document.getElementById('case-summary').style.display = 'block';
-  document.getElementById('summary-text').textContent = `Has cerrado "${c.titulo}". Puedes volver a repasar el razonamiento cuando quieras.`;
-  document.getElementById('summary-score').textContent = `${correct}/${total} respuestas correctas a la primera`;
+  show('case-summary');
+  $('sum-num').textContent = c.numero + ' · resuelto';
+  $('sum-title').textContent = c.titulo;
+  $('sum-score').textContent = `${correct}/${total}`;
+  $('sum-score-txt').textContent = 'respuestas correctas a la primera (respuesta y artículo)';
+  $('sum-list').innerHTML = c.preguntas.map((q, i) =>
+    `<li><span>${q.texto}</span><span class="r ${caseResults[i] ? 'ok' : 'ko'}">${caseResults[i] ? 'Correcta' : 'A revisar'}</span></li>`).join('');
 
   const n = resolvedCount();
-  if(n === CASES.length){
-    document.getElementById('summary-text').textContent += ' Has resuelto todos los expedientes: ¡Cinturón Negro conseguido!';
-  }
-  window.scrollTo({top:0, behavior:'smooth'});
+  $('summary-text').textContent = n === CASES.length
+    ? `Has resuelto los ${CASES.length} expedientes. Cierra con el repaso de artículos.`
+    : `Llevas ${n} de ${CASES.length} expedientes resueltos.`;
+
+  const nextIdx = CASES.findIndex(x => !(progress[x.id] && progress[x.id].done));
+  const btn = $('sum-next');
+  btn.hidden = nextIdx === -1;
+  btn.onclick = () => openCase(nextIdx);
+  $('sum-title').focus({ preventScroll: true });
 }
 
 renderList();
