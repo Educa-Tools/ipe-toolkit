@@ -724,7 +724,7 @@
   /* ---------- Informe ---------- */
   $('#nombre').value = state.nombre;
   $('#nombre').addEventListener('input', function () { state.nombre = this.value; save(true); });
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     var h = '<div class="ph"><div><h1>Matriz de evaluación de riesgos</h1><div style="font-size:10.5pt;color:#4A463F">Una noche en el Palacio de Noa · método general del INSST</div></div><div class="meta">' + esc(state.nombre || 'Sin nombre') + '<br>' + hoy + '</div></div>';
     h += '<h2>Mis fichas</h2><table><tr><th>Situación</th><th>Mi casilla</th><th>Propuesta</th><th>Justificación o medida</th></tr>';
@@ -742,8 +742,10 @@
     var pts = hechas.reduce(function (a, f) { var v = state.f[f[0]], d = dist([v.p, v.s], [f[4], f[5]]); return a + (d === 0 ? 1 : d === 1 ? .5 : 0); }, 0);
     h += '<p class="foot">Fichas comprobadas: ' + hechas.length + ' de ' + FICHAS.length + ' · Acuerdo con la técnica: ' + (hechas.length ? Math.round(pts / hechas.length * 100) : 0) + ' % · Test: ' + ok + ' de ' + QZ.length + ' · Caso inventado para clase · Esplora · esplora.es/matriz-riesgos.html</p>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Guardar y cargar archivo ---------- */
   $('#btnExp').addEventListener('click', function () {

@@ -1461,7 +1461,7 @@
   }
 
   /* ---------- Informe ---------- */
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), c = state.cierre, e = state.emp;
     var ans = function (v) { return v.trim() ? esc(v) : '<i>(sin responder)</i>'; };
     /* el mapa aprovecha el hueco de la primera hoja: más alto cuanto más cortas sean las respuestas */
@@ -1481,8 +1481,10 @@
     if (e.publico.trim() || e.dif.trim()) h += '<div class="pq" style="--c:#6B7028"><b>Mi empresa: público y diferencia hoy</b><div class="ans">' + ans(e.publico) + '<br>' + ans(e.dif) + '</div></div>';
     h += '<table>' + compareTable(true) + '</table>' + foot(2) + '</section>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Guardar y cargar archivo ---------- */
   function contexto() {

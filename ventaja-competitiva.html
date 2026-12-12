@@ -1337,7 +1337,7 @@
   }
 
   /* ---------- Informe ---------- */
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), v = state.via, p = state.prueba;
     var D = diagnostico(state.reparto.fichas, state.reparto.ambito), k = v.elegida, R = resistencia();
     var ans = function (x) { return x.trim() ? esc(x) : '<span class="nr">Sin responder</span>'; };
@@ -1361,8 +1361,10 @@
     if (state.proy.cliente.trim() || state.proy.hueco.trim()) h += '<h2>De dónde parto</h2><div class="qa2"><span class="lbl">Mi cliente</span><p>' + ans(state.proy.cliente) + '</p></div><div class="qa2"><span class="lbl">El hueco que vi</span><p>' + ans(state.proy.hueco) + '</p></div>';
     h += foot + '</section>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Guardar y cargar archivo ---------- */
   function contexto() {

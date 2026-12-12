@@ -2625,7 +2625,10 @@
       (H.pagosAntesDeAbrir.length ? tabla(['Concepto', 'Importe estimado'], H.pagosAntesDeAbrir.map(function (x) { return fila(esc(x.concepto), x.importe == null ? '<span class="nr">Sin estimar</span>' : eur(x.importe)); }).concat([fila('<b>Total estimado</b>', '<b>' + eur(H.totalPagosEstimado) + '</b>')])) : '<p class="nr">Sin pagos anotados.</p>') +
       FOOT + '</section>';
   }
-  function imprimir(html) { $('#printSheet').innerHTML = html; window.print(); }
+  // Cada botón rellena su hoja; con Ctrl+P o el menú del navegador sale el informe completo
+  var porBoton = false;
+  function imprimir(html) { $('#printSheet').innerHTML = html; porBoton = true; window.print(); porBoton = false; }
+  window.addEventListener('beforeprint', function () { if (!porBoton) $('#printSheet').innerHTML = informeHTML(); });
   $('#btnPrint').addEventListener('click', function () { imprimir(informeHTML()); });
   $('#btnHoja').addEventListener('click', function () { imprimir(hojaHTML()); });
 

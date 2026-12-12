@@ -879,7 +879,7 @@
   $('#cNombre').addEventListener('input', function () { caso().nombre = this.value; save(true); });
   $('#cProp').addEventListener('input', function () { caso().prop = this.value; save(true); });
 
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var cs = caso(), hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     var h = '<h1>Caso práctico: el Palacio de Noa</h1><p class="meta">Guía del ruido · RD 286/2006 · ' + esc(cs.nombre || 'Sin nombre') + ' · ' + hoy + '</p>';
     h += '<table><tr><th>Día</th><th>Continuo</th><th>Picos</th></tr>' + DIAS.map(function (d) { return '<tr><td>' + esc(d[0]) + '</td><td>' + d[1] + ' dB(A)</td><td>' + (d[2] ? d[2] + ' dB(C)' : '—') + '</td></tr>'; }).join('') + '</table>';
@@ -887,8 +887,10 @@
     h += DIAS.map(function (d, i) { var r = cs.dias[i] || {}; return '<div class="pday"><b>' + esc(d[0]) + ': ' + (r.lvl != null ? esc(r.lvl === 0 ? LV[0] : LV[r.lvl] + ' superado') : '(sin responder)') + '</b><div class="ans">' + esc(r.med || '(sin responder)') + '</div></div>'; }).join('');
     h += '<h2>3 · Propuesta de prevención</h2><div class="pday"><div class="ans">' + esc(cs.prop || '(sin responder)') + '</div></div>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Empezar de cero ---------- */
   $('#btnReset').addEventListener('click', function () {

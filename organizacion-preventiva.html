@@ -1185,7 +1185,7 @@
   $('#incSim').addEventListener('change', function () { state.incSim = this.checked; save(true); });
 
   /* ---------- Informe ---------- */
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var cs = state.caso, hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     var h = '<div class="ph"><div><h1>Organización de la prevención</h1><div style="font-size:10.5pt;color:#4A463F">Casos prácticos · RD 39/1997 (RSP) y Ley 31/1995 (LPRL)</div></div><div class="meta">' + esc(cs.nombre || 'Sin nombre') + '<br>' + hoy + '</div></div>';
     CASES.forEach(function (c, i) {
@@ -1201,8 +1201,10 @@
     var tq = QZ.filter(function (q) { return +state.q[q[0]] === q[3]; }).length, ta = GAME.filter(function (g) { return state.anx[g[0]] != null && +state.anx[g[0]] === g[2]; }).length;
     h += '<p class="foot">Test: ' + tq + ' de ' + QZ.length + ' · Anexo I: ' + ta + ' de ' + GAME.length + ' · Esplora · esplora.es/organizacion-preventiva.html</p>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Guardar y cargar archivo ---------- */
   $('#btnExp').addEventListener('click', function () {

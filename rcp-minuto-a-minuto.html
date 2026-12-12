@@ -862,7 +862,7 @@
   /* ---------- Informe ---------- */
   $('#nombre').value = state.nombre;
   $('#nombre').addEventListener('input', function () { state.nombre = this.value; save(true); });
-  $('#btnPrint').addEventListener('click', function () {
+  function construirInforme() {
     var hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     var s = state.st, c = state.call;
     var h = '<div class="ph"><div><h1>Una parada cardiaca, minuto a minuto</h1><div style="font-size:10.5pt;color:#4A463F">Soporte vital básico · ERC 2025 · LPRL art. 20</div></div><div class="meta">' + esc(state.nombre || 'Sin nombre') + '<br>' + hoy + '</div></div>';
@@ -876,8 +876,10 @@
     var sOk = SITS.filter(function (x, i) { return state.sit[i] === x[1]; }).length;
     h += '<p class="foot">Situaciones: ' + sOk + ' de ' + SITS.length + ' · Test: ' + ok + ' de ' + QZ.length + ' · Caso inventado para clase. No sustituye a un curso práctico de soporte vital básico · Esplora · esplora.es/rcp-minuto-a-minuto.html</p>';
     $('#printSheet').innerHTML = h;
-    window.print();
-  });
+  }
+  // Ctrl+P o el menú del navegador también imprimen el informe completo
+  window.addEventListener('beforeprint', construirInforme);
+  $('#btnPrint').addEventListener('click', function () { construirInforme(); window.print(); });
 
   /* ---------- Guardar y cargar archivo ---------- */
   $('#btnExp').addEventListener('click', function () {
