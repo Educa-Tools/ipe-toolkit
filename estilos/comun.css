@@ -66,7 +66,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .mega-cam h2 a{display:grid;gap:4px}
 .mega-ipe{font:600 32px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
 .mega-cam-2 .mega-ipe{color:var(--ink)}
-.mega-nom{font-size:18px;line-height:1.25}
+.mega-nom{font-size:18px;line-height:1.25;letter-spacing:0}
 @media (hover:hover) and (pointer:fine){.mega-cam h2 a:hover .mega-nom{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}}
 .mega-cam .ley{padding:8px 12px 0;margin-bottom:12px}
 .mega-cam ul{align-content:start}
