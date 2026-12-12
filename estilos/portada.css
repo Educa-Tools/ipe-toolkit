@@ -9,7 +9,10 @@
 .hero .logotipo{display:block;width:min(400px,80%);height:auto}
 .hero .logotipo.oscuro{display:none}
 .hero .titular{display:block;margin-top:28px;font-size:clamp(26px,2.7vw,36px);line-height:1.12;letter-spacing:-.02em;max-width:20ch}
-.hero .titular em{font-style:italic;font-weight:500;color:var(--accent)}
+.hero .titular{font-weight:400}
+/* Destacado: subrayador lima y la palabra en negro verdoso, en negrita (marca/kit/COLORES.txt) */
+.hero .titular em{font-style:normal;font-weight:700;color:#4B4F1D;padding:0 .1em;margin:0 -.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(to top,transparent .06em,#C5CD78 .06em,#C5CD78 .46em,transparent .46em)}
+@media (prefers-color-scheme:dark){:root.tema-auto .hero .titular em{color:#C5CD78;background:linear-gradient(to top,transparent .06em,#4B4F1D .06em,#4B4F1D .46em,transparent .46em)}}
 .hero .lede{margin-top:24px;font-size:19px;line-height:1.55;color:var(--ink-soft);max-width:46ch}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .nota{margin-top:16px;font-size:15px;color:var(--ink-soft)}

@@ -20,7 +20,11 @@ La web usa estos mismos colores con una unidad de diferencia en el código
 
 2. TONOS DE APOYO QUE YA USA LA WEB (portada, 404 y herramientas)
 ------------------------------------------------------------------
-lima         #C5CD78   detalles sobre fondo oscuro (barras, pie, puntos)
+lima         #C5CD78   detalles sobre fondo oscuro (barras, pie, puntos);
+                       franja del subrayador en los títulos (en prueba, dic-2026)
+negro-verdoso #4B4F1D  palabra destacada sobre la franja lima (5,1:1 sobre lima,
+                       8,3:1 sobre crema); es también el color de la Ficha inicial
+                       de la idea (sección 4). En prueba, dic-2026
 tinta-suave  #4A463F   texto secundario
 tinta-tenue  #8B847A   texto de ayuda, solo en tamaños grandes o no esenciales
                        (no llega al contraste AA para texto pequeño sobre crema)
