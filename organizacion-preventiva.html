@@ -72,6 +72,8 @@
   b, strong { font-weight: 650; }
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  /* El título del paso recibe el foco al cambiar de paso: es un destino, no un control */
+  h2[tabindex="-1"]:focus { outline: none; }
   .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -100,9 +102,9 @@
   .scene .node { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop .55s var(--ease) forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-  .facts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-  .fact { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-pill); padding: 5px 12px; color: var(--ink-soft); }
-  .fact b { color: var(--acc-deep); }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
+  .facts span { white-space: nowrap; }
+  .facts b { color: var(--acc-deep); font-variant-numeric: tabular-nums; }
   .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .toc button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; transition: border-color .2s, transform .2s; }
   .toc button:hover { border-color: var(--acc); transform: translateY(-2px); }
@@ -276,10 +278,16 @@
   .presets button { border: 1px solid var(--line); background: var(--surface-alt); border-radius: var(--radius-pill); padding: 5px 11px; font-size: 13px; font-weight: 600; }
   .presets button:hover { border-color: var(--acc); }
   .ruler svg { display: block; width: 100%; height: auto; }
+  .tramos { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 14px; color: var(--ink-soft); }
+  .tramos li { display: contents; }
+  .tramos b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .verdict { border: var(--frame); border-radius: 18px; padding: 16px 18px; background: var(--acc); color: #fff; }
   .verdict .vk { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E8EDC4; }
   .verdict .vt { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-top: 2px; }
   .verdict .vs { font-size: 15px; margin-top: 6px; color: #FBFCEF; }
+  /* En pantallas estrechas, el veredicto corto acompaña al formulario y se suelta al acabar este */
+  .veredicto-mini { display: none; margin: -4px -4px 0; padding: 10px 14px; border-radius: 12px; background: var(--acc); color: #fff; font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.25; box-shadow: 0 0 0 8px var(--surface); }
+  .veredicto-mini span { display: block; font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: #E8EDC4; }
   .res { display: flex; flex-direction: column; gap: 8px; }
   .rr { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; animation: enter .35s var(--ease) both; }
   .rr .mi { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-alt); display: grid; place-items: center; color: var(--ink-soft); }
@@ -310,6 +318,7 @@
   .rung .h { font-family: var(--font-display); font-size: 42px; font-weight: 700; color: var(--acc); line-height: 1; font-variant-numeric: tabular-nums; }
   .rung .h small { font-size: 19px; margin-left: 3px; }
   .rung .tag { align-self: flex-start; }
+  .rung .art { margin-top: auto; align-self: flex-start; }
   .rung h3 { font-size: 21px; }
   .rung p { font-size: 14px; color: var(--ink-soft); }
   .rung.r1 { min-height: 360px; }
@@ -382,14 +391,12 @@
   @media (max-width: 860px), (pointer: coarse) {
     .chip-btn, .btn-ghost, .btn-main, .presets button, .seg span, .opt, .step-chip { min-height: 44px; }
     .seg span, .opts.row .opt { min-width: 44px; justify-content: center; }
+    details.hint-box summary { padding: 12px 0; }
+    .numrow input[type=number], .field input, .brand { min-height: 44px; }
   }
   /* Simulador en pantallas estrechas: el veredicto va arriba y se queda a la vista mientras se cambian los datos */
   @media (max-width: 920px) {
-    .sim .stack { display: contents; }
-    .sim .verdict { order: -2; position: sticky; top: var(--alto-pasos, 64px); z-index: 10; padding: 12px 16px; }
-    .sim .sim-form { order: -1; }
-    .verdict .vt { font-size: 20px; }
-    .verdict .vs { font-size: 14px; }
+    .veredicto-mini { display: block; position: sticky; top: var(--alto-pasos, 64px); z-index: 10; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -469,12 +476,7 @@
         <h1 class="title" id="t0">¿Quién hace la <em>prevención</em>?</h1>
         <p class="lead">Toda empresa con personas trabajando tiene que organizar la prevención de riesgos. La ley le da <b>cinco maneras de hacerlo</b>, y cuál le corresponde depende de su <b>tamaño</b>, de si su actividad es <b>peligrosa</b> y de quién se encarga.</p>
         <div class="norm"><span class="rd">RD 39/1997</span><p>Reglamento de los Servicios de Prevención (<abbr title="Reglamento de los Servicios de Prevención">RSP</abbr>), artículos 10 a 22 y Anexo I, junto con los artículos 30 a 32 de la Ley 31/1995 (<abbr title="Ley de Prevención de Riesgos Laborales">LPRL</abbr>).</p></div>
-        <div class="facts">
-          <span class="fact"><b>5</b> modalidades</span>
-          <span class="fact"><b>12</b> actividades del Anexo I</span>
-          <span class="fact"><b>1</b> simulador</span>
-          <span class="fact"><b>3</b> casos para entregar</span>
-        </div>
+        <p class="facts"><span><b>5</b> modalidades</span><span><b>12</b> actividades del Anexo&nbsp;I</span><span><b>1</b> simulador</span><span><b>3</b> casos para entregar</span></p>
       </div>
       <div class="scene" aria-hidden="true">
         <svg viewBox="0 0 360 300">
@@ -593,6 +595,7 @@
     </div>
     <div class="sim">
       <form class="sim-form panel" id="simForm" onsubmit="return false">
+        <div class="veredicto-mini" id="verdictMini" aria-hidden="true"></div>
         <div>
           <span class="flab">Prueba con un ejemplo</span>
           <div class="presets" id="presets"></div>
@@ -636,7 +639,14 @@
         <div class="panel ruler" style="padding:12px 16px 8px">
           <span class="flab" style="margin-bottom:2px">Dónde cae la plantilla respecto a los umbrales del RSP</span>
           <svg viewBox="0 0 640 86" id="ruler" role="img" aria-label="Regla de umbrales de plantilla"></svg>
-          <p class="hint" style="margin:4px 0 4px">Hasta 10: el empresario puede asumirla. <b>1 centro</b>: hasta 25 si hay un único centro. <b>≤ 50</b>: sin Anexo I, notificación en vez de auditoría. <b>Anexo I</b>: de 250 a 500, SPP obligatorio si hay Anexo I. <b>SPP</b>: más de 500, siempre.</p>
+          <ul class="tramos">
+            <li><b>1 a 10</b><span>El empresario puede asumir la prevención.</span></li>
+            <li><b>10 a 25</b><span>También puede asumirla si hay un único centro.</span></li>
+            <li><b>Hasta 50</b><span>Sin Anexo I, basta la notificación en vez de la auditoría.</span></li>
+            <li><b>50 a 250</b><span>Trabajadores designados o servicio ajeno.</span></li>
+            <li><b>250 a 500</b><span>Servicio propio obligatorio si hay Anexo I.</span></li>
+            <li><b>Más de 500</b><span>Servicio propio, siempre.</span></li>
+          </ul>
         </div>
         <div class="legend">
           <span><i style="background:var(--must)"></i>Obligatoria</span>
@@ -1082,6 +1092,7 @@
   function evaluate() {
     var a = analyze(state.sim);
     $('#verdict').innerHTML = '<span class="vk">' + esc(a.v.k) + '</span><div class="vt">' + esc(a.v.t) + '</div><p class="vs">' + esc(a.v.s) + '</p>';
+    $('#verdictMini').innerHTML = '<span>Veredicto</span>' + esc(a.v.t);
     $('#res').innerHTML = RES_ORDER.map(function (id, i) {
       var m = MODES.filter(function (x) { return x.id === id; })[0], r = a.R[id];
       return '<div class="rr s-' + r.st + '" style="animation-delay:' + (i * 40) + 'ms"><span class="mi">' + ico(m.ic) + '</span><div><h4>' + esc(m.t) + '</h4><ul>' + r.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div><span class="badge">' + ST_TXT[r.st] + '</span></div>';
@@ -1096,7 +1107,7 @@
     var anchoReal = $('#ruler').getBoundingClientRect().width, W = anchoReal ? Math.max(300, Math.round(anchoReal)) : 640, L = 22, Rr = W - 22, X = function (v) { return L + Math.log(v) / Math.log(1000) * (Rr - L); };
     var bands = [[1, 10, '#E1EEEF'], [10, 25, '#F5F6E4'], [25, 50, '#FFFFFF'], [50, 250, '#FFFFFF'], [250, 500, '#F7EDD8'], [500, 1000, '#F4E0DC']];
     var ticks = [[1, '1'], [10, '10'], [25, '25'], [50, '50'], [100, '100'], [250, '250'], [500, '500'], [1000, '1.000']];
-    if (W < 480) ticks = ticks.filter(function (t) { return t[0] !== 100; });
+    if (W < 480) ticks = ticks.map(function (t) { return t[0] === 100 || t[0] === 1000 ? [t[0], ''] : t; });
     var lab = [[1, 10, 'Asunción personal'], [10, 25, '1 centro'], [25, 50, 'Hasta 50'], [50, 250, 'Designados o SPA'], [250, 500, 'Anexo I'], [500, 1000, 'SPP']];
     var h = '<rect x="' + L + '" y="28" width="' + (Rr - L) + '" height="22" rx="6" fill="#FFFFFF" stroke="#1E1C1A"/>';
     h += bands.map(function (b) { return '<rect x="' + X(b[0]) + '" y="29" width="' + (X(b[1]) - X(b[0])) + '" height="20" fill="' + b[2] + '"/>'; }).join('');
